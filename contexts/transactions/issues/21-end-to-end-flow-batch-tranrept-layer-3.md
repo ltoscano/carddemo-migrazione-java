@@ -3,7 +3,7 @@ key: transactions/21
 title: End-to-end flow `BATCH-TRANREPT` (layer 3)
 labels: todo, ctx:transactions, kind:test
 depends: transactions/12
-order: 186
+order: 203
 ---
 # End-to-end flow `BATCH-TRANREPT` (layer 3)
 

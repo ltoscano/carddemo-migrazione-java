@@ -93,7 +93,8 @@ Reports: `acceptance/reports/<timestamp>/results.json` (machine), `junit.xml` (C
 | `SKIPPED` | excluded by an option (`--skip-xa`) |
 
 Test types: `golden-batch` (batch program vs COBOL golden), `golden-mq` (MQ program vs recorded MQ golden),
-`golden-online` (CICS screens - all `blocked-by-D5`), `contract` (published/consumed record layouts and record
+`golden-online` (CICS screens and UI behaviour - all `blocked-by-D5`), `ui-layout` (fields of an Angular screen vs the
+BMS map in `analysis/bms_fields.tsv`: the screen definition file is read directly, no adapter), `contract` (published/consumed record layouts and record
 round-trips), `xa` (messaging transactionality), `unit` (module build and tests).
 
 Decisions (provisional numbering): D1 contested batch programs, D2 XA vs transactional outbox, D3 MQ input queue name
@@ -208,9 +209,21 @@ stubs, and recording MQ stubs (`tools/golden/cobol/mqstub/`) serve the request p
 correlation id and the 1000-byte payload. `CICS READ` reads the real ACCTDATA. The Java implementation must produce the
 same `expected/mq/put.<queue>.txt` lines for the same requests (adapter op `run`, `out/mq/journal.txt`).
 
+### Screen layout (`ui-layout`)
+
+The appearance of a 3270 screen is defined by its BMS map, so it has an oracle without running CICS. Each *UI screen*
+issue names a screen definition file (`ui/src/app/<context>/<map>/<MAP>.screen.json`:
+`{"map": "...", "fields": [{"name", "row", "col", "length", "attrb": [...], "mode"}], "labels": [...]}`). The test compares
+its `fields` with the rows of that map in `analysis/bms_fields.tsv`: same names, row, column, length, attributes (order
+ignored) and mode; a missing, extra or duplicate field, a different map name or a malformed file is a `FAIL`; a missing
+file is `NOT-IMPLEMENTED`. Verified 2026-11-28 on `COSGN00`: the definition generated from the table passes, seven
+alterations (length, missing field, extra field, attribute removed, rows swapped, map name, malformed JSON) fail.
+Limits: the test checks the definition, not the rendered page (that is the `npm test` criterion of the issue); the
+literal labels of the map (unnamed `DFHMDF` with `INITIAL`) are not in `bms_fields.tsv` and are not compared.
+
 ### What is NOT covered
 
-- **CICS online** (BMS screens, pseudo-conversation, COMMAREA): no 3270 capture, all `golden-online` tests are
+- **CICS online behaviour** (screen contents case by case, pseudo-conversation, COMMAREA): no 3270 capture, all `golden-online` tests are
   `blocked-by-D5`. CODATE01 (MQ, depends on the clock via ASKTIME/FORMATTIME) is `pending-golden`.
 - **z/OS runtime**: JCL step logic, DFSORT/IDCAMS/REPRO steps, GDGs, LE abend semantics (CEE3ABD is a stub that ends the
   run with return code 16), MVSWAIT (COBSWAIT), DB2/IMS variants of the samples.

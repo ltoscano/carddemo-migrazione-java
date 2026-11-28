@@ -3,7 +3,7 @@ key: branch-migration/07
 title: Characterization test suite for `branch-migration` (layer 1: isolated unit tests)
 labels: todo, ctx:branch-migration, kind:test
 depends: branch-migration/05, branch-migration/04, branch-migration/03
-order: 132
+order: 134
 ---
 # Characterization test suite for `branch-migration` (layer 1: isolated unit tests)
 

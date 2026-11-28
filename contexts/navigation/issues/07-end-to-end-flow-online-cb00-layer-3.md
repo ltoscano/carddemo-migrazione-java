@@ -3,7 +3,7 @@ key: navigation/07
 title: End-to-end flow `ONLINE-CB00` (layer 3)
 labels: todo, ctx:navigation, kind:test
 depends: transactions/13, navigation/04, users-security/04
-order: 176
+order: 193
 ---
 # End-to-end flow `ONLINE-CB00` (layer 3)
 

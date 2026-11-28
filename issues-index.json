@@ -2406,11 +2406,28 @@
  },
  {
   "order": 129,
+  "key": "accounts/40",
+  "ctx": "accounts",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COACTUP` / CAUP: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/accounts/issues/40-ui-screen-coactup-caup-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 130,
   "key": "accounts/38",
   "ctx": "accounts",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COACTUP` / CAUP: Angular screen + REST back end (`COACTUPC`)",
+  "title": "UI behaviour `COACTUP` / CAUP: messages, validations, PF keys and navigation (`COACTUPC`)",
   "labels": [
    "pending-golden",
    "ctx:accounts",
@@ -2419,17 +2436,35 @@
   "deps": [
    "accounts/11",
    "navigation/14",
-   "accounts/29"
+   "accounts/29",
+   "accounts/40"
   ],
-  "file": "contexts/accounts/issues/38-ui-parity-coactup-caup-angular-screen-rest-back-end-coactupc.md"
+  "file": "contexts/accounts/issues/38-ui-behaviour-coactup-caup-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 130,
+  "order": 131,
+  "key": "accounts/41",
+  "ctx": "accounts",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COACTVW` / CAVW: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/accounts/issues/41-ui-screen-coactvw-cavw-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 132,
   "key": "accounts/39",
   "ctx": "accounts",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COACTVW` / CAVW: Angular screen + REST back end (`COACTVWC`)",
+  "title": "UI behaviour `COACTVW` / CAVW: messages, validations, PF keys and navigation (`COACTVWC`)",
   "labels": [
    "pending-golden",
    "ctx:accounts",
@@ -2438,12 +2473,13 @@
   "deps": [
    "accounts/06",
    "navigation/14",
-   "accounts/29"
+   "accounts/29",
+   "accounts/41"
   ],
-  "file": "contexts/accounts/issues/39-ui-parity-coactvw-cavw-angular-screen-rest-back-end-coactvwc.md"
+  "file": "contexts/accounts/issues/39-ui-behaviour-coactvw-cavw-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 131,
+  "order": 133,
   "key": "branch-migration/06",
   "ctx": "branch-migration",
   "phase": 3,
@@ -2462,7 +2498,7 @@
   "file": "contexts/branch-migration/issues/06-publish-and-verify-the-minimal-contract-of-branch-migration.md"
  },
  {
-  "order": 132,
+  "order": 134,
   "key": "branch-migration/07",
   "ctx": "branch-migration",
   "phase": 3,
@@ -2481,7 +2517,7 @@
   "file": "contexts/branch-migration/issues/07-characterization-test-suite-for-branch-migration-layer-1-iso.md"
  },
  {
-  "order": 133,
+  "order": 135,
   "key": "cards/08",
   "ctx": "cards",
   "phase": 3,
@@ -2502,7 +2538,7 @@
   "file": "contexts/cards/issues/08-publish-and-verify-the-minimal-contract-of-cards-api-events.md"
  },
  {
-  "order": 134,
+  "order": 136,
   "key": "cards/09",
   "ctx": "cards",
   "phase": 3,
@@ -2523,12 +2559,29 @@
   "file": "contexts/cards/issues/09-characterization-test-suite-for-cards-layer-1-isolated-unit.md"
  },
  {
-  "order": 135,
+  "order": 137,
+  "key": "cards/20",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COCRDLI` / CCLI: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/cards/issues/20-ui-screen-cocrdli-ccli-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 138,
   "key": "cards/17",
   "ctx": "cards",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COCRDLI` / CCLI: Angular screen + REST back end (`COCRDLIC`)",
+  "title": "UI behaviour `COCRDLI` / CCLI: messages, validations, PF keys and navigation (`COCRDLIC`)",
   "labels": [
    "pending-golden",
    "ctx:cards",
@@ -2537,17 +2590,35 @@
   "deps": [
    "cards/04",
    "navigation/14",
-   "cards/14"
+   "cards/14",
+   "cards/20"
   ],
-  "file": "contexts/cards/issues/17-ui-parity-cocrdli-ccli-angular-screen-rest-back-end-cocrdlic.md"
+  "file": "contexts/cards/issues/17-ui-behaviour-cocrdli-ccli-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 136,
+  "order": 139,
+  "key": "cards/21",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COCRDSL` / CCDL: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/cards/issues/21-ui-screen-cocrdsl-ccdl-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 140,
   "key": "cards/18",
   "ctx": "cards",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COCRDSL` / CCDL: Angular screen + REST back end (`COCRDSLC`)",
+  "title": "UI behaviour `COCRDSL` / CCDL: messages, validations, PF keys and navigation (`COCRDSLC`)",
   "labels": [
    "pending-golden",
    "ctx:cards",
@@ -2556,17 +2627,35 @@
   "deps": [
    "cards/05",
    "navigation/14",
-   "cards/14"
+   "cards/14",
+   "cards/21"
   ],
-  "file": "contexts/cards/issues/18-ui-parity-cocrdsl-ccdl-angular-screen-rest-back-end-cocrdslc.md"
+  "file": "contexts/cards/issues/18-ui-behaviour-cocrdsl-ccdl-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 137,
+  "order": 141,
+  "key": "cards/22",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COCRDUP` / CCUP: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/cards/issues/22-ui-screen-cocrdup-ccup-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 142,
   "key": "cards/19",
   "ctx": "cards",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COCRDUP` / CCUP: Angular screen + REST back end (`COCRDUPC`)",
+  "title": "UI behaviour `COCRDUP` / CCUP: messages, validations, PF keys and navigation (`COCRDUPC`)",
   "labels": [
    "pending-golden",
    "ctx:cards",
@@ -2575,12 +2664,13 @@
   "deps": [
    "cards/07",
    "navigation/14",
-   "cards/14"
+   "cards/14",
+   "cards/22"
   ],
-  "file": "contexts/cards/issues/19-ui-parity-cocrdup-ccup-angular-screen-rest-back-end-cocrdupc.md"
+  "file": "contexts/cards/issues/19-ui-behaviour-cocrdup-ccup-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 138,
+  "order": 143,
   "key": "messaging/07",
   "ctx": "messaging",
   "phase": 3,
@@ -2599,7 +2689,7 @@
   "file": "contexts/messaging/issues/07-publish-and-verify-the-minimal-contract-of-messaging-api-eve.md"
  },
  {
-  "order": 139,
+  "order": 144,
   "key": "messaging/08",
   "ctx": "messaging",
   "phase": 3,
@@ -2618,7 +2708,7 @@
   "file": "contexts/messaging/issues/08-characterization-test-suite-for-messaging-layer-1-isolated-u.md"
  },
  {
-  "order": 140,
+  "order": 145,
   "key": "navigation/05",
   "ctx": "navigation",
   "phase": 3,
@@ -2637,7 +2727,7 @@
   "file": "contexts/navigation/issues/05-publish-and-verify-the-minimal-contract-of-navigation-api-ev.md"
  },
  {
-  "order": 141,
+  "order": 146,
   "key": "navigation/06",
   "ctx": "navigation",
   "phase": 3,
@@ -2656,12 +2746,29 @@
   "file": "contexts/navigation/issues/06-characterization-test-suite-for-navigation-layer-1-isolated.md"
  },
  {
-  "order": 142,
+  "order": 147,
+  "key": "navigation/17",
+  "ctx": "navigation",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COADM01` / CA00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/navigation/issues/17-ui-screen-coadm01-ca00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 148,
   "key": "navigation/15",
   "ctx": "navigation",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COADM01` / CA00: Angular screen + REST back end (`COADM01C`)",
+  "title": "UI behaviour `COADM01` / CA00: messages, validations, PF keys and navigation (`COADM01C`)",
   "labels": [
    "pending-golden",
    "ctx:navigation",
@@ -2670,17 +2777,35 @@
   "deps": [
    "navigation/03",
    "navigation/14",
-   "navigation/13"
+   "navigation/13",
+   "navigation/17"
   ],
-  "file": "contexts/navigation/issues/15-ui-parity-coadm01-ca00-angular-screen-rest-back-end-coadm01c.md"
+  "file": "contexts/navigation/issues/15-ui-behaviour-coadm01-ca00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 143,
+  "order": 149,
+  "key": "navigation/18",
+  "ctx": "navigation",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COMEN01` / CM00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/navigation/issues/18-ui-screen-comen01-cm00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 150,
   "key": "navigation/16",
   "ctx": "navigation",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COMEN01` / CM00: Angular screen + REST back end (`COMEN01C`)",
+  "title": "UI behaviour `COMEN01` / CM00: messages, validations, PF keys and navigation (`COMEN01C`)",
   "labels": [
    "pending-golden",
    "ctx:navigation",
@@ -2689,12 +2814,13 @@
   "deps": [
    "navigation/04",
    "navigation/14",
-   "navigation/13"
+   "navigation/13",
+   "navigation/18"
   ],
-  "file": "contexts/navigation/issues/16-ui-parity-comen01-cm00-angular-screen-rest-back-end-comen01c.md"
+  "file": "contexts/navigation/issues/16-ui-behaviour-comen01-cm00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 144,
+  "order": 151,
   "key": "statements-consumers/04",
   "ctx": "statements-consumers",
   "phase": 3,
@@ -2712,7 +2838,7 @@
   "file": "contexts/statements-consumers/issues/04-publish-and-verify-the-minimal-contract-of-statements-consum.md"
  },
  {
-  "order": 145,
+  "order": 152,
   "key": "statements-consumers/05",
   "ctx": "statements-consumers",
   "phase": 3,
@@ -2730,7 +2856,7 @@
   "file": "contexts/statements-consumers/issues/05-characterization-test-suite-for-statements-consumers-layer-1.md"
  },
  {
-  "order": 146,
+  "order": 153,
   "key": "transactions/16",
   "ctx": "transactions",
   "phase": 3,
@@ -2755,7 +2881,7 @@
   "file": "contexts/transactions/issues/16-publish-and-verify-the-minimal-contract-of-transactions-api.md"
  },
  {
-  "order": 147,
+  "order": 154,
   "key": "transactions/17",
   "ctx": "transactions",
   "phase": 3,
@@ -2780,12 +2906,29 @@
   "file": "contexts/transactions/issues/17-characterization-test-suite-for-transactions-layer-1-isolate.md"
  },
  {
-  "order": 148,
+  "order": 155,
+  "key": "transactions/45",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COBIL00` / CB00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/transactions/issues/45-ui-screen-cobil00-cb00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 156,
   "key": "transactions/40",
   "ctx": "transactions",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COBIL00` / CB00: Angular screen + REST back end (`COBIL00C`)",
+  "title": "UI behaviour `COBIL00` / CB00: messages, validations, PF keys and navigation (`COBIL00C`)",
   "labels": [
    "pending-golden",
    "ctx:transactions",
@@ -2794,17 +2937,35 @@
   "deps": [
    "transactions/13",
    "navigation/14",
-   "transactions/25"
+   "transactions/25",
+   "transactions/45"
   ],
-  "file": "contexts/transactions/issues/40-ui-parity-cobil00-cb00-angular-screen-rest-back-end-cobil00c.md"
+  "file": "contexts/transactions/issues/40-ui-behaviour-cobil00-cb00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 149,
+  "order": 157,
+  "key": "transactions/46",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `CORPT00` / CR00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/transactions/issues/46-ui-screen-corpt00-cr00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 158,
   "key": "transactions/41",
   "ctx": "transactions",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `CORPT00` / CR00: Angular screen + REST back end (`CORPT00C`)",
+  "title": "UI behaviour `CORPT00` / CR00: messages, validations, PF keys and navigation (`CORPT00C`)",
   "labels": [
    "pending-golden",
    "ctx:transactions",
@@ -2813,17 +2974,35 @@
   "deps": [
    "transactions/08",
    "navigation/14",
-   "transactions/25"
+   "transactions/25",
+   "transactions/46"
   ],
-  "file": "contexts/transactions/issues/41-ui-parity-corpt00-cr00-angular-screen-rest-back-end-corpt00c.md"
+  "file": "contexts/transactions/issues/41-ui-behaviour-corpt00-cr00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 150,
+  "order": 159,
+  "key": "transactions/47",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COTRN00` / CT00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/transactions/issues/47-ui-screen-cotrn00-ct00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 160,
   "key": "transactions/42",
   "ctx": "transactions",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COTRN00` / CT00: Angular screen + REST back end (`COTRN00C`)",
+  "title": "UI behaviour `COTRN00` / CT00: messages, validations, PF keys and navigation (`COTRN00C`)",
   "labels": [
    "pending-golden",
    "ctx:transactions",
@@ -2832,17 +3011,35 @@
   "deps": [
    "transactions/09",
    "navigation/14",
-   "transactions/25"
+   "transactions/25",
+   "transactions/47"
   ],
-  "file": "contexts/transactions/issues/42-ui-parity-cotrn00-ct00-angular-screen-rest-back-end-cotrn00c.md"
+  "file": "contexts/transactions/issues/42-ui-behaviour-cotrn00-ct00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 151,
+  "order": 161,
+  "key": "transactions/48",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COTRN01` / CT01: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/transactions/issues/48-ui-screen-cotrn01-ct01-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 162,
   "key": "transactions/43",
   "ctx": "transactions",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COTRN01` / CT01: Angular screen + REST back end (`COTRN01C`)",
+  "title": "UI behaviour `COTRN01` / CT01: messages, validations, PF keys and navigation (`COTRN01C`)",
   "labels": [
    "pending-golden",
    "ctx:transactions",
@@ -2851,17 +3048,35 @@
   "deps": [
    "transactions/10",
    "navigation/14",
-   "transactions/25"
+   "transactions/25",
+   "transactions/48"
   ],
-  "file": "contexts/transactions/issues/43-ui-parity-cotrn01-ct01-angular-screen-rest-back-end-cotrn01c.md"
+  "file": "contexts/transactions/issues/43-ui-behaviour-cotrn01-ct01-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 152,
+  "order": 163,
+  "key": "transactions/49",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COTRN02` / CT02: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/transactions/issues/49-ui-screen-cotrn02-ct02-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 164,
   "key": "transactions/44",
   "ctx": "transactions",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COTRN02` / CT02: Angular screen + REST back end (`COTRN02C`)",
+  "title": "UI behaviour `COTRN02` / CT02: messages, validations, PF keys and navigation (`COTRN02C`)",
   "labels": [
    "pending-golden",
    "ctx:transactions",
@@ -2870,12 +3085,13 @@
   "deps": [
    "transactions/14",
    "navigation/14",
-   "transactions/25"
+   "transactions/25",
+   "transactions/49"
   ],
-  "file": "contexts/transactions/issues/44-ui-parity-cotrn02-ct02-angular-screen-rest-back-end-cotrn02c.md"
+  "file": "contexts/transactions/issues/44-ui-behaviour-cotrn02-ct02-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 153,
+  "order": 165,
   "key": "users-security/09",
   "ctx": "users-security",
   "phase": 3,
@@ -2897,7 +3113,7 @@
   "file": "contexts/users-security/issues/09-publish-and-verify-the-minimal-contract-of-users-security-ap.md"
  },
  {
-  "order": 154,
+  "order": 166,
   "key": "users-security/10",
   "ctx": "users-security",
   "phase": 3,
@@ -2919,12 +3135,29 @@
   "file": "contexts/users-security/issues/10-characterization-test-suite-for-users-security-layer-1-isola.md"
  },
  {
-  "order": 155,
+  "order": 167,
+  "key": "users-security/19",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COSGN00` / CC00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/users-security/issues/19-ui-screen-cosgn00-cc00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 168,
   "key": "users-security/14",
   "ctx": "users-security",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COSGN00` / CC00: Angular screen + REST back end (`COSGN00C`)",
+  "title": "UI behaviour `COSGN00` / CC00: messages, validations, PF keys and navigation (`COSGN00C`)",
   "labels": [
    "pending-golden",
    "ctx:users-security",
@@ -2933,17 +3166,35 @@
   "deps": [
    "users-security/04",
    "navigation/14",
-   "users-security/11"
+   "users-security/11",
+   "users-security/19"
   ],
-  "file": "contexts/users-security/issues/14-ui-parity-cosgn00-cc00-angular-screen-rest-back-end-cosgn00c.md"
+  "file": "contexts/users-security/issues/14-ui-behaviour-cosgn00-cc00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 156,
+  "order": 169,
+  "key": "users-security/20",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COUSR00` / CU00: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/users-security/issues/20-ui-screen-cousr00-cu00-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 170,
   "key": "users-security/15",
   "ctx": "users-security",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COUSR00` / CU00: Angular screen + REST back end (`COUSR00C`)",
+  "title": "UI behaviour `COUSR00` / CU00: messages, validations, PF keys and navigation (`COUSR00C`)",
   "labels": [
    "pending-golden",
    "ctx:users-security",
@@ -2952,17 +3203,35 @@
   "deps": [
    "users-security/05",
    "navigation/14",
-   "users-security/11"
+   "users-security/11",
+   "users-security/20"
   ],
-  "file": "contexts/users-security/issues/15-ui-parity-cousr00-cu00-angular-screen-rest-back-end-cousr00c.md"
+  "file": "contexts/users-security/issues/15-ui-behaviour-cousr00-cu00-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 157,
+  "order": 171,
+  "key": "users-security/21",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COUSR01` / CU01: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/users-security/issues/21-ui-screen-cousr01-cu01-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 172,
   "key": "users-security/16",
   "ctx": "users-security",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COUSR01` / CU01: Angular screen + REST back end (`COUSR01C`)",
+  "title": "UI behaviour `COUSR01` / CU01: messages, validations, PF keys and navigation (`COUSR01C`)",
   "labels": [
    "pending-golden",
    "ctx:users-security",
@@ -2971,17 +3240,35 @@
   "deps": [
    "users-security/06",
    "navigation/14",
-   "users-security/11"
+   "users-security/11",
+   "users-security/21"
   ],
-  "file": "contexts/users-security/issues/16-ui-parity-cousr01-cu01-angular-screen-rest-back-end-cousr01c.md"
+  "file": "contexts/users-security/issues/16-ui-behaviour-cousr01-cu01-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 158,
+  "order": 173,
+  "key": "users-security/22",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COUSR02` / CU02: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/users-security/issues/22-ui-screen-cousr02-cu02-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 174,
   "key": "users-security/17",
   "ctx": "users-security",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COUSR02` / CU02: Angular screen + REST back end (`COUSR02C`)",
+  "title": "UI behaviour `COUSR02` / CU02: messages, validations, PF keys and navigation (`COUSR02C`)",
   "labels": [
    "pending-golden",
    "ctx:users-security",
@@ -2990,17 +3277,35 @@
   "deps": [
    "users-security/07",
    "navigation/14",
-   "users-security/11"
+   "users-security/11",
+   "users-security/22"
   ],
-  "file": "contexts/users-security/issues/17-ui-parity-cousr02-cu02-angular-screen-rest-back-end-cousr02c.md"
+  "file": "contexts/users-security/issues/17-ui-behaviour-cousr02-cu02-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 159,
+  "order": 175,
+  "key": "users-security/23",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI screen `COUSR03` / CU03: Angular screen with the fields of the BMS map (layout)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/14"
+  ],
+  "file": "contexts/users-security/issues/23-ui-screen-cousr03-cu03-angular-screen-with-the-fields-of-the.md"
+ },
+ {
+  "order": 176,
   "key": "users-security/18",
   "ctx": "users-security",
   "phase": 3,
   "kind": "ui",
-  "title": "UI parity `COUSR03` / CU03: Angular screen + REST back end (`COUSR03C`)",
+  "title": "UI behaviour `COUSR03` / CU03: messages, validations, PF keys and navigation (`COUSR03C`)",
   "labels": [
    "pending-golden",
    "ctx:users-security",
@@ -3009,12 +3314,13 @@
   "deps": [
    "users-security/08",
    "navigation/14",
-   "users-security/11"
+   "users-security/11",
+   "users-security/23"
   ],
-  "file": "contexts/users-security/issues/18-ui-parity-cousr03-cu03-angular-screen-rest-back-end-cousr03c.md"
+  "file": "contexts/users-security/issues/18-ui-behaviour-cousr03-cu03-messages-validations-pf-keys-and-n.md"
  },
  {
-  "order": 160,
+  "order": 177,
   "key": "accounts/15",
   "ctx": "accounts",
   "phase": 4,
@@ -3032,7 +3338,7 @@
   "file": "contexts/accounts/issues/15-integration-test-accounts-branch-migration-layer-2.md"
  },
  {
-  "order": 161,
+  "order": 178,
   "key": "accounts/16",
   "ctx": "accounts",
   "phase": 4,
@@ -3050,7 +3356,7 @@
   "file": "contexts/accounts/issues/16-integration-test-accounts-messaging-layer-2.md"
  },
  {
-  "order": 162,
+  "order": 179,
   "key": "accounts/17",
   "ctx": "accounts",
   "phase": 4,
@@ -3068,7 +3374,7 @@
   "file": "contexts/accounts/issues/17-integration-test-accounts-statements-consumers-layer-2.md"
  },
  {
-  "order": 163,
+  "order": 180,
   "key": "accounts/18",
   "ctx": "accounts",
   "phase": 4,
@@ -3086,7 +3392,7 @@
   "file": "contexts/accounts/issues/18-integration-test-accounts-transactions-layer-2.md"
  },
  {
-  "order": 164,
+  "order": 181,
   "key": "accounts/19",
   "ctx": "accounts",
   "phase": 4,
@@ -3104,7 +3410,7 @@
   "file": "contexts/accounts/issues/19-end-to-end-flow-batch-closefil-intcalc-combtran-waitstep-ope.md"
  },
  {
-  "order": 165,
+  "order": 182,
   "key": "accounts/20",
   "ctx": "accounts",
   "phase": 4,
@@ -3121,7 +3427,7 @@
   "file": "contexts/accounts/issues/20-end-to-end-flow-batch-creastmt-layer-3.md"
  },
  {
-  "order": 166,
+  "order": 183,
   "key": "accounts/21",
   "ctx": "accounts",
   "phase": 4,
@@ -3138,7 +3444,7 @@
   "file": "contexts/accounts/issues/21-end-to-end-flow-batch-readacct-layer-3.md"
  },
  {
-  "order": 167,
+  "order": 184,
   "key": "accounts/22",
   "ctx": "accounts",
   "phase": 4,
@@ -3155,7 +3461,7 @@
   "file": "contexts/accounts/issues/22-end-to-end-flow-batch-readcust-layer-3.md"
  },
  {
-  "order": 168,
+  "order": 185,
   "key": "accounts/23",
   "ctx": "accounts",
   "phase": 4,
@@ -3174,7 +3480,7 @@
   "file": "contexts/accounts/issues/23-end-to-end-flow-online-caup-layer-3.md"
  },
  {
-  "order": 169,
+  "order": 186,
   "key": "branch-migration/08",
   "ctx": "branch-migration",
   "phase": 4,
@@ -3192,7 +3498,7 @@
   "file": "contexts/branch-migration/issues/08-integration-test-branch-migration-cards-layer-2.md"
  },
  {
-  "order": 170,
+  "order": 187,
   "key": "branch-migration/09",
   "ctx": "branch-migration",
   "phase": 4,
@@ -3210,7 +3516,7 @@
   "file": "contexts/branch-migration/issues/09-integration-test-branch-migration-transactions-layer-2.md"
  },
  {
-  "order": 171,
+  "order": 188,
   "key": "branch-migration/10",
   "ctx": "branch-migration",
   "phase": 4,
@@ -3227,7 +3533,7 @@
   "file": "contexts/branch-migration/issues/10-end-to-end-flow-batch-cbexport-layer-3.md"
  },
  {
-  "order": 172,
+  "order": 189,
   "key": "branch-migration/11",
   "ctx": "branch-migration",
   "phase": 4,
@@ -3244,7 +3550,7 @@
   "file": "contexts/branch-migration/issues/11-end-to-end-flow-batch-cbimport-layer-3.md"
  },
  {
-  "order": 173,
+  "order": 190,
   "key": "cards/10",
   "ctx": "cards",
   "phase": 4,
@@ -3262,7 +3568,7 @@
   "file": "contexts/cards/issues/10-integration-test-cards-statements-consumers-layer-2.md"
  },
  {
-  "order": 174,
+  "order": 191,
   "key": "cards/11",
   "ctx": "cards",
   "phase": 4,
@@ -3279,7 +3585,7 @@
   "file": "contexts/cards/issues/11-end-to-end-flow-batch-readcard-layer-3.md"
  },
  {
-  "order": 175,
+  "order": 192,
   "key": "cards/12",
   "ctx": "cards",
   "phase": 4,
@@ -3298,7 +3604,7 @@
   "file": "contexts/cards/issues/12-end-to-end-flow-online-ccup-layer-3.md"
  },
  {
-  "order": 176,
+  "order": 193,
   "key": "navigation/07",
   "ctx": "navigation",
   "phase": 4,
@@ -3317,7 +3623,7 @@
   "file": "contexts/navigation/issues/07-end-to-end-flow-online-cb00-layer-3.md"
  },
  {
-  "order": 177,
+  "order": 194,
   "key": "navigation/08",
   "ctx": "navigation",
   "phase": 4,
@@ -3336,7 +3642,7 @@
   "file": "contexts/navigation/issues/08-end-to-end-flow-online-ct02-layer-3.md"
  },
  {
-  "order": 178,
+  "order": 195,
   "key": "navigation/09",
   "ctx": "navigation",
   "phase": 4,
@@ -3355,7 +3661,7 @@
   "file": "contexts/navigation/issues/09-end-to-end-flow-online-cu01-layer-3.md"
  },
  {
-  "order": 179,
+  "order": 196,
   "key": "navigation/10",
   "ctx": "navigation",
   "phase": 4,
@@ -3374,7 +3680,7 @@
   "file": "contexts/navigation/issues/10-end-to-end-flow-online-cu02-layer-3.md"
  },
  {
-  "order": 180,
+  "order": 197,
   "key": "navigation/11",
   "ctx": "navigation",
   "phase": 4,
@@ -3393,7 +3699,7 @@
   "file": "contexts/navigation/issues/11-end-to-end-flow-online-cu03-layer-3.md"
  },
  {
-  "order": 181,
+  "order": 198,
   "key": "navigation/12",
   "ctx": "navigation",
   "phase": 4,
@@ -3428,7 +3734,7 @@
   "file": "contexts/navigation/issues/12-pf-key-sequence-simulator-and-bms-vs-rest-screen-comparison.md"
  },
  {
-  "order": 182,
+  "order": 199,
   "key": "statements-consumers/06",
   "ctx": "statements-consumers",
   "phase": 4,
@@ -3446,7 +3752,7 @@
   "file": "contexts/statements-consumers/issues/06-integration-test-statements-consumers-transactions-layer-2.md"
  },
  {
-  "order": 183,
+  "order": 200,
   "key": "transactions/18",
   "ctx": "transactions",
   "phase": 4,
@@ -3464,7 +3770,7 @@
   "file": "contexts/transactions/issues/18-integration-test-transactions-users-security-layer-2.md"
  },
  {
-  "order": 184,
+  "order": 201,
   "key": "transactions/19",
   "ctx": "transactions",
   "phase": 4,
@@ -3481,7 +3787,7 @@
   "file": "contexts/transactions/issues/19-end-to-end-flow-batch-posttran-layer-3.md"
  },
  {
-  "order": 185,
+  "order": 202,
   "key": "transactions/20",
   "ctx": "transactions",
   "phase": 4,
@@ -3498,7 +3804,7 @@
   "file": "contexts/transactions/issues/20-end-to-end-flow-batch-readxref-layer-3.md"
  },
  {
-  "order": 186,
+  "order": 203,
   "key": "transactions/21",
   "ctx": "transactions",
   "phase": 4,

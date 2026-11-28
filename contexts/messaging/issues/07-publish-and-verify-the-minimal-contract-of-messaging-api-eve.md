@@ -3,7 +3,7 @@ key: messaging/07
 title: Publish and verify the minimal contract of `messaging` (API + events)
 labels: todo, ctx:messaging, kind:contract, locked:contract-messaging
 depends: messaging/03, messaging/04
-order: 138
+order: 143
 ---
 # Publish and verify the minimal contract of `messaging` (API + events)
 

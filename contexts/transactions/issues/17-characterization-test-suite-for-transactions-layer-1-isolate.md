@@ -3,7 +3,7 @@ key: transactions/17
 title: Characterization test suite for `transactions` (layer 1: isolated unit tests)
 labels: todo, ctx:transactions, kind:test
 depends: transactions/11, transactions/15, transactions/12, transactions/13, transactions/08, transactions/09, transactions/10, transactions/14, transactions/07
-order: 147
+order: 154
 ---
 # Characterization test suite for `transactions` (layer 1: isolated unit tests)
 

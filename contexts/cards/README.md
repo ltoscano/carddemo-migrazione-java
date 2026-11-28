@@ -40,7 +40,7 @@ Partition rule per program (full evidence with `file:line` in `analysis/partitio
 - `COCRDUPC`: rule `R5`
 
 ## Backlog
-See [`ROADMAP.md`](ROADMAP.md) and the `issues/` folder (19 issues). Issues are published on GitHub by `scripts/publish.sh`.
+See [`ROADMAP.md`](ROADMAP.md) and the `issues/` folder (22 issues). Issues are published on GitHub by `scripts/publish.sh`.
 
 ## Build
 ```bash

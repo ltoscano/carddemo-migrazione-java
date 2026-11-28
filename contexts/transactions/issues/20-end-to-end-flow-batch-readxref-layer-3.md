@@ -3,7 +3,7 @@ key: transactions/20
 title: End-to-end flow `BATCH-READXREF` (layer 3)
 labels: todo, ctx:transactions, kind:test
 depends: transactions/11
-order: 185
+order: 202
 ---
 # End-to-end flow `BATCH-READXREF` (layer 3)
 

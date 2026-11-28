@@ -3,7 +3,7 @@ key: transactions/18
 title: Integration test `transactions` ↔ `users-security` (layer 2)
 labels: todo, ctx:transactions, kind:test
 depends: transactions/17, users-security/10
-order: 183
+order: 200
 ---
 # Integration test `transactions` ↔ `users-security` (layer 2)
 

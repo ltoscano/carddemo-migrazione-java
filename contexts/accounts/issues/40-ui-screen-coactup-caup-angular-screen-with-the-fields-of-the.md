@@ -1,19 +1,22 @@
 ---
-key: accounts/38
-title: UI parity `COACTUP` / CAUP: Angular screen + REST back end (`COACTUPC`)
-labels: pending-golden, ctx:accounts, kind:ui
-depends: accounts/11, navigation/14, accounts/29
+key: accounts/40
+title: UI screen `COACTUP` / CAUP: Angular screen with the fields of the BMS map (layout)
+labels: todo, ctx:accounts, kind:ui
+depends: navigation/14
 order: 129
 ---
-# UI parity `COACTUP` / CAUP: Angular screen + REST back end (`COACTUPC`)
+# UI screen `COACTUP` / CAUP: Angular screen with the fields of the BMS map (layout)
 
 ## Objective
-Rewrite the 3270 screen **`COACTUP`** (transaction `CAUP`, program `COACTUPC`) as a parity pair: the REST back end (the `COACTUPC` port, issue {{dep:accounts/11}}) and an Angular screen in `ui/src/app/accounts/coactup/` with the same fields, validations and PF-key behaviour.
+Build the Angular screen that replaces the 3270 screen **`COACTUP`** (transaction `CAUP`, program `COACTUPC`): **the same fields as the BMS map**, in the same order, with the same lengths and the same protection. Layout only: no call to the back end, no validation, no PF-key effect (that is the behaviour issue {{dep:accounts/38}}, which depends on this one).
 
 ## Context
-- BMS definition: [`app/bms/COACTUP.bms`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/bms/COACTUP.bms); symbolic map: [`app/cpy-bms/COACTUP.CPY`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cpy-bms/COACTUP.CPY); program [`app/cbl/COACTUPC.cbl`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl).
-- Parity means: every BMS field exists in the Angular form with the same name, order (row/col), maximum length and protection (`ASKIP` = read-only, `UNPROT` = editable, `NUM` = numeric); every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect.
-- Oracle: **static** (BMS definition + COBOL text). Golden screens of the legacy are `blocked` until a CICS runtime exists (see {{dep:accounts/29}}); this issue carries `pending-golden`.
+- BMS definition: [`app/bms/COACTUP.bms`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/bms/COACTUP.bms); symbolic map: [`app/cpy-bms/COACTUP.CPY`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cpy-bms/COACTUP.CPY).
+- **Split (screen / behaviour).** The appearance of a screen is fully defined by its BMS map, so this issue has an oracle today and does not wait for the CICS runtime, for the port of `COACTUPC` or for the golden screens. The behaviour (messages, validations, PF keys, navigation) lives in the COBOL program and is issue {{dep:accounts/38}}.
+- Oracle: **the BMS map**, as extracted in `analysis/bms_fields.tsv` (54 named fields for this map).
+- Screen definition file: `ui/src/app/accounts/coactup/COACTUP.screen.json`
+- Parity means: every named BMS field exists with the same name, row, column, length, attributes and mode (`ASKIP`/`PROT` = read-only, `UNPROT` = editable, `NUM` = numeric, `DRK` = hidden input, `IC` = initial cursor). The screen is **not** a 3270 emulation (decision D5, ADR-0001): row and column give the order and grouping of the fields, not a 24x80 character grid.
+- Not covered by the oracle yet: the literal labels of the map (unnamed `DFHMDF` with `INITIAL`, e.g. the captions next to the fields) are not in `analysis/bms_fields.tsv`. Copy them from the BMS source with their row/column and list them in the definition file under `labels`; they are not compared by the acceptance test (declared limit).
 
 ### BMS fields (54)
 | Field | Row | Col | Length | Attributes | Mode | In symbolic map |
@@ -73,39 +76,15 @@ Rewrite the 3270 screen **`COACTUP`** (transaction `CAUP`, program `COACTUPC`) a
 | `FKEY05` | 24 | 23 | 7 | ASKIP,DRK | output | yes |
 | `FKEY12` | 24 | 31 | 10 | ASKIP,DRK | output | yes |
 
-### PF/AID keys referenced by the program
-- `CCARD-AID-ENTER` at [`app/cbl/COACTUPC.cbl:906`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L906) (+1 more)
-- `CCARD-AID-PFK03` at [`app/cbl/COACTUPC.cbl:907`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L907) (+2 more)
-- `CCARD-AID-PFK05` at [`app/cbl/COACTUPC.cbl:908`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L908) (+1 more)
-- `CCARD-AID-PFK12` at [`app/cbl/COACTUPC.cbl:910`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L910) (+1 more)
-
-### Validation paragraphs (behaviour to reproduce)
-- `1200-EDIT-MAP-INPUTS` at [`app/cbl/COACTUPC.cbl:1429`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L1429)
-- `1210-EDIT-ACCOUNT` at [`app/cbl/COACTUPC.cbl:1783`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L1783)
-- `1215-EDIT-MANDATORY` at [`app/cbl/COACTUPC.cbl:1824`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L1824)
-- `1220-EDIT-YESNO` at [`app/cbl/COACTUPC.cbl:1856`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L1856)
-- `1225-EDIT-ALPHA-REQD` at [`app/cbl/COACTUPC.cbl:1898`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L1898)
-- `1230-EDIT-ALPHANUM-REQD` at [`app/cbl/COACTUPC.cbl:1955`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L1955)
-- `1235-EDIT-ALPHA-OPT` at [`app/cbl/COACTUPC.cbl:2012`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2012)
-- `1240-EDIT-ALPHANUM-OPT` at [`app/cbl/COACTUPC.cbl:2061`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2061)
-- `1245-EDIT-NUM-REQD` at [`app/cbl/COACTUPC.cbl:2109`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2109)
-- `1250-EDIT-SIGNED-9V2` at [`app/cbl/COACTUPC.cbl:2180`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2180)
-- `1260-EDIT-US-PHONE-NUM` at [`app/cbl/COACTUPC.cbl:2225`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2225)
-- `1265-EDIT-US-SSN` at [`app/cbl/COACTUPC.cbl:2431`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2431)
-- `1270-EDIT-US-STATE-CD` at [`app/cbl/COACTUPC.cbl:2493`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2493)
-- `1275-EDIT-FICO-SCORE` at [`app/cbl/COACTUPC.cbl:2514`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2514)
-- `1280-EDIT-US-STATE-ZIP-CD` at [`app/cbl/COACTUPC.cbl:2536`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L2536)
-- `9700-CHECK-CHANGE-IN-REC` at [`app/cbl/COACTUPC.cbl:4109`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTUPC.cbl#L4109)
-
 ## Suggested steps
-1. Write `COACTUP.screen.ts` (a `ScreenDefinition` generated from the table above, not typed by hand) and the component using the shared `ScreenFormComponent`.
-2. Bind each action key to the REST call of the back-end issue; show the program messages on the error line exactly as in the COBOL (`WS-MESSAGE`).
-3. Add the parity test `COACTUP.parity.spec.ts`: fields vs `analysis/bms_fields.tsv`, lengths, protection, PF-key map.
+1. Generate `ui/src/app/accounts/coactup/COACTUP.screen.json` from `analysis/bms_fields.tsv` (a script, not typed by hand). Format: `{"map": "COACTUP", "fields": [{"name": "...", "row": 1, "col": 1, "length": 1, "attrb": ["ASKIP", "NORM"], "mode": "output"}, ...], "labels": [{"row": 1, "col": 1, "text": "..."}]}`.
+2. Write the component with the shared `ScreenFormComponent`; it reads the definition file and renders nothing that is not in it.
+3. Add `COACTUP.screen.spec.ts`: the rendered form has exactly the fields of the definition, in row/column order, with `maxlength` = length, read-only for `ASKIP`/`PROT`, password input for `DRK`, initial focus on `IC`.
 
 ## Acceptance criteria
-- [ ] `cd ui && npm test -- --watch=false --include='src/app/accounts/coactup/**'` is green and includes the field-parity test (all 54 fields).
-- [ ] Each PF key above is bound to the same action as in the COBOL (test per key).
-- [ ] Validation messages: one test per EDIT/VALID/CHECK paragraph above with the message text taken from the COBOL source.
+- [ ] `acceptance/run-all.sh --issue <this issue>` exits 0: `ui/src/app/accounts/coactup/COACTUP.screen.json` equals the rows of `COACTUP` in `analysis/bms_fields.tsv`, field by field (name, row, col, length, attributes, mode; no field missing, none added).
+- [ ] `cd ui && npm test -- --watch=false --include='src/app/accounts/coactup/**'` is green and includes the rendering test of step 3.
+- [ ] The diff touches only `ui/src/app/accounts/coactup/`.
 
 ### How to work on this issue (self-contained)
 - Repository: `ltoscano/carddemo-migrazione-java`. Java module of this context: `contexts/accounts/` (Maven, Java 21, Spring Boot 3.5.16). Run all commands from that directory unless stated otherwise.
@@ -156,17 +135,17 @@ Rule ids are those of `docs/bounded-context-method.md` §2.2 (evidence per progr
 - `R14` - Cross-context read: edge DATA-R.
 
 ## Acceptance (execution compliance)
-- **Acceptance command:** `acceptance/run-all.sh --issue accounts/38` (from the repository root; the issue is `done` only when it exits 0).
+- **Acceptance command:** `acceptance/run-all.sh --issue accounts/40` (from the repository root; the issue is `done` only when it exits 0).
 - Execution compliance = the Java system must reproduce, for the same inputs, what the legacy COBOL produced: (a) program output / screens, (b) resulting state of the data entities, (c) MQ messages put on the queues. The oracle is the golden recorded from the legacy program (GnuCOBOL for batch), never a hand-written expectation.
 - Oracle class **C - static oracle (online program)**: GnuCOBOL cannot run `EXEC CICS`; until a CICS runtime or recorded 3270 sessions exist, the oracle is the BMS map definition (`CCARD-NEXT-MAPSET`, `LIT-THISMAPSET`; field names, positions, lengths from `app/bms`) and the message texts in the COBOL (method document §6.5).
-- Characterization command: `acceptance/run-all.sh --issue accounts/38`; expected result: every BMS field of the map(s) exists in the Java response with the same length, the PF-key transitions match the XCTL/RETURN edges above, data state: entities written `ACCTDATA`, `CUSTDATA`. Behavioural equivalence on recorded screens stays an open point until the CICS oracle exists (see open decisions).
+- Characterization command: `acceptance/run-all.sh --issue accounts/40`; expected result: every BMS field of the map(s) exists in the Java response with the same length, the PF-key transitions match the XCTL/RETURN edges above, data state: entities written `ACCTDATA`, `CUSTDATA`. Behavioural equivalence on recorded screens stays an open point until the CICS oracle exists (see open decisions).
 
 ## Acceptance
 
-- Test id: `accounts/38` (type `golden-online`, status `blocked-by-D5`)
-- Command: `acceptance/run-all.sh --issue accounts/38`
-- Oracle: `none yet`
-- Note: UI parity needs CICS screen goldens (D5).
+- Test id: `accounts/40` (type `ui-layout`, status `ready`)
+- Command: `acceptance/run-all.sh --issue accounts/40`
+- Oracle: `analysis/bms_fields.tsv`
+- Compares: field names, row, col, length, attributes, mode
 - Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero.
 
 (Snippet generated by `acceptance/tools/build_manifest.py` from `acceptance/issue-links.json`.)
@@ -189,13 +168,11 @@ Decisions recorded in `docs/open-decisions.md`. All of them are decided; those m
 - Other decisions (not flagged for this issue): D1, D2, D3, D4, D8, D9, D10, D11, D12, D13, D14, D15, D17, D18.
 
 ## Worktree and labels
-- Create your isolated worktree: `git worktree add ../wt/accounts-38 -b agent/accounts/38` (one worktree per agent and per issue; never share state between agents).
-- Labels: `pending-golden`, `ctx:accounts`, `kind:ui`. `locked:<contract or table>` labels mean only one open issue may hold that lock at a time.
+- Create your isolated worktree: `git worktree add ../wt/accounts-40 -b agent/accounts/40` (one worktree per agent and per issue; never share state between agents).
+- Labels: `todo`, `ctx:accounts`, `kind:ui`. `locked:<contract or table>` labels mean only one open issue may hold that lock at a time.
 
 ## Dependencies (must be `done` first)
-- {{dep:accounts/11}} - Port `COACTUPC` - Accept and process ACCOUNT UPDATE                *
 - {{dep:navigation/14}} - Angular shell: workspace, routing, session store and PF-key service
-- {{dep:accounts/29}} - Golden screens for `accounts` (CICS capture, blocked)
 
 ## Status
-Label `pending-golden` (states: `todo` / `in-progress` / `done`; special: `pending-golden`, `blocked`, `close-on-publish`).
+Label `todo` (states: `todo` / `in-progress` / `done`; special: `pending-golden`, `blocked`, `close-on-publish`).

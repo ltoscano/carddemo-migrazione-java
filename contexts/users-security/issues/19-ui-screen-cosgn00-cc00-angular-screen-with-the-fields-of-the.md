@@ -1,19 +1,22 @@
 ---
-key: users-security/14
-title: UI parity `COSGN00` / CC00: Angular screen + REST back end (`COSGN00C`)
-labels: pending-golden, ctx:users-security, kind:ui
-depends: users-security/04, navigation/14, users-security/11
-order: 155
+key: users-security/19
+title: UI screen `COSGN00` / CC00: Angular screen with the fields of the BMS map (layout)
+labels: todo, ctx:users-security, kind:ui
+depends: navigation/14
+order: 167
 ---
-# UI parity `COSGN00` / CC00: Angular screen + REST back end (`COSGN00C`)
+# UI screen `COSGN00` / CC00: Angular screen with the fields of the BMS map (layout)
 
 ## Objective
-Rewrite the 3270 screen **`COSGN00`** (transaction `CC00`, program `COSGN00C`) as a parity pair: the REST back end (the `COSGN00C` port, issue {{dep:users-security/04}}) and an Angular screen in `ui/src/app/userssecurity/cosgn00/` with the same fields, validations and PF-key behaviour.
+Build the Angular screen that replaces the 3270 screen **`COSGN00`** (transaction `CC00`, program `COSGN00C`): **the same fields as the BMS map**, in the same order, with the same lengths and the same protection. Layout only: no call to the back end, no validation, no PF-key effect (that is the behaviour issue {{dep:users-security/14}}, which depends on this one).
 
 ## Context
-- BMS definition: [`app/bms/COSGN00.bms`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/bms/COSGN00.bms); symbolic map: [`app/cpy-bms/COSGN00.CPY`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cpy-bms/COSGN00.CPY); program [`app/cbl/COSGN00C.cbl`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COSGN00C.cbl).
-- Parity means: every BMS field exists in the Angular form with the same name, order (row/col), maximum length and protection (`ASKIP` = read-only, `UNPROT` = editable, `NUM` = numeric); every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect.
-- Oracle: **static** (BMS definition + COBOL text). Golden screens of the legacy are `blocked` until a CICS runtime exists (see {{dep:users-security/11}}); this issue carries `pending-golden`.
+- BMS definition: [`app/bms/COSGN00.bms`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/bms/COSGN00.bms); symbolic map: [`app/cpy-bms/COSGN00.CPY`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cpy-bms/COSGN00.CPY).
+- **Split (screen / behaviour).** The appearance of a screen is fully defined by its BMS map, so this issue has an oracle today and does not wait for the CICS runtime, for the port of `COSGN00C` or for the golden screens. The behaviour (messages, validations, PF keys, navigation) lives in the COBOL program and is issue {{dep:users-security/14}}.
+- Oracle: **the BMS map**, as extracted in `analysis/bms_fields.tsv` (11 named fields for this map).
+- Screen definition file: `ui/src/app/userssecurity/cosgn00/COSGN00.screen.json`
+- Parity means: every named BMS field exists with the same name, row, column, length, attributes and mode (`ASKIP`/`PROT` = read-only, `UNPROT` = editable, `NUM` = numeric, `DRK` = hidden input, `IC` = initial cursor). The screen is **not** a 3270 emulation (decision D5, ADR-0001): row and column give the order and grouping of the fields, not a 24x80 character grid.
+- Not covered by the oracle yet: the literal labels of the map (unnamed `DFHMDF` with `INITIAL`, e.g. the captions next to the fields) are not in `analysis/bms_fields.tsv`. Copy them from the BMS source with their row/column and list them in the definition file under `labels`; they are not compared by the acceptance test (declared limit).
 
 ### BMS fields (11)
 | Field | Row | Col | Length | Attributes | Mode | In symbolic map |
@@ -30,22 +33,15 @@ Rewrite the 3270 screen **`COSGN00`** (transaction `CC00`, program `COSGN00C`) a
 | `PASSWD` | 20 | 43 | 8 | DRK,FSET,UNPROT | input | yes |
 | `ERRMSG` | 23 | 1 | 78 | ASKIP,BRT,FSET | output | yes |
 
-### PF/AID keys referenced by the program
-- `DFHENTER` at [`app/cbl/COSGN00C.cbl:86`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COSGN00C.cbl#L86)
-- `DFHPF3` at [`app/cbl/COSGN00C.cbl:88`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COSGN00C.cbl#L88)
-
-### Validation paragraphs (behaviour to reproduce)
-- no EDIT/VALID/CHECK paragraph; validations (if any) are inline in the program
-
 ## Suggested steps
-1. Write `COSGN00.screen.ts` (a `ScreenDefinition` generated from the table above, not typed by hand) and the component using the shared `ScreenFormComponent`.
-2. Bind each action key to the REST call of the back-end issue; show the program messages on the error line exactly as in the COBOL (`WS-MESSAGE`).
-3. Add the parity test `COSGN00.parity.spec.ts`: fields vs `analysis/bms_fields.tsv`, lengths, protection, PF-key map.
+1. Generate `ui/src/app/userssecurity/cosgn00/COSGN00.screen.json` from `analysis/bms_fields.tsv` (a script, not typed by hand). Format: `{"map": "COSGN00", "fields": [{"name": "...", "row": 1, "col": 1, "length": 1, "attrb": ["ASKIP", "NORM"], "mode": "output"}, ...], "labels": [{"row": 1, "col": 1, "text": "..."}]}`.
+2. Write the component with the shared `ScreenFormComponent`; it reads the definition file and renders nothing that is not in it.
+3. Add `COSGN00.screen.spec.ts`: the rendered form has exactly the fields of the definition, in row/column order, with `maxlength` = length, read-only for `ASKIP`/`PROT`, password input for `DRK`, initial focus on `IC`.
 
 ## Acceptance criteria
-- [ ] `cd ui && npm test -- --watch=false --include='src/app/userssecurity/cosgn00/**'` is green and includes the field-parity test (all 11 fields).
-- [ ] Each PF key above is bound to the same action as in the COBOL (test per key).
-- [ ] Validation messages: one test per EDIT/VALID/CHECK paragraph above with the message text taken from the COBOL source.
+- [ ] `acceptance/run-all.sh --issue <this issue>` exits 0: `ui/src/app/userssecurity/cosgn00/COSGN00.screen.json` equals the rows of `COSGN00` in `analysis/bms_fields.tsv`, field by field (name, row, col, length, attributes, mode; no field missing, none added).
+- [ ] `cd ui && npm test -- --watch=false --include='src/app/userssecurity/cosgn00/**'` is green and includes the rendering test of step 3.
+- [ ] The diff touches only `ui/src/app/userssecurity/cosgn00/`.
 
 ### How to work on this issue (self-contained)
 - Repository: `ltoscano/carddemo-migrazione-java`. Java module of this context: `contexts/users-security/` (Maven, Java 21, Spring Boot 3.5.16). Run all commands from that directory unless stated otherwise.
@@ -95,17 +91,17 @@ Rule ids are those of `docs/bounded-context-method.md` §2.2 (evidence per progr
 - `R4` - Owner of an entity = the context of the group that contains it (only entities with an online writer).
 
 ## Acceptance (execution compliance)
-- **Acceptance command:** `acceptance/run-all.sh --issue users-security/14` (from the repository root; the issue is `done` only when it exits 0).
+- **Acceptance command:** `acceptance/run-all.sh --issue users-security/19` (from the repository root; the issue is `done` only when it exits 0).
 - Execution compliance = the Java system must reproduce, for the same inputs, what the legacy COBOL produced: (a) program output / screens, (b) resulting state of the data entities, (c) MQ messages put on the queues. The oracle is the golden recorded from the legacy program (GnuCOBOL for batch), never a hand-written expectation.
 - Oracle class **C - static oracle (online program)**: GnuCOBOL cannot run `EXEC CICS`; until a CICS runtime or recorded 3270 sessions exist, the oracle is the BMS map definition (`COSGN00`; field names, positions, lengths from `app/bms`) and the message texts in the COBOL (method document §6.5).
-- Characterization command: `acceptance/run-all.sh --issue users-security/14`; expected result: every BMS field of the map(s) exists in the Java response with the same length, the PF-key transitions match the XCTL/RETURN edges above, data state: no entity written (read-only). Behavioural equivalence on recorded screens stays an open point until the CICS oracle exists (see open decisions).
+- Characterization command: `acceptance/run-all.sh --issue users-security/19`; expected result: every BMS field of the map(s) exists in the Java response with the same length, the PF-key transitions match the XCTL/RETURN edges above, data state: no entity written (read-only). Behavioural equivalence on recorded screens stays an open point until the CICS oracle exists (see open decisions).
 
 ## Acceptance
 
-- Test id: `users-security/14` (type `golden-online`, status `blocked-by-D5`)
-- Command: `acceptance/run-all.sh --issue users-security/14`
-- Oracle: `none yet`
-- Note: UI parity needs CICS screen goldens (D5).
+- Test id: `users-security/19` (type `ui-layout`, status `ready`)
+- Command: `acceptance/run-all.sh --issue users-security/19`
+- Oracle: `analysis/bms_fields.tsv`
+- Compares: field names, row, col, length, attributes, mode
 - Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero.
 
 (Snippet generated by `acceptance/tools/build_manifest.py` from `acceptance/issue-links.json`.)
@@ -126,13 +122,11 @@ Decisions recorded in `docs/open-decisions.md`. All of them are decided; those m
 - Other decisions (not flagged for this issue): D1, D2, D3, D4, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D17, D18.
 
 ## Worktree and labels
-- Create your isolated worktree: `git worktree add ../wt/users-security-14 -b agent/users-security/14` (one worktree per agent and per issue; never share state between agents).
-- Labels: `pending-golden`, `ctx:users-security`, `kind:ui`. `locked:<contract or table>` labels mean only one open issue may hold that lock at a time.
+- Create your isolated worktree: `git worktree add ../wt/users-security-19 -b agent/users-security/19` (one worktree per agent and per issue; never share state between agents).
+- Labels: `todo`, `ctx:users-security`, `kind:ui`. `locked:<contract or table>` labels mean only one open issue may hold that lock at a time.
 
 ## Dependencies (must be `done` first)
-- {{dep:users-security/04}} - Port `COSGN00C` - Signon Screen for the CardDemo Application
 - {{dep:navigation/14}} - Angular shell: workspace, routing, session store and PF-key service
-- {{dep:users-security/11}} - Golden screens for `users-security` (CICS capture, blocked)
 
 ## Status
-Label `pending-golden` (states: `todo` / `in-progress` / `done`; special: `pending-golden`, `blocked`, `close-on-publish`).
+Label `todo` (states: `todo` / `in-progress` / `done`; special: `pending-golden`, `blocked`, `close-on-publish`).

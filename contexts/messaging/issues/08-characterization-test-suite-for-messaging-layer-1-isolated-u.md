@@ -3,7 +3,7 @@ key: messaging/08
 title: Characterization test suite for `messaging` (layer 1: isolated unit tests)
 labels: todo, ctx:messaging, kind:test
 depends: messaging/03, messaging/04, messaging/02
-order: 139
+order: 144
 ---
 # Characterization test suite for `messaging` (layer 1: isolated unit tests)
 

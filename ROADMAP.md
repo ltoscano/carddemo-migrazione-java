@@ -154,66 +154,83 @@ Every issue is verified by its characterization test, run as `acceptance/run-all
 | 126 | `kernel/05` | `kernel` | Characterization test suite for `kernel` (layer 1: isolated unit tests) | kernel/02, kernel/03 |
 | 127 | `accounts/13` | `accounts` | Publish and verify the minimal contract of `accounts` (API + events) | accounts/07, accounts/12, accounts/08, accounts/10, accounts/09, accounts/11, accounts/06 |
 | 128 | `accounts/14` | `accounts` | Characterization test suite for `accounts` (layer 1: isolated unit tests) | accounts/07, accounts/12, accounts/08, accounts/10, accounts/09, accounts/11, accounts/06, accounts/05 |
-| 129 | `accounts/38` | `accounts` | UI parity `COACTUP` / CAUP: Angular screen + REST back end (`COACTUPC`) | accounts/11, navigation/14, accounts/29 |
-| 130 | `accounts/39` | `accounts` | UI parity `COACTVW` / CAVW: Angular screen + REST back end (`COACTVWC`) | accounts/06, navigation/14, accounts/29 |
-| 131 | `branch-migration/06` | `branch-migration` | Publish and verify the minimal contract of `branch-migration` (API + events) | branch-migration/05, branch-migration/04 |
-| 132 | `branch-migration/07` | `branch-migration` | Characterization test suite for `branch-migration` (layer 1: isolated unit tests) | branch-migration/05, branch-migration/04, branch-migration/03 |
-| 133 | `cards/08` | `cards` | Publish and verify the minimal contract of `cards` (API + events) | cards/06, cards/04, cards/05, cards/07 |
-| 134 | `cards/09` | `cards` | Characterization test suite for `cards` (layer 1: isolated unit tests) | cards/06, cards/04, cards/05, cards/07, cards/03 |
-| 135 | `cards/17` | `cards` | UI parity `COCRDLI` / CCLI: Angular screen + REST back end (`COCRDLIC`) | cards/04, navigation/14, cards/14 |
-| 136 | `cards/18` | `cards` | UI parity `COCRDSL` / CCDL: Angular screen + REST back end (`COCRDSLC`) | cards/05, navigation/14, cards/14 |
-| 137 | `cards/19` | `cards` | UI parity `COCRDUP` / CCUP: Angular screen + REST back end (`COCRDUPC`) | cards/07, navigation/14, cards/14 |
-| 138 | `messaging/07` | `messaging` | Publish and verify the minimal contract of `messaging` (API + events) | messaging/03, messaging/04 |
-| 139 | `messaging/08` | `messaging` | Characterization test suite for `messaging` (layer 1: isolated unit tests) | messaging/03, messaging/04, messaging/02 |
-| 140 | `navigation/05` | `navigation` | Publish and verify the minimal contract of `navigation` (API + events) | navigation/03, navigation/04 |
-| 141 | `navigation/06` | `navigation` | Characterization test suite for `navigation` (layer 1: isolated unit tests) | navigation/03, navigation/04, navigation/02 |
-| 142 | `navigation/15` | `navigation` | UI parity `COADM01` / CA00: Angular screen + REST back end (`COADM01C`) | navigation/03, navigation/14, navigation/13 |
-| 143 | `navigation/16` | `navigation` | UI parity `COMEN01` / CM00: Angular screen + REST back end (`COMEN01C`) | navigation/04, navigation/14, navigation/13 |
-| 144 | `statements-consumers/04` | `statements-consumers` | Publish and verify the minimal contract of `statements-consumers` (API + events) | statements-consumers/03 |
-| 145 | `statements-consumers/05` | `statements-consumers` | Characterization test suite for `statements-consumers` (layer 1: isolated unit tests) | statements-consumers/03, statements-consumers/02 |
-| 146 | `transactions/16` | `transactions` | Publish and verify the minimal contract of `transactions` (API + events) | transactions/11, transactions/15, transactions/12, transactions/13, transactions/08, transactions/09, transactions/10, transactions/14 |
-| 147 | `transactions/17` | `transactions` | Characterization test suite for `transactions` (layer 1: isolated unit tests) | transactions/11, transactions/15, transactions/12, transactions/13, transactions/08, transactions/09, transactions/10, transactions/14, transactions/07 |
-| 148 | `transactions/40` | `transactions` | UI parity `COBIL00` / CB00: Angular screen + REST back end (`COBIL00C`) | transactions/13, navigation/14, transactions/25 |
-| 149 | `transactions/41` | `transactions` | UI parity `CORPT00` / CR00: Angular screen + REST back end (`CORPT00C`) | transactions/08, navigation/14, transactions/25 |
-| 150 | `transactions/42` | `transactions` | UI parity `COTRN00` / CT00: Angular screen + REST back end (`COTRN00C`) | transactions/09, navigation/14, transactions/25 |
-| 151 | `transactions/43` | `transactions` | UI parity `COTRN01` / CT01: Angular screen + REST back end (`COTRN01C`) | transactions/10, navigation/14, transactions/25 |
-| 152 | `transactions/44` | `transactions` | UI parity `COTRN02` / CT02: Angular screen + REST back end (`COTRN02C`) | transactions/14, navigation/14, transactions/25 |
-| 153 | `users-security/09` | `users-security` | Publish and verify the minimal contract of `users-security` (API + events) | users-security/04, users-security/05, users-security/06, users-security/07, users-security/08 |
-| 154 | `users-security/10` | `users-security` | Characterization test suite for `users-security` (layer 1: isolated unit tests) | users-security/04, users-security/05, users-security/06, users-security/07, users-security/08, users-security/03 |
-| 155 | `users-security/14` | `users-security` | UI parity `COSGN00` / CC00: Angular screen + REST back end (`COSGN00C`) | users-security/04, navigation/14, users-security/11 |
-| 156 | `users-security/15` | `users-security` | UI parity `COUSR00` / CU00: Angular screen + REST back end (`COUSR00C`) | users-security/05, navigation/14, users-security/11 |
-| 157 | `users-security/16` | `users-security` | UI parity `COUSR01` / CU01: Angular screen + REST back end (`COUSR01C`) | users-security/06, navigation/14, users-security/11 |
-| 158 | `users-security/17` | `users-security` | UI parity `COUSR02` / CU02: Angular screen + REST back end (`COUSR02C`) | users-security/07, navigation/14, users-security/11 |
-| 159 | `users-security/18` | `users-security` | UI parity `COUSR03` / CU03: Angular screen + REST back end (`COUSR03C`) | users-security/08, navigation/14, users-security/11 |
+| 129 | `accounts/40` | `accounts` | UI screen `COACTUP` / CAUP: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 130 | `accounts/38` | `accounts` | UI behaviour `COACTUP` / CAUP: messages, validations, PF keys and navigation (`COACTUPC`) | accounts/11, navigation/14, accounts/29, accounts/40 |
+| 131 | `accounts/41` | `accounts` | UI screen `COACTVW` / CAVW: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 132 | `accounts/39` | `accounts` | UI behaviour `COACTVW` / CAVW: messages, validations, PF keys and navigation (`COACTVWC`) | accounts/06, navigation/14, accounts/29, accounts/41 |
+| 133 | `branch-migration/06` | `branch-migration` | Publish and verify the minimal contract of `branch-migration` (API + events) | branch-migration/05, branch-migration/04 |
+| 134 | `branch-migration/07` | `branch-migration` | Characterization test suite for `branch-migration` (layer 1: isolated unit tests) | branch-migration/05, branch-migration/04, branch-migration/03 |
+| 135 | `cards/08` | `cards` | Publish and verify the minimal contract of `cards` (API + events) | cards/06, cards/04, cards/05, cards/07 |
+| 136 | `cards/09` | `cards` | Characterization test suite for `cards` (layer 1: isolated unit tests) | cards/06, cards/04, cards/05, cards/07, cards/03 |
+| 137 | `cards/20` | `cards` | UI screen `COCRDLI` / CCLI: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 138 | `cards/17` | `cards` | UI behaviour `COCRDLI` / CCLI: messages, validations, PF keys and navigation (`COCRDLIC`) | cards/04, navigation/14, cards/14, cards/20 |
+| 139 | `cards/21` | `cards` | UI screen `COCRDSL` / CCDL: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 140 | `cards/18` | `cards` | UI behaviour `COCRDSL` / CCDL: messages, validations, PF keys and navigation (`COCRDSLC`) | cards/05, navigation/14, cards/14, cards/21 |
+| 141 | `cards/22` | `cards` | UI screen `COCRDUP` / CCUP: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 142 | `cards/19` | `cards` | UI behaviour `COCRDUP` / CCUP: messages, validations, PF keys and navigation (`COCRDUPC`) | cards/07, navigation/14, cards/14, cards/22 |
+| 143 | `messaging/07` | `messaging` | Publish and verify the minimal contract of `messaging` (API + events) | messaging/03, messaging/04 |
+| 144 | `messaging/08` | `messaging` | Characterization test suite for `messaging` (layer 1: isolated unit tests) | messaging/03, messaging/04, messaging/02 |
+| 145 | `navigation/05` | `navigation` | Publish and verify the minimal contract of `navigation` (API + events) | navigation/03, navigation/04 |
+| 146 | `navigation/06` | `navigation` | Characterization test suite for `navigation` (layer 1: isolated unit tests) | navigation/03, navigation/04, navigation/02 |
+| 147 | `navigation/17` | `navigation` | UI screen `COADM01` / CA00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 148 | `navigation/15` | `navigation` | UI behaviour `COADM01` / CA00: messages, validations, PF keys and navigation (`COADM01C`) | navigation/03, navigation/14, navigation/13, navigation/17 |
+| 149 | `navigation/18` | `navigation` | UI screen `COMEN01` / CM00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 150 | `navigation/16` | `navigation` | UI behaviour `COMEN01` / CM00: messages, validations, PF keys and navigation (`COMEN01C`) | navigation/04, navigation/14, navigation/13, navigation/18 |
+| 151 | `statements-consumers/04` | `statements-consumers` | Publish and verify the minimal contract of `statements-consumers` (API + events) | statements-consumers/03 |
+| 152 | `statements-consumers/05` | `statements-consumers` | Characterization test suite for `statements-consumers` (layer 1: isolated unit tests) | statements-consumers/03, statements-consumers/02 |
+| 153 | `transactions/16` | `transactions` | Publish and verify the minimal contract of `transactions` (API + events) | transactions/11, transactions/15, transactions/12, transactions/13, transactions/08, transactions/09, transactions/10, transactions/14 |
+| 154 | `transactions/17` | `transactions` | Characterization test suite for `transactions` (layer 1: isolated unit tests) | transactions/11, transactions/15, transactions/12, transactions/13, transactions/08, transactions/09, transactions/10, transactions/14, transactions/07 |
+| 155 | `transactions/45` | `transactions` | UI screen `COBIL00` / CB00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 156 | `transactions/40` | `transactions` | UI behaviour `COBIL00` / CB00: messages, validations, PF keys and navigation (`COBIL00C`) | transactions/13, navigation/14, transactions/25, transactions/45 |
+| 157 | `transactions/46` | `transactions` | UI screen `CORPT00` / CR00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 158 | `transactions/41` | `transactions` | UI behaviour `CORPT00` / CR00: messages, validations, PF keys and navigation (`CORPT00C`) | transactions/08, navigation/14, transactions/25, transactions/46 |
+| 159 | `transactions/47` | `transactions` | UI screen `COTRN00` / CT00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 160 | `transactions/42` | `transactions` | UI behaviour `COTRN00` / CT00: messages, validations, PF keys and navigation (`COTRN00C`) | transactions/09, navigation/14, transactions/25, transactions/47 |
+| 161 | `transactions/48` | `transactions` | UI screen `COTRN01` / CT01: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 162 | `transactions/43` | `transactions` | UI behaviour `COTRN01` / CT01: messages, validations, PF keys and navigation (`COTRN01C`) | transactions/10, navigation/14, transactions/25, transactions/48 |
+| 163 | `transactions/49` | `transactions` | UI screen `COTRN02` / CT02: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 164 | `transactions/44` | `transactions` | UI behaviour `COTRN02` / CT02: messages, validations, PF keys and navigation (`COTRN02C`) | transactions/14, navigation/14, transactions/25, transactions/49 |
+| 165 | `users-security/09` | `users-security` | Publish and verify the minimal contract of `users-security` (API + events) | users-security/04, users-security/05, users-security/06, users-security/07, users-security/08 |
+| 166 | `users-security/10` | `users-security` | Characterization test suite for `users-security` (layer 1: isolated unit tests) | users-security/04, users-security/05, users-security/06, users-security/07, users-security/08, users-security/03 |
+| 167 | `users-security/19` | `users-security` | UI screen `COSGN00` / CC00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 168 | `users-security/14` | `users-security` | UI behaviour `COSGN00` / CC00: messages, validations, PF keys and navigation (`COSGN00C`) | users-security/04, navigation/14, users-security/11, users-security/19 |
+| 169 | `users-security/20` | `users-security` | UI screen `COUSR00` / CU00: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 170 | `users-security/15` | `users-security` | UI behaviour `COUSR00` / CU00: messages, validations, PF keys and navigation (`COUSR00C`) | users-security/05, navigation/14, users-security/11, users-security/20 |
+| 171 | `users-security/21` | `users-security` | UI screen `COUSR01` / CU01: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 172 | `users-security/16` | `users-security` | UI behaviour `COUSR01` / CU01: messages, validations, PF keys and navigation (`COUSR01C`) | users-security/06, navigation/14, users-security/11, users-security/21 |
+| 173 | `users-security/22` | `users-security` | UI screen `COUSR02` / CU02: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 174 | `users-security/17` | `users-security` | UI behaviour `COUSR02` / CU02: messages, validations, PF keys and navigation (`COUSR02C`) | users-security/07, navigation/14, users-security/11, users-security/22 |
+| 175 | `users-security/23` | `users-security` | UI screen `COUSR03` / CU03: Angular screen with the fields of the BMS map (layout) | navigation/14 |
+| 176 | `users-security/18` | `users-security` | UI behaviour `COUSR03` / CU03: messages, validations, PF keys and navigation (`COUSR03C`) | users-security/08, navigation/14, users-security/11, users-security/23 |
 
 ## Wave 4 - integration (layer 2) and end-to-end (layer 3) tests
 
 | # | Key | Context | Title | Depends on |
 |---|---|---|---|---|
-| 160 | `accounts/15` | `accounts` | Integration test `accounts` ↔ `branch-migration` (layer 2) | accounts/14, branch-migration/07 |
-| 161 | `accounts/16` | `accounts` | Integration test `accounts` ↔ `messaging` (layer 2) | accounts/14, messaging/08 |
-| 162 | `accounts/17` | `accounts` | Integration test `accounts` ↔ `statements-consumers` (layer 2) | accounts/14, statements-consumers/05 |
-| 163 | `accounts/18` | `accounts` | Integration test `accounts` ↔ `transactions` (layer 2) | accounts/14, transactions/17 |
-| 164 | `accounts/19` | `accounts` | End-to-end flow `BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL` (layer 3) | accounts/12, kernel/02 |
-| 165 | `accounts/20` | `accounts` | End-to-end flow `BATCH-CREASTMT` (layer 3) | accounts/10 |
-| 166 | `accounts/21` | `accounts` | End-to-end flow `BATCH-READACCT` (layer 3) | accounts/07 |
-| 167 | `accounts/22` | `accounts` | End-to-end flow `BATCH-READCUST` (layer 3) | accounts/08 |
-| 168 | `accounts/23` | `accounts` | End-to-end flow `ONLINE-CAUP` (layer 3) | accounts/11, navigation/04, users-security/04 |
-| 169 | `branch-migration/08` | `branch-migration` | Integration test `branch-migration` ↔ `cards` (layer 2) | branch-migration/07, cards/09 |
-| 170 | `branch-migration/09` | `branch-migration` | Integration test `branch-migration` ↔ `transactions` (layer 2) | branch-migration/07, transactions/17 |
-| 171 | `branch-migration/10` | `branch-migration` | End-to-end flow `BATCH-CBEXPORT` (layer 3) | branch-migration/05 |
-| 172 | `branch-migration/11` | `branch-migration` | End-to-end flow `BATCH-CBIMPORT` (layer 3) | branch-migration/04 |
-| 173 | `cards/10` | `cards` | Integration test `cards` ↔ `statements-consumers` (layer 2) | cards/09, statements-consumers/05 |
-| 174 | `cards/11` | `cards` | End-to-end flow `BATCH-READCARD` (layer 3) | cards/06 |
-| 175 | `cards/12` | `cards` | End-to-end flow `ONLINE-CCUP` (layer 3) | cards/07, navigation/04, users-security/04 |
-| 176 | `navigation/07` | `navigation` | End-to-end flow `ONLINE-CB00` (layer 3) | transactions/13, navigation/04, users-security/04 |
-| 177 | `navigation/08` | `navigation` | End-to-end flow `ONLINE-CT02` (layer 3) | navigation/04, users-security/04, transactions/14 |
-| 178 | `navigation/09` | `navigation` | End-to-end flow `ONLINE-CU01` (layer 3) | navigation/03, users-security/04, users-security/06 |
-| 179 | `navigation/10` | `navigation` | End-to-end flow `ONLINE-CU02` (layer 3) | navigation/03, users-security/04, users-security/07 |
-| 180 | `navigation/11` | `navigation` | End-to-end flow `ONLINE-CU03` (layer 3) | navigation/03, users-security/04, users-security/08 |
-| 181 | `navigation/12` | `navigation` | PF-key sequence simulator and BMS-vs-REST screen comparison | messaging/03, accounts/11, accounts/06, navigation/03, transactions/13, cards/04, cards/05, cards/07, messaging/04, navigation/04, transactions/08, users-security/04, transactions/09, transactions/10, transactions/14, users-security/05, users-security/06, users-security/07, users-security/08 |
-| 182 | `statements-consumers/06` | `statements-consumers` | Integration test `statements-consumers` ↔ `transactions` (layer 2) | statements-consumers/05, transactions/17 |
-| 183 | `transactions/18` | `transactions` | Integration test `transactions` ↔ `users-security` (layer 2) | transactions/17, users-security/10 |
-| 184 | `transactions/19` | `transactions` | End-to-end flow `BATCH-POSTTRAN` (layer 3) | transactions/15 |
-| 185 | `transactions/20` | `transactions` | End-to-end flow `BATCH-READXREF` (layer 3) | transactions/11 |
-| 186 | `transactions/21` | `transactions` | End-to-end flow `BATCH-TRANREPT` (layer 3) | transactions/12 |
+| 177 | `accounts/15` | `accounts` | Integration test `accounts` ↔ `branch-migration` (layer 2) | accounts/14, branch-migration/07 |
+| 178 | `accounts/16` | `accounts` | Integration test `accounts` ↔ `messaging` (layer 2) | accounts/14, messaging/08 |
+| 179 | `accounts/17` | `accounts` | Integration test `accounts` ↔ `statements-consumers` (layer 2) | accounts/14, statements-consumers/05 |
+| 180 | `accounts/18` | `accounts` | Integration test `accounts` ↔ `transactions` (layer 2) | accounts/14, transactions/17 |
+| 181 | `accounts/19` | `accounts` | End-to-end flow `BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL` (layer 3) | accounts/12, kernel/02 |
+| 182 | `accounts/20` | `accounts` | End-to-end flow `BATCH-CREASTMT` (layer 3) | accounts/10 |
+| 183 | `accounts/21` | `accounts` | End-to-end flow `BATCH-READACCT` (layer 3) | accounts/07 |
+| 184 | `accounts/22` | `accounts` | End-to-end flow `BATCH-READCUST` (layer 3) | accounts/08 |
+| 185 | `accounts/23` | `accounts` | End-to-end flow `ONLINE-CAUP` (layer 3) | accounts/11, navigation/04, users-security/04 |
+| 186 | `branch-migration/08` | `branch-migration` | Integration test `branch-migration` ↔ `cards` (layer 2) | branch-migration/07, cards/09 |
+| 187 | `branch-migration/09` | `branch-migration` | Integration test `branch-migration` ↔ `transactions` (layer 2) | branch-migration/07, transactions/17 |
+| 188 | `branch-migration/10` | `branch-migration` | End-to-end flow `BATCH-CBEXPORT` (layer 3) | branch-migration/05 |
+| 189 | `branch-migration/11` | `branch-migration` | End-to-end flow `BATCH-CBIMPORT` (layer 3) | branch-migration/04 |
+| 190 | `cards/10` | `cards` | Integration test `cards` ↔ `statements-consumers` (layer 2) | cards/09, statements-consumers/05 |
+| 191 | `cards/11` | `cards` | End-to-end flow `BATCH-READCARD` (layer 3) | cards/06 |
+| 192 | `cards/12` | `cards` | End-to-end flow `ONLINE-CCUP` (layer 3) | cards/07, navigation/04, users-security/04 |
+| 193 | `navigation/07` | `navigation` | End-to-end flow `ONLINE-CB00` (layer 3) | transactions/13, navigation/04, users-security/04 |
+| 194 | `navigation/08` | `navigation` | End-to-end flow `ONLINE-CT02` (layer 3) | navigation/04, users-security/04, transactions/14 |
+| 195 | `navigation/09` | `navigation` | End-to-end flow `ONLINE-CU01` (layer 3) | navigation/03, users-security/04, users-security/06 |
+| 196 | `navigation/10` | `navigation` | End-to-end flow `ONLINE-CU02` (layer 3) | navigation/03, users-security/04, users-security/07 |
+| 197 | `navigation/11` | `navigation` | End-to-end flow `ONLINE-CU03` (layer 3) | navigation/03, users-security/04, users-security/08 |
+| 198 | `navigation/12` | `navigation` | PF-key sequence simulator and BMS-vs-REST screen comparison | messaging/03, accounts/11, accounts/06, navigation/03, transactions/13, cards/04, cards/05, cards/07, messaging/04, navigation/04, transactions/08, users-security/04, transactions/09, transactions/10, transactions/14, users-security/05, users-security/06, users-security/07, users-security/08 |
+| 199 | `statements-consumers/06` | `statements-consumers` | Integration test `statements-consumers` ↔ `transactions` (layer 2) | statements-consumers/05, transactions/17 |
+| 200 | `transactions/18` | `transactions` | Integration test `transactions` ↔ `users-security` (layer 2) | transactions/17, users-security/10 |
+| 201 | `transactions/19` | `transactions` | End-to-end flow `BATCH-POSTTRAN` (layer 3) | transactions/15 |
+| 202 | `transactions/20` | `transactions` | End-to-end flow `BATCH-READXREF` (layer 3) | transactions/11 |
+| 203 | `transactions/21` | `transactions` | End-to-end flow `BATCH-TRANREPT` (layer 3) | transactions/12 |

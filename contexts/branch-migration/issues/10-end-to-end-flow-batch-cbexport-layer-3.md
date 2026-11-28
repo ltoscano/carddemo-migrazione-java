@@ -3,7 +3,7 @@ key: branch-migration/10
 title: End-to-end flow `BATCH-CBEXPORT` (layer 3)
 labels: todo, ctx:branch-migration, kind:test
 depends: branch-migration/05
-order: 171
+order: 188
 ---
 # End-to-end flow `BATCH-CBEXPORT` (layer 3)
 

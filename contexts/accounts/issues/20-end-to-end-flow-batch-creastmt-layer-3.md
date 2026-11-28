@@ -3,7 +3,7 @@ key: accounts/20
 title: End-to-end flow `BATCH-CREASTMT` (layer 3)
 labels: todo, ctx:accounts, kind:test
 depends: accounts/10
-order: 165
+order: 182
 ---
 # End-to-end flow `BATCH-CREASTMT` (layer 3)
 

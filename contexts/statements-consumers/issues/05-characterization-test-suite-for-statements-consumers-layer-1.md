@@ -3,7 +3,7 @@ key: statements-consumers/05
 title: Characterization test suite for `statements-consumers` (layer 1: isolated unit tests)
 labels: todo, ctx:statements-consumers, kind:test
 depends: statements-consumers/03, statements-consumers/02
-order: 145
+order: 152
 ---
 # Characterization test suite for `statements-consumers` (layer 1: isolated unit tests)
 

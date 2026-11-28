@@ -3,7 +3,7 @@ key: accounts/22
 title: End-to-end flow `BATCH-READCUST` (layer 3)
 labels: todo, ctx:accounts, kind:test
 depends: accounts/08
-order: 167
+order: 184
 ---
 # End-to-end flow `BATCH-READCUST` (layer 3)
 

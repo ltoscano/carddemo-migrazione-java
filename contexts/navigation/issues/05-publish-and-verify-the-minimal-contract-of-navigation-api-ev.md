@@ -3,7 +3,7 @@ key: navigation/05
 title: Publish and verify the minimal contract of `navigation` (API + events)
 labels: todo, ctx:navigation, kind:contract, locked:contract-navigation
 depends: navigation/03, navigation/04
-order: 140
+order: 145
 ---
 # Publish and verify the minimal contract of `navigation` (API + events)
 

@@ -3,7 +3,7 @@ key: cards/08
 title: Publish and verify the minimal contract of `cards` (API + events)
 labels: todo, ctx:cards, kind:contract, locked:contract-cards
 depends: cards/06, cards/04, cards/05, cards/07
-order: 133
+order: 135
 ---
 # Publish and verify the minimal contract of `cards` (API + events)
 

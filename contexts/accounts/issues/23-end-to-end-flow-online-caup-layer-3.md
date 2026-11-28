@@ -3,7 +3,7 @@ key: accounts/23
 title: End-to-end flow `ONLINE-CAUP` (layer 3)
 labels: todo, ctx:accounts, kind:test
 depends: accounts/11, navigation/04, users-security/04
-order: 168
+order: 185
 ---
 # End-to-end flow `ONLINE-CAUP` (layer 3)
 

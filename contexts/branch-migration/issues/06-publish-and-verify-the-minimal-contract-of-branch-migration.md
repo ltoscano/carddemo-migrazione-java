@@ -3,7 +3,7 @@ key: branch-migration/06
 title: Publish and verify the minimal contract of `branch-migration` (API + events)
 labels: todo, ctx:branch-migration, kind:contract, locked:contract-branch-migration
 depends: branch-migration/05, branch-migration/04
-order: 131
+order: 133
 ---
 # Publish and verify the minimal contract of `branch-migration` (API + events)
 

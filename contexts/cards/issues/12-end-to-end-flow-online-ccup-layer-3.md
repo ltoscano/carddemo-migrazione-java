@@ -3,7 +3,7 @@ key: cards/12
 title: End-to-end flow `ONLINE-CCUP` (layer 3)
 labels: todo, ctx:cards, kind:test
 depends: cards/07, navigation/04, users-security/04
-order: 175
+order: 192
 ---
 # End-to-end flow `ONLINE-CCUP` (layer 3)
 

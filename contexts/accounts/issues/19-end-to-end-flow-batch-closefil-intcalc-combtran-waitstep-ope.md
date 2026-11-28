@@ -3,7 +3,7 @@ key: accounts/19
 title: End-to-end flow `BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL` (layer 3)
 labels: todo, ctx:accounts, kind:test
 depends: accounts/12, kernel/02
-order: 164
+order: 181
 ---
 # End-to-end flow `BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL` (layer 3)
 
