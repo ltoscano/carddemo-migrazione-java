@@ -1,0 +1,11 @@
+{
+ "_doc": "Oracle of the XA tests (target pattern 'GET request + INSERT on PostgreSQL + PUT reply = one XA transaction'). This is NOT an equivalence with the legacy: COACCT01/CODATE01 never update data together with the PUT (see decision D2).",
+ "images": {"postgres": "postgres:17.12", "artemis": "apache/activemq-artemis:2.44.0"},
+ "xa_on": {"command": "mvn -B test", "tests": 9, "failures": 0, "errors": 0, "skipped": 0,
+           "classes": {"dev.migration.messaging.ContractTest": 6, "dev.migration.messaging.XaAtomicityTargetPatternTest": 3}},
+ "xa_off": {"command": "mvn -B test -Dtest=XaAtomicityTargetPatternTest -DargLine=-Dmessaging.xa.enabled=false",
+            "test_class": "XaAtomicityTargetPatternTest", "disable_property": "messaging.xa.enabled",
+            "tests": 3, "failures": 2, "errors": 0,
+            "must_fail": ["rollbackAfterDbWriteLeavesNoRowNoReplyAndKeepsRequest", "rollbackAfterSendLeavesNoRowNoReplyAndKeepsRequest"],
+            "must_pass": ["commitPublishesReplyAndWritesRow"]}
+}

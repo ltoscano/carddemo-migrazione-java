@@ -1,0 +1,32 @@
+{
+ "_doc": "Decision references and per-item reasons used by build_manifest.py. Numbering D1-D7 follows the seven blocking points of the CardDemo analysis; texts are provisional until docs/open-decisions.md is finalised.",
+ "decisions": {
+  "D1": {"title": "Contested batch programs (two partitioners disagree)", "programs": ["CBACT03C", "CBACT04C", "CBSTM03A", "CBSTM03B", "CBTRN02C"], "effect": "context assignment may change; the golden comparison does not depend on it"},
+  "D2": {"title": "XA vs transactional outbox", "programs": ["COACCT01", "CODATE01"], "issue_kinds": ["mq"], "effect": "xa tests verify the XA target pattern only"},
+  "D3": {"title": "MQ input queue name not in the repository", "programs": ["COACCT01", "CODATE01"], "effect": "the MQ golden uses a harness trigger queue name (ACCEPTANCE.ACCT.REQUEST) that never appears in payloads"},
+  "D4": {"title": "Goldens for batch programs that write", "programs": ["CBSTM03A", "CBSTM03B", "CBTRN01C", "CBTRN03C", "CBEXPORT", "CBIMPORT"], "effect": "CBTRN02C and CBACT04C are covered; the listed ones are still pending"},
+  "D5": {"title": "Goldens for CICS screens", "effect": "every online/UI test is blocked until screen goldens exist"},
+  "D6": {"title": "Owner of CARDXREF", "entities": ["CARDXREF"], "effect": "the CARDXREF round-trip test is ready whatever the owner; only its context label may move"},
+  "D7": {"title": "Sign and code page of amounts in MQ messages", "programs": ["COACCT01"], "effect": "the COACCT01 golden pins the GnuCOBOL/ASCII rendering (EBCDIC overpunch, e.g. '{'); z/OS EBCDIC conversion is not covered"}
+ },
+ "mq_programs": ["COACCT01", "CODATE01"],
+ "online_only_contexts": ["navigation", "users-security"],
+ "blocked": {"COBSWAIT": "pending-golden"},
+ "data_load_jobs": {"ACCTFILE": "ACCTDATA", "CARDFILE": "CARDDATA", "CUSTFILE": "CUSTDATA", "XREFFILE": "CARDXREF", "TCATBALF": "TCATBALF", "DISCGRP": "DISCGRP", "TRANCATG": "TRANCATG", "TRANTYPE": "TRANTYPE"},
+ "pending_reasons": {
+  "CODATE01": "MQ golden not generated: the reply is the system date/time (N2, CICS ASKTIME/FORMATTIME), not stubbed by tools/golden/cics_prep.py; needs a fixed-clock stub and a mask.",
+  "CBSTM03A": "needs the CREASTMT SORT step (TRXFL staging file) emulated before the program can run under GnuCOBOL (D4).",
+  "CBSTM03B": "called by CBSTM03A; same CREASTMT prerequisite (D4).",
+  "CBTRN01C": "not generated yet (D4): reads DALYTRAN/CUSTFILE/XREFFILE/CARDFILE/ACCTFILE/TRANFILE; feasible with the existing loaders.",
+  "CBTRN03C": "needs the TRANREPT SORT/INCLUDE step (date filter on TRAN-PROC-TS) emulated and a DATEPARM file (D4).",
+  "CBEXPORT": "export with N1/N5/N6 nondeterminism (timestamps, sequence) and EXPORT layout: masks not defined yet (D4).",
+  "CBIMPORT": "needs an EXPORT file produced by CBEXPORT (D4).",
+  "COBSWAIT": "utility that only waits (MVSWAIT assembler); no observable output to compare.",
+  "CSUTLDTC": "date validation subroutine calling the LE service CEEDAYS, which GnuCOBOL does not provide; needs a CEEDAYS stub.",
+  "USRSEC": "no ASCII fixture for USRSEC in app/data/ASCII (users are created online).",
+  "EXPORT": "EXPORT records only exist after running CBEXPORT (pending, D4).",
+  "TRXFL": "staging file produced by the CREASTMT SORT step; no COBOL writer (open point 2).",
+  "TRANFILE": "the TRANFILE job loads TRANSACT from a backup dataset that is not in app/data/ASCII.",
+  "BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL": "chain includes CICS file close/open (CEMT via TSO), a SORT (COMBTRAN) and a wait step; only INTCALC (CBACT04C) has a golden."
+ }
+}

@@ -1,0 +1,15 @@
+GET  ACCEPTANCE.ACCT.REQUEST                          COR00000001
+PUT  CARD.DEMO.REPLY.ACCT                             COR00000001
+SYNC
+GET  ACCEPTANCE.ACCT.REQUEST                          COR00000002
+PUT  CARD.DEMO.REPLY.ACCT                             COR00000002
+SYNC
+GET  ACCEPTANCE.ACCT.REQUEST                          COR00000003
+PUT  CARD.DEMO.REPLY.ACCT                             COR00000003
+SYNC
+GET  ACCEPTANCE.ACCT.REQUEST                          COR00000004
+PUT  CARD.DEMO.REPLY.ACCT                             COR00000004
+SYNC
+GET  ACCEPTANCE.ACCT.REQUEST                          COR00000005
+PUT  CARD.DEMO.REPLY.ACCT                             COR00000005
+SYNC

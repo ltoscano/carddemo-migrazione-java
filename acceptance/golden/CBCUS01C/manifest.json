@@ -1,0 +1,58 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "commands": [
+  "cobc -x -fsign=EBCDIC -fassign-clause=ibm -I $LEGACY_REPO/app/cpy -o $WORK/CBCUS01C $LEGACY_REPO/app/cbl/CBCUS01C.cbl $TOOLS/cobol/ceestub.cob",
+  "DD_CUSTFILE=$WORK/CUSTFILE.dat $WORK/CBCUS01C"
+ ],
+ "context": "accounts",
+ "env": {
+  "LC_ALL": "C"
+ },
+ "expected_sha256": {
+  "expected/mq/.none": "368c9e452f40e386590115c03d44c8129d4d5db03d3fac0042757a21b91fa710",
+  "expected/rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "expected/stdout": "4113c6194ef8bedfdba73240a97cb9ffaaec619952887c26528139b378386ad9"
+ },
+ "golden_version": "a4116ecbb68696153e12150471dab4e1b69ba0b3fb3464fc8e4aee3cf89c1c46",
+ "inputs": {
+  "CUSTFILE": {
+   "alternate_key": null,
+   "entity": "CUSTDATA",
+   "file": "input/CUSTDATA.txt",
+   "key": [
+    0,
+    9
+   ],
+   "legacy_sha256": "d8cfa5b77fa61614329e73ebde9052367ea31cc1b08f9056fa869f949fef9991",
+   "legacy_source": "app/data/ASCII/custdata.txt",
+   "organization": "indexed",
+   "reclen": 500,
+   "records": 50,
+   "sha256": "d8cfa5b77fa61614329e73ebde9052367ea31cc1b08f9056fa869f949fef9991"
+  }
+ },
+ "jcl": "app/jcl/READCUST.jcl",
+ "kind": "golden-batch",
+ "legacy_commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+ "legacy_repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+ "mq": null,
+ "notes": null,
+ "outputs": {},
+ "program": "CBCUS01C",
+ "regenerate": "acceptance/tools/golden/gen-golden.sh --program CBCUS01C  # only with a golden-change issue",
+ "return_code": 0,
+ "run_env": null,
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": "233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714"
+ },
+ "stdout_lines": 102,
+ "stdout_masks": [],
+ "stubs": {
+  "ceestub.cob": "5605118d9a5601093222998ddffcdb98e5f5474144e5466c35632b1eece24dcf"
+ }
+}

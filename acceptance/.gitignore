@@ -1,0 +1,9 @@
+# Run outputs are local: never commit them.
+reports/*
+!reports/.gitkeep
+__pycache__/
+*.pyc
+# Scratch directories created by tools/golden/gen-golden.sh --out or by adapters
+work/
+tmp/
+target/

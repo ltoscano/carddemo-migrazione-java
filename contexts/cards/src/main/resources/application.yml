@@ -1,0 +1,9 @@
+cards:
+  repository: memory        # memory | jpa  (persistence adapter, see README)
+  page-size: 7              # WS-MAX-SCREEN-LINES, app/cbl/COCRDLIC.cbl:177-178
+spring:
+  jpa:
+    hibernate.ddl-auto: none   # the schema is in schema.sql (derived from CVACT02Y)
+    open-in-view: false
+  datasource:
+    url: jdbc:h2:mem:cards;MODE=PostgreSQL;DB_CLOSE_DELAY=-1

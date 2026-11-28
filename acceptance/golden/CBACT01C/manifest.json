@@ -1,0 +1,96 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "commands": [
+  "cobc -x -fsign=EBCDIC -fassign-clause=ibm -I $LEGACY_REPO/app/cpy -o $WORK/CBACT01C $LEGACY_REPO/app/cbl/CBACT01C.cbl $TOOLS/cobol/ceestub.cob $TOOLS/cobol/cobdatft.cob",
+  "DD_ACCTFILE=$WORK/ACCTFILE.dat DD_ARRYFILE=$WORK/ARRYFILE.dat DD_OUTFILE=$WORK/OUTFILE.dat DD_VBRCFILE=$WORK/VBRCFILE.dat $WORK/CBACT01C"
+ ],
+ "context": "accounts",
+ "env": {
+  "LC_ALL": "C"
+ },
+ "expected_sha256": {
+  "expected/data/ARRYFILE.hex": "68ec20ff4cde4ffaa842e18c76994575619f02d9c18b59de8334c9cd656633f0",
+  "expected/data/OUTFILE.hex": "6c22a1fe4daea8c3a6c941a4fb5cf78eeb1482cd00ff99f7993c1e3c0982264d",
+  "expected/data/VBRCFILE.hex": "c786d5c50878d24b599e1e6447ac6b97bde3ed9f92b2d3da57631eab16f0a0ae",
+  "expected/mq/.none": "368c9e452f40e386590115c03d44c8129d4d5db03d3fac0042757a21b91fa710",
+  "expected/rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "expected/stdout": "9fcd6cd495c690f1247f868c95cbfeca0bec59b8c39b14ae3cd06349afb44be6"
+ },
+ "golden_version": "1cc07261cbf6712197e768a29f7867062f43400637b26021ae86fbe6ac4c7702",
+ "inputs": {
+  "ACCTFILE": {
+   "alternate_key": null,
+   "entity": "ACCTDATA",
+   "file": "input/ACCTDATA.txt",
+   "key": [
+    0,
+    11
+   ],
+   "legacy_sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260",
+   "legacy_source": "app/data/ASCII/acctdata.txt",
+   "organization": "indexed",
+   "reclen": 300,
+   "records": 50,
+   "sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260"
+  }
+ },
+ "jcl": "app/jcl/READACCT.jcl",
+ "kind": "golden-batch",
+ "legacy_commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+ "legacy_repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+ "mq": null,
+ "notes": "COBDATFT is an assembler routine (app/asm/COBDATFT.asm); cobdatft.cob is a byte-for-byte COBOL port of it. CBACT01C never CLOSEs OUTFILE/ARRYFILE/VBRCFILE; with GnuCOBOL's default ASSIGN semantics the implicit CLOSE at run end intermittently segfaults (rc 139) after all output is written. -fassign-clause=ibm (IBM meaning of ASSIGN TO name = external DD name) removes the crash; outputs are byte-identical.",
+ "outputs": {
+  "ARRYFILE": {
+   "entity": null,
+   "file": "expected/data/ARRYFILE.hex",
+   "format": "hex",
+   "key": null,
+   "mask": [],
+   "organization": "sequential",
+   "reclen": 110,
+   "records": 50,
+   "sha256": "68ec20ff4cde4ffaa842e18c76994575619f02d9c18b59de8334c9cd656633f0"
+  },
+  "OUTFILE": {
+   "entity": null,
+   "file": "expected/data/OUTFILE.hex",
+   "format": "hex",
+   "key": null,
+   "mask": [],
+   "organization": "sequential",
+   "reclen": 107,
+   "records": 50,
+   "sha256": "6c22a1fe4daea8c3a6c941a4fb5cf78eeb1482cd00ff99f7993c1e3c0982264d"
+  },
+  "VBRCFILE": {
+   "entity": null,
+   "file": "expected/data/VBRCFILE.hex",
+   "format": "hex",
+   "key": null,
+   "mask": [],
+   "organization": "varseq",
+   "reclen": null,
+   "records": 100,
+   "sha256": "c786d5c50878d24b599e1e6447ac6b97bde3ed9f92b2d3da57631eab16f0a0ae"
+  }
+ },
+ "program": "CBACT01C",
+ "regenerate": "acceptance/tools/golden/gen-golden.sh --program CBACT01C  # only with a golden-change issue",
+ "return_code": 0,
+ "run_env": null,
+ "sources": {
+  "app/cbl/CBACT01C.cbl": "f8eb6e3a561ff96a1889a8f777a8998850a11dddae221da2c5018067d7b95551"
+ },
+ "stdout_lines": 752,
+ "stdout_masks": [],
+ "stubs": {
+  "ceestub.cob": "5605118d9a5601093222998ddffcdb98e5f5474144e5466c35632b1eece24dcf",
+  "cobdatft.cob": "59f304780b82071e4680fc95e5dbfb1444684524070ea5734f687168eeddebfd"
+ }
+}

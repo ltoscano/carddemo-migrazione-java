@@ -1,0 +1,22 @@
+# Local infrastructure for the messaging context. Executed without changes on 2026-11-28 12:18-12:20 (Europe/Rome): postgres:17 (17.12) and apache/activemq-artemis:2.44.0.
+# Result: with XA enabled 9/9 tests pass; with XA disabled the 2 rollback tests fail (3 and 7 leftover rows), which is the negative control.
+# Alternative without Docker: scripts/start-local-infra.sh (same Artemis version 2.44.0, PostgreSQL 17 from apt).
+services:
+  artemis:
+    image: apache/activemq-artemis:2.44.0
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: artemis
+    ports:
+      - "61616:61616"   # core/JMS
+      - "8161:8161"     # console web
+  postgres:
+    image: postgres:17
+    # XA requires max_prepared_transactions > 0 (default 0: PREPARE TRANSACTION fails)
+    command: ["postgres", "-c", "max_prepared_transactions=20"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: messaging
+    ports:
+      - "5433:5432"     # 5433 on the host, consistent with application.yml

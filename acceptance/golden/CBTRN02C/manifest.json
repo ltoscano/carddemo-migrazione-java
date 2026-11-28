@@ -1,0 +1,165 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "commands": [
+  "cobc -x -fsign=EBCDIC -fassign-clause=ibm -I $LEGACY_REPO/app/cpy -o $WORK/CBTRN02C $LEGACY_REPO/app/cbl/CBTRN02C.cbl $TOOLS/cobol/ceestub.cob",
+  "DD_ACCTFILE=$WORK/ACCTFILE.dat DD_DALYREJS=$WORK/DALYREJS.dat DD_DALYTRAN=$WORK/DALYTRAN.dat DD_TCATBALF=$WORK/TCATBALF.dat DD_TRANFILE=$WORK/TRANFILE.dat DD_XREFFILE=$WORK/XREFFILE.dat $WORK/CBTRN02C"
+ ],
+ "context": "transactions",
+ "env": {
+  "LC_ALL": "C"
+ },
+ "expected_sha256": {
+  "expected/data/ACCTFILE.txt": "b2fdbb5bc2da3e646e55b553c1c85b69a868fef512213acca6d4f0bd515f714a",
+  "expected/data/DALYREJS.txt": "730af35c0e8d4cc28e6c205c562a32e623dfc858ef6843ec8530cec6933ac68e",
+  "expected/data/TCATBALF.txt": "b2a8654114a60e095b8c0a5fc4276a9def34494e240d9c7a973096227730df5f",
+  "expected/data/TRANFILE.txt": "ec8f1a42b14f8aaaf7dd58c62dfe89293b790d5240415166c85aa67358ac5fff",
+  "expected/mq/.none": "368c9e452f40e386590115c03d44c8129d4d5db03d3fac0042757a21b91fa710",
+  "expected/rc": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+  "expected/stdout": "185cb77e9b4ac1a98d8e5f6eccfc6dc29edad40949859570eaf0c8664c39c19e"
+ },
+ "golden_version": "bad3e62d2fed48d796e7b6afbce9ab95560ee6a4eaa267a08719b43252029e3e",
+ "inputs": {
+  "ACCTFILE": {
+   "alternate_key": null,
+   "entity": "ACCTDATA",
+   "file": "input/ACCTDATA.txt",
+   "key": [
+    0,
+    11
+   ],
+   "legacy_sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260",
+   "legacy_source": "app/data/ASCII/acctdata.txt",
+   "organization": "indexed",
+   "reclen": 300,
+   "records": 50,
+   "sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260"
+  },
+  "DALYTRAN": {
+   "alternate_key": null,
+   "entity": "DALYTRAN",
+   "file": "input/DALYTRAN.txt",
+   "key": null,
+   "legacy_sha256": "1605206de7009cba771a921bf13f4dfcd1673fc13f1b844150355e9a95fa8da3",
+   "legacy_source": "app/data/ASCII/dailytran.txt",
+   "organization": "sequential",
+   "reclen": 350,
+   "records": 300,
+   "sha256": "1605206de7009cba771a921bf13f4dfcd1673fc13f1b844150355e9a95fa8da3"
+  },
+  "TCATBALF": {
+   "alternate_key": null,
+   "entity": "TCATBALF",
+   "file": "input/TCATBALF.txt",
+   "key": [
+    0,
+    17
+   ],
+   "legacy_sha256": "a33eda6c526646e738164fd036ffdf525780466ade7141039bf72d4e25237afd",
+   "legacy_source": "app/data/ASCII/tcatbal.txt",
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 50,
+   "sha256": "2c45817e7986ffe29cce285c8ce8feb3cf7303c4624d830dc7bdd9c9cdb03b71"
+  },
+  "XREFFILE": {
+   "alternate_key": null,
+   "entity": "CARDXREF",
+   "file": "input/CARDXREF.txt",
+   "key": [
+    0,
+    16
+   ],
+   "legacy_sha256": "efec3825ec0d5b791cf54f815bf688abfcc9db832c1600371ed2209df4e97764",
+   "legacy_source": "app/data/ASCII/cardxref.txt",
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 50,
+   "sha256": "91d68611b821186ad91910679638d20177f6e47176e5c8aea1c44df948327d12"
+  }
+ },
+ "jcl": "app/jcl/POSTTRAN.jcl",
+ "kind": "golden-batch",
+ "legacy_commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+ "legacy_repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+ "mq": null,
+ "notes": null,
+ "outputs": {
+  "ACCTFILE": {
+   "entity": "ACCTDATA",
+   "file": "expected/data/ACCTFILE.txt",
+   "format": "text",
+   "key": [
+    0,
+    11
+   ],
+   "mask": [],
+   "organization": "indexed",
+   "reclen": 300,
+   "records": 50,
+   "sha256": "b2fdbb5bc2da3e646e55b553c1c85b69a868fef512213acca6d4f0bd515f714a"
+  },
+  "DALYREJS": {
+   "entity": null,
+   "file": "expected/data/DALYREJS.txt",
+   "format": "text",
+   "key": null,
+   "mask": [],
+   "organization": "sequential",
+   "reclen": 430,
+   "records": 38,
+   "sha256": "730af35c0e8d4cc28e6c205c562a32e623dfc858ef6843ec8530cec6933ac68e"
+  },
+  "TCATBALF": {
+   "entity": "TCATBALF",
+   "file": "expected/data/TCATBALF.txt",
+   "format": "text",
+   "key": [
+    0,
+    17
+   ],
+   "mask": [],
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 100,
+   "sha256": "b2a8654114a60e095b8c0a5fc4276a9def34494e240d9c7a973096227730df5f"
+  },
+  "TRANFILE": {
+   "entity": "TRANSACT",
+   "file": "expected/data/TRANFILE.txt",
+   "format": "text",
+   "key": [
+    0,
+    16
+   ],
+   "mask": [
+    {
+     "field": "TRAN-PROC-TS",
+     "length": 26,
+     "nondeterminism": "N1",
+     "offset": 304
+    }
+   ],
+   "organization": "indexed",
+   "reclen": 350,
+   "records": 262,
+   "sha256": "ec8f1a42b14f8aaaf7dd58c62dfe89293b790d5240415166c85aa67358ac5fff"
+  }
+ },
+ "program": "CBTRN02C",
+ "regenerate": "acceptance/tools/golden/gen-golden.sh --program CBTRN02C  # only with a golden-change issue",
+ "return_code": 4,
+ "run_env": null,
+ "sources": {
+  "app/cbl/CBTRN02C.cbl": "708f3cadc555acab63f11e2f3238f5372ac7180e6b01197bf960d96bf0d2e83f"
+ },
+ "stdout_lines": 54,
+ "stdout_masks": [],
+ "stubs": {
+  "ceestub.cob": "5605118d9a5601093222998ddffcdb98e5f5474144e5466c35632b1eece24dcf"
+ }
+}

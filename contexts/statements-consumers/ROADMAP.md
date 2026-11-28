@@ -1,0 +1,11 @@
+# Roadmap of `statements-consumers`
+
+Recommended execution order (dependencies from other contexts are listed in each issue):
+
+1. `statements-consumers/01` - Bootstrap the `statements-consumers` module on the shared core - depends on: kernel/01 - file: [01-bootstrap-the-statements-consumers-module-on-the-shared-core.md](issues/01-bootstrap-the-statements-consumers-module-on-the-shared-core.md)
+2. `statements-consumers/02` - Golden fixtures for `statements-consumers` (generated once from the COBOL) - depends on: statements-consumers/01 - file: [02-golden-fixtures-for-statements-consumers-generated-once-from.md](issues/02-golden-fixtures-for-statements-consumers-generated-once-from.md)
+3. `statements-consumers/03` - Port `CBTRN01C` - Post the records from daily transaction file - depends on: statements-consumers/01, accounts/02, cards/02, transactions/02, accounts/03, transactions/05, statements-consumers/02, statements-consumers/07 - file: [03-port-cbtrn01c-post-the-records-from-daily-transaction-file.md](issues/03-port-cbtrn01c-post-the-records-from-daily-transaction-file.md)
+4. `statements-consumers/04` - Publish and verify the minimal contract of `statements-consumers` (API + events) - depends on: statements-consumers/03 - file: [04-publish-and-verify-the-minimal-contract-of-statements-consum.md](issues/04-publish-and-verify-the-minimal-contract-of-statements-consum.md)
+5. `statements-consumers/05` - Characterization test suite for `statements-consumers` (layer 1: isolated unit tests) - depends on: statements-consumers/03, statements-consumers/02 - file: [05-characterization-test-suite-for-statements-consumers-layer-1.md](issues/05-characterization-test-suite-for-statements-consumers-layer-1.md)
+6. `statements-consumers/06` - Integration test `statements-consumers` ↔ `transactions` (layer 2) - depends on: statements-consumers/05, transactions/17 - file: [06-integration-test-statements-consumers-transactions-layer-2.md](issues/06-integration-test-statements-consumers-transactions-layer-2.md)
+7. `statements-consumers/07` - Golden fixture for batch program `CBTRN01C` (pending-golden) - depends on: statements-consumers/01, statements-consumers/02 - file: [07-golden-fixture-for-batch-program-cbtrn01c-pending-golden.md](issues/07-golden-fixture-for-batch-program-cbtrn01c-pending-golden.md)

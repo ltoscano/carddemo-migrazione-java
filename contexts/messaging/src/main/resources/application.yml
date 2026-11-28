@@ -1,0 +1,24 @@
+messaging:
+  queues:
+    account-input: CARDDEMO.REQUEST.QUEUE   # README ONLY (app-vsam-mq/README.md:53); the COBOL reads the name from the trigger (MQTM-QNAME)
+    # date-input:                           # name unknown: CODATE01 listener not active until configured
+    account-reply: CARD.DEMO.REPLY.ACCT     # COACCT01.cbl:198
+    date-reply: CARD.DEMO.REPLY.DATE        # CODATE01.cbl:147
+    error: CARD.DEMO.ERROR                  # COACCT01.cbl:294, CODATE01.cbl:243
+spring:
+  artemis:
+    mode: native
+    broker-url: ${ARTEMIS_URL:tcp://localhost:61616}
+    user: ${ARTEMIS_USER:artemis}
+    password: ${ARTEMIS_PASSWORD:artemis}
+  datasource:
+    xa:
+      data-source-class-name: org.postgresql.xa.PGXADataSource
+      properties:
+        url: ${PG_URL:jdbc:postgresql://localhost:5433/messaging}
+        user: ${PG_USER:postgres}
+        password: ${PG_PASSWORD:postgres}
+  sql.init.mode: always
+narayana:
+  log-dir: ${NARAYANA_LOG_DIR:target/tx-logs}
+  node-identifier: messaging-1

@@ -1,0 +1,59 @@
+# CardDemo acceptance harness - GitHub Actions workflow.
+# This file lives under acceptance/ci/ so the harness stays self-contained; to enable it copy it to
+# .github/workflows/acceptance.yml (no other change needed: every path is relative to the repository root).
+name: acceptance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Harness integrity (manifest drift, golden index)
+        run: python3 acceptance/tools/build_manifest.py --check
+
+      - name: Acceptance suite without XA
+        run: acceptance/run-all.sh --skip-xa --report-dir acceptance/reports/ci-no-xa
+
+      - name: XA messaging tests (docker compose, PostgreSQL 17.12 + Artemis 2.44.0)
+        # GitHub-hosted runners provide Docker and the compose plugin. No local infra to stop on a runner.
+        env:
+          LOCAL_INFRA_STOP: 'true'
+          LOCAL_INFRA_START: 'true'
+        run: acceptance/run-all.sh --type xa --report-dir acceptance/reports/ci-xa
+
+      - name: JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-reports
+          path: acceptance/reports/
+          if-no-files-found: ignore
+
+  golden-reproducibility:
+    # Optional: regenerates every golden from the legacy COBOL with GnuCOBOL and checks the hashes.
+    # Needs the legacy CardDemo sources; set the LEGACY_REPO_URL repository variable to enable it.
+    if: ${{ vars.LEGACY_REPO_URL != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GnuCOBOL 3.2
+        run: sudo apt-get update && sudo apt-get install -y gnucobol3
+      - name: Fetch legacy sources
+        run: git clone --depth 1 "${{ vars.LEGACY_REPO_URL }}" ../upstream
+      - name: Verify goldens
+        run: acceptance/run-all.sh --verify-golden --legacy-repo ../upstream --adapter acceptance/adapters/legacy-cobol/adapter.sh --skip-xa

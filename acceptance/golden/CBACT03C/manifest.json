@@ -1,0 +1,58 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "commands": [
+  "cobc -x -fsign=EBCDIC -fassign-clause=ibm -I $LEGACY_REPO/app/cpy -o $WORK/CBACT03C $LEGACY_REPO/app/cbl/CBACT03C.cbl $TOOLS/cobol/ceestub.cob",
+  "DD_XREFFILE=$WORK/XREFFILE.dat $WORK/CBACT03C"
+ ],
+ "context": "transactions",
+ "env": {
+  "LC_ALL": "C"
+ },
+ "expected_sha256": {
+  "expected/mq/.none": "368c9e452f40e386590115c03d44c8129d4d5db03d3fac0042757a21b91fa710",
+  "expected/rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "expected/stdout": "2abe3f2da28f77aa229835c7e3c035daffb144d08ae4997ce5f7262ff034ee3e"
+ },
+ "golden_version": "24307b63a9adbba226411f7a73dc7775f7b5a802bba4d02c3a1c76b3f89375a4",
+ "inputs": {
+  "XREFFILE": {
+   "alternate_key": null,
+   "entity": "CARDXREF",
+   "file": "input/CARDXREF.txt",
+   "key": [
+    0,
+    16
+   ],
+   "legacy_sha256": "efec3825ec0d5b791cf54f815bf688abfcc9db832c1600371ed2209df4e97764",
+   "legacy_source": "app/data/ASCII/cardxref.txt",
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 50,
+   "sha256": "91d68611b821186ad91910679638d20177f6e47176e5c8aea1c44df948327d12"
+  }
+ },
+ "jcl": "app/jcl/READXREF.jcl",
+ "kind": "golden-batch",
+ "legacy_commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+ "legacy_repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+ "mq": null,
+ "notes": null,
+ "outputs": {},
+ "program": "CBACT03C",
+ "regenerate": "acceptance/tools/golden/gen-golden.sh --program CBACT03C  # only with a golden-change issue",
+ "return_code": 0,
+ "run_env": null,
+ "sources": {
+  "app/cbl/CBACT03C.cbl": "ee1019bc3ef7bc4e0f807b6e9b7167c9386ee7c2f647c63dfddc6fc464487855"
+ },
+ "stdout_lines": 102,
+ "stdout_masks": [],
+ "stubs": {
+  "ceestub.cob": "5605118d9a5601093222998ddffcdb98e5f5474144e5466c35632b1eece24dcf"
+ }
+}

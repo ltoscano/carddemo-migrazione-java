@@ -1,0 +1,458 @@
+{
+ "_doc": "Golden generation specs. One entry per legacy program. Offsets are 0-based. Masks reference nondeterminism.json categories (N1 = clock). See acceptance/README.md, 'Execution compliance'. cobc flags: -fsign=EBCDIC because the ASCII fixtures carry EBCDIC overpunch signs ('{', 'A'..'R'); -fassign-clause=ibm so that ASSIGN TO <name> is the DD name as on z/OS.",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "programs": {
+  "CBACT02C": {
+   "kind": "golden-batch",
+   "jcl": "app/jcl/READCARD.jcl",
+   "context": "cards",
+   "sources": [
+    "app/cbl/CBACT02C.cbl"
+   ],
+   "stubs": [
+    "ceestub.cob"
+   ],
+   "inputs": [
+    {
+     "dd": "CARDFILE",
+     "entity": "CARDDATA",
+     "source": "app/data/ASCII/carddata.txt",
+     "reclen": 150,
+     "org": "indexed",
+     "key": [
+      0,
+      16
+     ]
+    }
+   ],
+   "outputs": [],
+   "stdout_masks": []
+  },
+  "CBACT03C": {
+   "kind": "golden-batch",
+   "jcl": "app/jcl/READXREF.jcl",
+   "context": "transactions",
+   "sources": [
+    "app/cbl/CBACT03C.cbl"
+   ],
+   "stubs": [
+    "ceestub.cob"
+   ],
+   "inputs": [
+    {
+     "dd": "XREFFILE",
+     "entity": "CARDXREF",
+     "source": "app/data/ASCII/cardxref.txt",
+     "reclen": 50,
+     "org": "indexed",
+     "key": [
+      0,
+      16
+     ]
+    }
+   ],
+   "outputs": [],
+   "stdout_masks": []
+  },
+  "CBCUS01C": {
+   "kind": "golden-batch",
+   "jcl": "app/jcl/READCUST.jcl",
+   "context": "accounts",
+   "sources": [
+    "app/cbl/CBCUS01C.cbl"
+   ],
+   "stubs": [
+    "ceestub.cob"
+   ],
+   "inputs": [
+    {
+     "dd": "CUSTFILE",
+     "entity": "CUSTDATA",
+     "source": "app/data/ASCII/custdata.txt",
+     "reclen": 500,
+     "org": "indexed",
+     "key": [
+      0,
+      9
+     ]
+    }
+   ],
+   "outputs": [],
+   "stdout_masks": []
+  },
+  "CBACT01C": {
+   "kind": "golden-batch",
+   "jcl": "app/jcl/READACCT.jcl",
+   "context": "accounts",
+   "sources": [
+    "app/cbl/CBACT01C.cbl"
+   ],
+   "stubs": [
+    "ceestub.cob",
+    "cobdatft.cob"
+   ],
+   "_note": "COBDATFT is an assembler routine (app/asm/COBDATFT.asm); cobdatft.cob is a byte-for-byte COBOL port of it. CBACT01C never CLOSEs OUTFILE/ARRYFILE/VBRCFILE; with GnuCOBOL's default ASSIGN semantics the implicit CLOSE at run end intermittently segfaults (rc 139) after all output is written. -fassign-clause=ibm (IBM meaning of ASSIGN TO name = external DD name) removes the crash; outputs are byte-identical.",
+   "inputs": [
+    {
+     "dd": "ACCTFILE",
+     "entity": "ACCTDATA",
+     "source": "app/data/ASCII/acctdata.txt",
+     "reclen": 300,
+     "org": "indexed",
+     "key": [
+      0,
+      11
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "dd": "OUTFILE",
+     "org": "sequential",
+     "reclen": 107,
+     "format": "hex",
+     "mask": []
+    },
+    {
+     "dd": "ARRYFILE",
+     "org": "sequential",
+     "reclen": 110,
+     "format": "hex",
+     "mask": []
+    },
+    {
+     "dd": "VBRCFILE",
+     "org": "varseq",
+     "format": "hex",
+     "mask": []
+    }
+   ],
+   "stdout_masks": []
+  },
+  "CBTRN02C": {
+   "kind": "golden-batch",
+   "jcl": "app/jcl/POSTTRAN.jcl",
+   "context": "transactions",
+   "sources": [
+    "app/cbl/CBTRN02C.cbl"
+   ],
+   "stubs": [
+    "ceestub.cob"
+   ],
+   "inputs": [
+    {
+     "dd": "DALYTRAN",
+     "entity": "DALYTRAN",
+     "source": "app/data/ASCII/dailytran.txt",
+     "reclen": 350,
+     "org": "sequential"
+    },
+    {
+     "dd": "XREFFILE",
+     "entity": "CARDXREF",
+     "source": "app/data/ASCII/cardxref.txt",
+     "reclen": 50,
+     "org": "indexed",
+     "key": [
+      0,
+      16
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "entity": "ACCTDATA",
+     "source": "app/data/ASCII/acctdata.txt",
+     "reclen": 300,
+     "org": "indexed",
+     "key": [
+      0,
+      11
+     ]
+    },
+    {
+     "dd": "TCATBALF",
+     "entity": "TCATBALF",
+     "source": "app/data/ASCII/tcatbal.txt",
+     "reclen": 50,
+     "org": "indexed",
+     "key": [
+      0,
+      17
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "dd": "TRANFILE",
+     "entity": "TRANSACT",
+     "org": "indexed",
+     "reclen": 350,
+     "key": [
+      0,
+      16
+     ],
+     "format": "text",
+     "mask": [
+      [
+       304,
+       26,
+       "TRAN-PROC-TS",
+       "N1"
+      ]
+     ]
+    },
+    {
+     "dd": "DALYREJS",
+     "org": "sequential",
+     "reclen": 430,
+     "format": "text",
+     "mask": []
+    },
+    {
+     "dd": "ACCTFILE",
+     "entity": "ACCTDATA",
+     "org": "indexed",
+     "reclen": 300,
+     "key": [
+      0,
+      11
+     ],
+     "format": "text",
+     "mask": []
+    },
+    {
+     "dd": "TCATBALF",
+     "entity": "TCATBALF",
+     "org": "indexed",
+     "reclen": 50,
+     "key": [
+      0,
+      17
+     ],
+     "format": "text",
+     "mask": []
+    }
+   ],
+   "stdout_masks": []
+  },
+  "CBACT04C": {
+   "kind": "golden-batch",
+   "jcl": "app/jcl/INTCALC.jcl",
+   "context": "accounts",
+   "sources": [
+    "app/cbl/CBACT04C.cbl"
+   ],
+   "stubs": [
+    "ceestub.cob"
+   ],
+   "driver": "drv_cbact04c.cob",
+   "_note": "PARM='2022071800' as in INTCALC.jcl; inputs are the initial ASCII data (not the state after POSTTRAN).",
+   "inputs": [
+    {
+     "dd": "TCATBALF",
+     "entity": "TCATBALF",
+     "source": "app/data/ASCII/tcatbal.txt",
+     "reclen": 50,
+     "org": "indexed",
+     "key": [
+      0,
+      17
+     ]
+    },
+    {
+     "dd": "XREFFILE",
+     "entity": "CARDXREF",
+     "source": "app/data/ASCII/cardxref.txt",
+     "reclen": 50,
+     "org": "indexed",
+     "key": [
+      0,
+      16
+     ],
+     "alt": [
+      25,
+      11
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "entity": "ACCTDATA",
+     "source": "app/data/ASCII/acctdata.txt",
+     "reclen": 300,
+     "org": "indexed",
+     "key": [
+      0,
+      11
+     ]
+    },
+    {
+     "dd": "DISCGRP",
+     "entity": "DISCGRP",
+     "source": "app/data/ASCII/discgrp.txt",
+     "reclen": 50,
+     "org": "indexed",
+     "key": [
+      0,
+      16
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "dd": "TRANSACT",
+     "entity": "TRANSACT",
+     "org": "sequential",
+     "reclen": 350,
+     "format": "text",
+     "mask": [
+      [
+       278,
+       26,
+       "TRAN-ORIG-TS",
+       "N1"
+      ],
+      [
+       304,
+       26,
+       "TRAN-PROC-TS",
+       "N1"
+      ]
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "entity": "ACCTDATA",
+     "org": "indexed",
+     "reclen": 300,
+     "key": [
+      0,
+      11
+     ],
+     "format": "text",
+     "mask": []
+    }
+   ],
+   "stdout_masks": []
+  },
+  "COACCT01": {
+   "kind": "golden-mq",
+   "context": "messaging",
+   "csd": "app/app-vsam-mq/csd (transaction CDRA)",
+   "sources": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl"
+   ],
+   "cics_prep": true,
+   "stubs": [
+    "mqstub/mqstub.cob"
+   ],
+   "copybook_dirs": [
+    "mqstub"
+   ],
+   "_note": "EXEC CICS RETRIEVE/SYNCPOINT/READ/RETURN replaced by CALLs to recording stubs (tools/golden/cics_prep.py); IBM MQ API (MQOPEN/MQGET/MQPUT/MQCLOSE) and CMQ* copybooks replaced by minimal stand-ins (cobol/mqstub). The input (trigger) queue name is not in the legacy repo (decision D3): the stub uses MQ_TRIGGER_QNAME=ACCEPTANCE.ACCT.REQUEST, which never appears in a reply payload. Message ids/correlation ids are generated by the stub (MSGnnnnnnnn/CORnnnnnnnn).",
+   "env": {
+    "MQ_TRIGGER_QNAME": "ACCEPTANCE.ACCT.REQUEST"
+   },
+   "inputs": [
+    {
+     "dd": "ACCTDAT",
+     "entity": "ACCTDATA",
+     "source": "app/data/ASCII/acctdata.txt",
+     "reclen": 300,
+     "org": "indexed",
+     "key": [
+      0,
+      11
+     ]
+    }
+   ],
+   "mq_requests": "mq-cases/COACCT01.requests.txt",
+   "outputs": [],
+   "stdout_masks": []
+  }
+ },
+ "datasets": {
+  "_doc": "Normalized legacy ASCII fixtures (app/data/ASCII) used as oracles for data-model (schema) and data-load (REPRO job) issues: loading the records into the new tables and exporting them back must reproduce these files byte for byte.",
+  "ACCTDATA": {
+   "source": "app/data/ASCII/acctdata.txt",
+   "reclen": 300,
+   "key": [
+    0,
+    11
+   ],
+   "copybook": "CVACT01Y"
+  },
+  "CARDDATA": {
+   "source": "app/data/ASCII/carddata.txt",
+   "reclen": 150,
+   "key": [
+    0,
+    16
+   ],
+   "copybook": "CVACT02Y"
+  },
+  "CUSTDATA": {
+   "source": "app/data/ASCII/custdata.txt",
+   "reclen": 500,
+   "key": [
+    0,
+    9
+   ],
+   "copybook": "CVCUS01Y"
+  },
+  "CARDXREF": {
+   "source": "app/data/ASCII/cardxref.txt",
+   "reclen": 50,
+   "key": [
+    0,
+    16
+   ],
+   "copybook": "CVACT03Y"
+  },
+  "TCATBALF": {
+   "source": "app/data/ASCII/tcatbal.txt",
+   "reclen": 50,
+   "key": [
+    0,
+    17
+   ],
+   "copybook": "CVTRA01Y"
+  },
+  "DISCGRP": {
+   "source": "app/data/ASCII/discgrp.txt",
+   "reclen": 50,
+   "key": [
+    0,
+    16
+   ],
+   "copybook": "CVTRA02Y"
+  },
+  "TRANCATG": {
+   "source": "app/data/ASCII/trancatg.txt",
+   "reclen": 60,
+   "key": [
+    0,
+    6
+   ],
+   "copybook": "CVTRA04Y"
+  },
+  "TRANTYPE": {
+   "source": "app/data/ASCII/trantype.txt",
+   "reclen": 60,
+   "key": [
+    0,
+    2
+   ],
+   "copybook": "CVTRA03Y"
+  },
+  "DALYTRAN": {
+   "source": "app/data/ASCII/dailytran.txt",
+   "reclen": 350,
+   "key": null,
+   "copybook": "CVTRA06Y"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# Acceptance infrastructure for the XA tests of the messaging context (pinned by tag AND digest).
+# Same ports and test-only credentials as contexts/messaging/docker-compose.yml (no real secrets).
+name: carddemo-acceptance-xa
+services:
+  artemis:
+    image: apache/activemq-artemis:2.44.0@sha256:0305c26f19eda00c0506d0953cfe265600a72ac1b17f7934412120c01a595cff
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: artemis
+    ports:
+      - "61616:61616"
+      - "8161:8161"
+  postgres:
+    image: postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    # XA needs max_prepared_transactions > 0 (default 0 makes PREPARE TRANSACTION fail)
+    command: ["postgres", "-c", "max_prepared_transactions=20"]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: messaging
+    ports:
+      - "5433:5432"

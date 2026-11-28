@@ -1,0 +1,3517 @@
+[
+ {
+  "order": 1,
+  "key": "kernel/01",
+  "ctx": "kernel",
+  "phase": 0,
+  "kind": "lib",
+  "title": "Shared core library: COBOL codecs, COMMAREA session model, shared texts",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:library",
+   "locked:contract-kernel"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/01-shared-core-library-cobol-codecs-commarea-session-model-shar.md"
+ },
+ {
+  "order": 2,
+  "key": "kernel/06",
+  "ctx": "kernel",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `COBSWAIT` (blocked)",
+  "labels": [
+   "blocked",
+   "ctx:kernel",
+   "kind:golden"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/06-golden-fixture-for-batch-program-cobswait-blocked.md"
+ },
+ {
+  "order": 3,
+  "key": "accounts/01",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `accounts` module on the shared core",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/accounts/issues/01-bootstrap-the-accounts-module-on-the-shared-core.md"
+ },
+ {
+  "order": 4,
+  "key": "accounts/02",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `ACCTDATA` (CVACT01Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:schema",
+   "locked:table-acctdata"
+  ],
+  "deps": [
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/02-data-model-for-acctdata-cvact01y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 5,
+  "key": "accounts/03",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `CUSTDATA` (CUSTREC): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:schema",
+   "locked:table-custdata"
+  ],
+  "deps": [
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/03-data-model-for-custdata-custrec-table-keys-record-mapping.md"
+ },
+ {
+  "order": 6,
+  "key": "accounts/04",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `DISCGRP` (CVTRA02Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:schema",
+   "locked:table-discgrp"
+  ],
+  "deps": [
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/04-data-model-for-discgrp-cvtra02y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 7,
+  "key": "accounts/05",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `accounts` (generated once from the COBOL)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/05-golden-fixtures-for-accounts-generated-once-from-the-cobol.md"
+ },
+ {
+  "order": 8,
+  "key": "accounts/24",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBACT01C` (done)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:accounts",
+   "kind:golden"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/24-golden-fixture-for-batch-program-cbact01c-done.md"
+ },
+ {
+  "order": 9,
+  "key": "accounts/25",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBACT04C` (done)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:accounts",
+   "kind:golden"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/05",
+   "accounts/02"
+  ],
+  "file": "contexts/accounts/issues/25-golden-fixture-for-batch-program-cbact04c-done.md"
+ },
+ {
+  "order": 10,
+  "key": "accounts/26",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBCUS01C` (done)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:accounts",
+   "kind:golden"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/26-golden-fixture-for-batch-program-cbcus01c-done.md"
+ },
+ {
+  "order": 11,
+  "key": "accounts/27",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBSTM03A` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:accounts",
+   "kind:golden"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/27-golden-fixture-for-batch-program-cbstm03a-pending-golden.md"
+ },
+ {
+  "order": 12,
+  "key": "accounts/28",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBSTM03B` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:accounts",
+   "kind:golden"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/28-golden-fixture-for-batch-program-cbstm03b-pending-golden.md"
+ },
+ {
+  "order": 13,
+  "key": "accounts/29",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden screens for `accounts` (CICS capture, blocked)",
+  "labels": [
+   "blocked",
+   "ctx:accounts",
+   "kind:golden"
+  ],
+  "deps": [
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/29-golden-screens-for-accounts-cics-capture-blocked.md"
+ },
+ {
+  "order": 14,
+  "key": "branch-migration/01",
+  "ctx": "branch-migration",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `branch-migration` module on the shared core",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/branch-migration/issues/01-bootstrap-the-branch-migration-module-on-the-shared-core.md"
+ },
+ {
+  "order": 15,
+  "key": "branch-migration/02",
+  "ctx": "branch-migration",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `EXPORT` (CVEXPORT): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:schema",
+   "locked:table-export"
+  ],
+  "deps": [
+   "branch-migration/01"
+  ],
+  "file": "contexts/branch-migration/issues/02-data-model-for-export-cvexport-table-keys-record-mapping.md"
+ },
+ {
+  "order": 16,
+  "key": "branch-migration/03",
+  "ctx": "branch-migration",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `branch-migration` (generated once from the COBOL)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:test"
+  ],
+  "deps": [
+   "branch-migration/01"
+  ],
+  "file": "contexts/branch-migration/issues/03-golden-fixtures-for-branch-migration-generated-once-from-the.md"
+ },
+ {
+  "order": 17,
+  "key": "branch-migration/12",
+  "ctx": "branch-migration",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBEXPORT` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:branch-migration",
+   "kind:golden"
+  ],
+  "deps": [
+   "branch-migration/01",
+   "branch-migration/03",
+   "branch-migration/02"
+  ],
+  "file": "contexts/branch-migration/issues/12-golden-fixture-for-batch-program-cbexport-pending-golden.md"
+ },
+ {
+  "order": 18,
+  "key": "branch-migration/13",
+  "ctx": "branch-migration",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBIMPORT` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:branch-migration",
+   "kind:golden"
+  ],
+  "deps": [
+   "branch-migration/01",
+   "branch-migration/03"
+  ],
+  "file": "contexts/branch-migration/issues/13-golden-fixture-for-batch-program-cbimport-pending-golden.md"
+ },
+ {
+  "order": 19,
+  "key": "cards/01",
+  "ctx": "cards",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `cards` module on the shared core",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:cards",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/cards/issues/01-bootstrap-the-cards-module-on-the-shared-core.md"
+ },
+ {
+  "order": 20,
+  "key": "cards/02",
+  "ctx": "cards",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `CARDDATA` (CVACT02Y): table, keys, record mapping",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:cards",
+   "kind:schema",
+   "locked:table-carddata"
+  ],
+  "deps": [
+   "cards/01"
+  ],
+  "file": "contexts/cards/issues/02-data-model-for-carddata-cvact02y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 21,
+  "key": "cards/03",
+  "ctx": "cards",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `cards` (generated once from the COBOL)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:cards",
+   "kind:test"
+  ],
+  "deps": [
+   "cards/01"
+  ],
+  "file": "contexts/cards/issues/03-golden-fixtures-for-cards-generated-once-from-the-cobol.md"
+ },
+ {
+  "order": 22,
+  "key": "cards/13",
+  "ctx": "cards",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBACT02C` (done)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:cards",
+   "kind:golden"
+  ],
+  "deps": [
+   "cards/01",
+   "cards/03"
+  ],
+  "file": "contexts/cards/issues/13-golden-fixture-for-batch-program-cbact02c-done.md"
+ },
+ {
+  "order": 23,
+  "key": "cards/14",
+  "ctx": "cards",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden screens for `cards` (CICS capture, blocked)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "blocked",
+   "ctx:cards",
+   "kind:golden"
+  ],
+  "deps": [
+   "cards/01"
+  ],
+  "file": "contexts/cards/issues/14-golden-screens-for-cards-cics-capture-blocked.md"
+ },
+ {
+  "order": 24,
+  "key": "messaging/01",
+  "ctx": "messaging",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `messaging` module on the shared core",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:messaging",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/messaging/issues/01-bootstrap-the-messaging-module-on-the-shared-core.md"
+ },
+ {
+  "order": 25,
+  "key": "messaging/02",
+  "ctx": "messaging",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `messaging` (generated once from the COBOL)",
+  "labels": [
+   "pending-golden",
+   "ctx:messaging",
+   "kind:test"
+  ],
+  "deps": [
+   "messaging/01"
+  ],
+  "file": "contexts/messaging/issues/02-golden-fixtures-for-messaging-generated-once-from-the-cobol.md"
+ },
+ {
+  "order": 26,
+  "key": "messaging/09",
+  "ctx": "messaging",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden MQ messages for `messaging` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:messaging",
+   "kind:golden"
+  ],
+  "deps": [
+   "messaging/01"
+  ],
+  "file": "contexts/messaging/issues/09-golden-mq-messages-for-messaging-pending-golden.md"
+ },
+ {
+  "order": 27,
+  "key": "navigation/01",
+  "ctx": "navigation",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `navigation` module on the shared core",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/navigation/issues/01-bootstrap-the-navigation-module-on-the-shared-core.md"
+ },
+ {
+  "order": 28,
+  "key": "navigation/02",
+  "ctx": "navigation",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `navigation` (generated once from the COBOL)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "navigation/01"
+  ],
+  "file": "contexts/navigation/issues/02-golden-fixtures-for-navigation-generated-once-from-the-cobol.md"
+ },
+ {
+  "order": 29,
+  "key": "navigation/13",
+  "ctx": "navigation",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden screens for `navigation` (CICS capture, blocked)",
+  "labels": [
+   "blocked",
+   "ctx:navigation",
+   "kind:golden"
+  ],
+  "deps": [
+   "navigation/01"
+  ],
+  "file": "contexts/navigation/issues/13-golden-screens-for-navigation-cics-capture-blocked.md"
+ },
+ {
+  "order": 30,
+  "key": "statements-consumers/01",
+  "ctx": "statements-consumers",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `statements-consumers` module on the shared core",
+  "labels": [
+   "todo",
+   "ctx:statements-consumers",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/statements-consumers/issues/01-bootstrap-the-statements-consumers-module-on-the-shared-core.md"
+ },
+ {
+  "order": 31,
+  "key": "statements-consumers/02",
+  "ctx": "statements-consumers",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `statements-consumers` (generated once from the COBOL)",
+  "labels": [
+   "todo",
+   "ctx:statements-consumers",
+   "kind:test"
+  ],
+  "deps": [
+   "statements-consumers/01"
+  ],
+  "file": "contexts/statements-consumers/issues/02-golden-fixtures-for-statements-consumers-generated-once-from.md"
+ },
+ {
+  "order": 32,
+  "key": "statements-consumers/07",
+  "ctx": "statements-consumers",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBTRN01C` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:statements-consumers",
+   "kind:golden"
+  ],
+  "deps": [
+   "statements-consumers/01",
+   "statements-consumers/02"
+  ],
+  "file": "contexts/statements-consumers/issues/07-golden-fixture-for-batch-program-cbtrn01c-pending-golden.md"
+ },
+ {
+  "order": 33,
+  "key": "transactions/01",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `transactions` module on the shared core",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/transactions/issues/01-bootstrap-the-transactions-module-on-the-shared-core.md"
+ },
+ {
+  "order": 34,
+  "key": "transactions/02",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `CARDXREF` (CVACT03Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:schema",
+   "locked:table-cardxref"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/02-data-model-for-cardxref-cvact03y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 35,
+  "key": "transactions/03",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `TCATBALF` (CVTRA01Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:schema",
+   "locked:table-tcatbalf"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/03-data-model-for-tcatbalf-cvtra01y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 36,
+  "key": "transactions/04",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `TRANCATG` (CVTRA04Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:schema",
+   "locked:table-trancatg"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/04-data-model-for-trancatg-cvtra04y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 37,
+  "key": "transactions/05",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `TRANSACT` (CVTRA05Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:schema",
+   "locked:table-transact"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/05-data-model-for-transact-cvtra05y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 38,
+  "key": "accounts/30",
+  "ctx": "accounts",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Staging dataset `TRXFL` for the statement job: table and load step",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:schema",
+   "locked:table-trxfl"
+  ],
+  "deps": [
+   "accounts/01",
+   "transactions/05"
+  ],
+  "file": "contexts/accounts/issues/30-staging-dataset-trxfl-for-the-statement-job-table-and-load-s.md"
+ },
+ {
+  "order": 39,
+  "key": "transactions/06",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `TRANTYPE` (CVTRA03Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:schema",
+   "locked:table-trantype"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/06-data-model-for-trantype-cvtra03y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 40,
+  "key": "transactions/07",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `transactions` (generated once from the COBOL)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/07-golden-fixtures-for-transactions-generated-once-from-the-cob.md"
+ },
+ {
+  "order": 41,
+  "key": "transactions/22",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBACT03C` (done)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:transactions",
+   "kind:golden"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/22-golden-fixture-for-batch-program-cbact03c-done.md"
+ },
+ {
+  "order": 42,
+  "key": "transactions/23",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBTRN02C` (done)",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:transactions",
+   "kind:golden"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/07",
+   "accounts/02",
+   "transactions/03",
+   "transactions/05"
+  ],
+  "file": "contexts/transactions/issues/23-golden-fixture-for-batch-program-cbtrn02c-done.md"
+ },
+ {
+  "order": 43,
+  "key": "transactions/24",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixture for batch program `CBTRN03C` (pending-golden)",
+  "labels": [
+   "pending-golden",
+   "ctx:transactions",
+   "kind:golden"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/24-golden-fixture-for-batch-program-cbtrn03c-pending-golden.md"
+ },
+ {
+  "order": 44,
+  "key": "transactions/25",
+  "ctx": "transactions",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden screens for `transactions` (CICS capture, blocked)",
+  "labels": [
+   "blocked",
+   "ctx:transactions",
+   "kind:golden"
+  ],
+  "deps": [
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/25-golden-screens-for-transactions-cics-capture-blocked.md"
+ },
+ {
+  "order": 45,
+  "key": "users-security/01",
+  "ctx": "users-security",
+  "phase": 1,
+  "kind": "bootstrap",
+  "title": "Bootstrap the `users-security` module on the shared core",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:bootstrap"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/users-security/issues/01-bootstrap-the-users-security-module-on-the-shared-core.md"
+ },
+ {
+  "order": 46,
+  "key": "users-security/02",
+  "ctx": "users-security",
+  "phase": 1,
+  "kind": "schema",
+  "title": "Data model for `USRSEC` (CSUSR01Y): table, keys, record mapping",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:schema",
+   "locked:table-usrsec"
+  ],
+  "deps": [
+   "users-security/01"
+  ],
+  "file": "contexts/users-security/issues/02-data-model-for-usrsec-csusr01y-table-keys-record-mapping.md"
+ },
+ {
+  "order": 47,
+  "key": "users-security/03",
+  "ctx": "users-security",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden fixtures for `users-security` (generated once from the COBOL)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:test"
+  ],
+  "deps": [
+   "users-security/01"
+  ],
+  "file": "contexts/users-security/issues/03-golden-fixtures-for-users-security-generated-once-from-the-c.md"
+ },
+ {
+  "order": 48,
+  "key": "users-security/11",
+  "ctx": "users-security",
+  "phase": 1,
+  "kind": "golden",
+  "title": "Golden screens for `users-security` (CICS capture, blocked)",
+  "labels": [
+   "blocked",
+   "ctx:users-security",
+   "kind:golden"
+  ],
+  "deps": [
+   "users-security/01"
+  ],
+  "file": "contexts/users-security/issues/11-golden-screens-for-users-security-cics-capture-blocked.md"
+ },
+ {
+  "order": 49,
+  "key": "kernel/02",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COBSWAIT` - UTILITY PROGRAM TO WAIT",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:batch"
+  ],
+  "deps": [
+   "kernel/01",
+   "kernel/06"
+  ],
+  "file": "contexts/kernel/issues/02-port-cobswait-utility-program-to-wait.md"
+ },
+ {
+  "order": 50,
+  "key": "kernel/03",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CSUTLDTC` (batch program)",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:batch"
+  ],
+  "deps": [
+   "kernel/01"
+  ],
+  "file": "contexts/kernel/issues/03-port-csutldtc-batch-program.md"
+ },
+ {
+  "order": 51,
+  "key": "kernel/07",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CBADMCDJ` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/07-jcl-job-cbadmcdj-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 52,
+  "key": "kernel/08",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CLOSEFIL` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/08-jcl-job-closefil-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 53,
+  "key": "kernel/09",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `DALYREJS` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/09-jcl-job-dalyrejs-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 54,
+  "key": "kernel/10",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `DEFCUST` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/10-jcl-job-defcust-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 55,
+  "key": "kernel/11",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `DEFGDGB` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/11-jcl-job-defgdgb-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 56,
+  "key": "kernel/12",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `FTPJCL` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/12-jcl-job-ftpjcl-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 57,
+  "key": "kernel/13",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `INTRDRJ1` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/13-jcl-job-intrdrj1-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 58,
+  "key": "kernel/14",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `INTRDRJ2` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/14-jcl-job-intrdrj2-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 59,
+  "key": "kernel/15",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `OPENFIL` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/15-jcl-job-openfil-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 60,
+  "key": "kernel/16",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `REPROC(proc)` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/16-jcl-job-reproc-proc-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 61,
+  "key": "kernel/17",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `REPTFILE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/17-jcl-job-reptfile-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 62,
+  "key": "kernel/18",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TXT2PDF1` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [],
+  "file": "contexts/kernel/issues/18-jcl-job-txt2pdf1-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 63,
+  "key": "kernel/19",
+  "ctx": "kernel",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `WAITSTEP` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:job"
+  ],
+  "deps": [
+   "kernel/02",
+   "kernel/06"
+  ],
+  "file": "contexts/kernel/issues/19-jcl-job-waitstep-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 64,
+  "key": "accounts/06",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COACTVWC` - Accept and process Account View request          *",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:online"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/02",
+   "transactions/02",
+   "accounts/03",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/06-port-coactvwc-accept-and-process-account-view-request.md"
+ },
+ {
+  "order": 65,
+  "key": "accounts/07",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBACT01C` - READ THE ACCOUNT FILE AND WRITE INTO FILES",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:batch"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/02",
+   "accounts/05",
+   "accounts/24"
+  ],
+  "file": "contexts/accounts/issues/07-port-cbact01c-read-the-account-file-and-write-into-files.md"
+ },
+ {
+  "order": 66,
+  "key": "accounts/08",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBCUS01C` - Read and print customer data file",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:batch"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/03",
+   "accounts/05",
+   "accounts/26"
+  ],
+  "file": "contexts/accounts/issues/08-port-cbcus01c-read-and-print-customer-data-file.md"
+ },
+ {
+  "order": 67,
+  "key": "accounts/09",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBSTM03B` - Does file processing related to Transact Report",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:batch"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/02",
+   "transactions/02",
+   "accounts/03",
+   "accounts/05",
+   "accounts/28"
+  ],
+  "file": "contexts/accounts/issues/09-port-cbstm03b-does-file-processing-related-to-transact-repor.md"
+ },
+ {
+  "order": 68,
+  "key": "accounts/10",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBSTM03A` - Print Account Statements from Transaction data in two f",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:batch"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/09",
+   "accounts/05",
+   "accounts/27"
+  ],
+  "file": "contexts/accounts/issues/10-port-cbstm03a-print-account-statements-from-transaction-data.md"
+ },
+ {
+  "order": 69,
+  "key": "accounts/11",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COACTUPC` - Accept and process ACCOUNT UPDATE                *",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:online",
+   "locked:table-acctdata",
+   "locked:table-custdata"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/02",
+   "transactions/02",
+   "accounts/03",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/11-port-coactupc-accept-and-process-account-update.md"
+ },
+ {
+  "order": 70,
+  "key": "accounts/12",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBACT04C` - This is a interest calculator program",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:batch",
+   "locked:table-acctdata"
+  ],
+  "deps": [
+   "accounts/01",
+   "accounts/02",
+   "transactions/02",
+   "accounts/04",
+   "transactions/03",
+   "accounts/05",
+   "accounts/25"
+  ],
+  "file": "contexts/accounts/issues/12-port-cbact04c-this-is-a-interest-calculator-program.md"
+ },
+ {
+  "order": 71,
+  "key": "accounts/31",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `ACCTFILE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/02",
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/31-jcl-job-acctfile-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 72,
+  "key": "accounts/32",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CREASTMT` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/10",
+   "transactions/05",
+   "accounts/30",
+   "transactions/02",
+   "accounts/02",
+   "accounts/03",
+   "accounts/01",
+   "accounts/27"
+  ],
+  "file": "contexts/accounts/issues/32-jcl-job-creastmt-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 73,
+  "key": "accounts/33",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CUSTFILE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/03",
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/33-jcl-job-custfile-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 74,
+  "key": "accounts/34",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `DISCGRP` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/04",
+   "accounts/01"
+  ],
+  "file": "contexts/accounts/issues/34-jcl-job-discgrp-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 75,
+  "key": "accounts/35",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `INTCALC` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/12",
+   "transactions/03",
+   "transactions/02",
+   "accounts/02",
+   "accounts/04",
+   "accounts/01",
+   "accounts/25"
+  ],
+  "file": "contexts/accounts/issues/35-jcl-job-intcalc-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 76,
+  "key": "accounts/36",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `READACCT` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/07",
+   "accounts/02",
+   "accounts/01",
+   "accounts/24"
+  ],
+  "file": "contexts/accounts/issues/36-jcl-job-readacct-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 77,
+  "key": "accounts/37",
+  "ctx": "accounts",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `READCUST` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:job"
+  ],
+  "deps": [
+   "accounts/08",
+   "accounts/03",
+   "accounts/01",
+   "accounts/26"
+  ],
+  "file": "contexts/accounts/issues/37-jcl-job-readcust-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 78,
+  "key": "branch-migration/04",
+  "ctx": "branch-migration",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBIMPORT` - Import Customer Data from Branch Migration Export Reads",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:batch"
+  ],
+  "deps": [
+   "branch-migration/01",
+   "branch-migration/02",
+   "branch-migration/03",
+   "branch-migration/13"
+  ],
+  "file": "contexts/branch-migration/issues/04-port-cbimport-import-customer-data-from-branch-migration-exp.md"
+ },
+ {
+  "order": 79,
+  "key": "branch-migration/05",
+  "ctx": "branch-migration",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBEXPORT` - Export Customer Data for Branch Migration Reads normali",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:batch",
+   "locked:table-export"
+  ],
+  "deps": [
+   "branch-migration/01",
+   "accounts/02",
+   "cards/02",
+   "transactions/02",
+   "accounts/03",
+   "branch-migration/02",
+   "transactions/05",
+   "branch-migration/03",
+   "branch-migration/12"
+  ],
+  "file": "contexts/branch-migration/issues/05-port-cbexport-export-customer-data-for-branch-migration-read.md"
+ },
+ {
+  "order": 80,
+  "key": "branch-migration/14",
+  "ctx": "branch-migration",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CBEXPORT` as a Spring Batch job",
+  "labels": [
+   "pending-golden",
+   "ctx:branch-migration",
+   "kind:job"
+  ],
+  "deps": [
+   "branch-migration/05",
+   "accounts/03",
+   "accounts/02",
+   "transactions/02",
+   "transactions/05",
+   "cards/02",
+   "branch-migration/02",
+   "branch-migration/01",
+   "branch-migration/12"
+  ],
+  "file": "contexts/branch-migration/issues/14-jcl-job-cbexport-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 81,
+  "key": "branch-migration/15",
+  "ctx": "branch-migration",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CBIMPORT` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:job"
+  ],
+  "deps": [
+   "branch-migration/04",
+   "branch-migration/02",
+   "accounts/03",
+   "accounts/02",
+   "transactions/02",
+   "transactions/05",
+   "branch-migration/01",
+   "branch-migration/13"
+  ],
+  "file": "contexts/branch-migration/issues/15-jcl-job-cbimport-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 82,
+  "key": "cards/04",
+  "ctx": "cards",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COCRDLIC` - List Credit Cards a) All cards if no context passed and",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:online"
+  ],
+  "deps": [
+   "cards/01",
+   "cards/02",
+   "cards/03"
+  ],
+  "file": "contexts/cards/issues/04-port-cocrdlic-list-credit-cards-a-all-cards-if-no-context-pa.md"
+ },
+ {
+  "order": 83,
+  "key": "cards/05",
+  "ctx": "cards",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COCRDSLC` - Accept and process credit card detail request    *",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:online"
+  ],
+  "deps": [
+   "cards/01",
+   "cards/02",
+   "cards/03"
+  ],
+  "file": "contexts/cards/issues/05-port-cocrdslc-accept-and-process-credit-card-detail-request.md"
+ },
+ {
+  "order": 84,
+  "key": "cards/06",
+  "ctx": "cards",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBACT02C` - Read and print card data file",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:cards",
+   "kind:batch"
+  ],
+  "deps": [
+   "cards/01",
+   "cards/02",
+   "cards/03",
+   "cards/13"
+  ],
+  "file": "contexts/cards/issues/06-port-cbact02c-read-and-print-card-data-file.md"
+ },
+ {
+  "order": 85,
+  "key": "cards/07",
+  "ctx": "cards",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COCRDUPC` - Accept and process credit card detail request    *",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:online",
+   "locked:table-carddata"
+  ],
+  "deps": [
+   "cards/01",
+   "cards/02",
+   "cards/03"
+  ],
+  "file": "contexts/cards/issues/07-port-cocrdupc-accept-and-process-credit-card-detail-request.md"
+ },
+ {
+  "order": 86,
+  "key": "cards/15",
+  "ctx": "cards",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `CARDFILE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:job"
+  ],
+  "deps": [
+   "cards/02",
+   "cards/01"
+  ],
+  "file": "contexts/cards/issues/15-jcl-job-cardfile-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 87,
+  "key": "cards/16",
+  "ctx": "cards",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `READCARD` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:job"
+  ],
+  "deps": [
+   "cards/06",
+   "cards/02",
+   "cards/01",
+   "cards/13"
+  ],
+  "file": "contexts/cards/issues/16-jcl-job-readcard-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 88,
+  "key": "messaging/03",
+  "ctx": "messaging",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COACCT01` (MQ-triggered CICS program)",
+  "labels": [
+   "todo",
+   "ctx:messaging",
+   "kind:mq"
+  ],
+  "deps": [
+   "messaging/01",
+   "accounts/02",
+   "messaging/02"
+  ],
+  "file": "contexts/messaging/issues/03-port-coacct01-mq-triggered-cics-program.md"
+ },
+ {
+  "order": 89,
+  "key": "messaging/04",
+  "ctx": "messaging",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CODATE01` (MQ-triggered CICS program)",
+  "labels": [
+   "todo",
+   "ctx:messaging",
+   "kind:mq"
+  ],
+  "deps": [
+   "messaging/01",
+   "messaging/02"
+  ],
+  "file": "contexts/messaging/issues/04-port-codate01-mq-triggered-cics-program.md"
+ },
+ {
+  "order": 90,
+  "key": "messaging/05",
+  "ctx": "messaging",
+  "phase": 2,
+  "kind": "mq",
+  "title": "Spring JMS + ActiveMQ Artemis + PostgreSQL in Docker Compose for `messaging`",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:messaging",
+   "kind:mq"
+  ],
+  "deps": [
+   "messaging/01"
+  ],
+  "file": "contexts/messaging/issues/05-spring-jms-activemq-artemis-postgresql-in-docker-compose-for.md"
+ },
+ {
+  "order": 91,
+  "key": "messaging/06",
+  "ctx": "messaging",
+  "phase": 2,
+  "kind": "mq",
+  "title": "Atomic queue PUT + PostgreSQL UPDATE: JTA/XA vs outbox test for `messaging`",
+  "labels": [
+   "done",
+   "close-on-publish",
+   "ctx:messaging",
+   "kind:mq"
+  ],
+  "deps": [
+   "messaging/05",
+   "messaging/03",
+   "messaging/04"
+  ],
+  "file": "contexts/messaging/issues/06-atomic-queue-put-postgresql-update-jta-xa-vs-outbox-test-for.md"
+ },
+ {
+  "order": 92,
+  "key": "navigation/03",
+  "ctx": "navigation",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COADM01C` - Admin Menu for Admin users",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:online"
+  ],
+  "deps": [
+   "navigation/01",
+   "navigation/02"
+  ],
+  "file": "contexts/navigation/issues/03-port-coadm01c-admin-menu-for-admin-users.md"
+ },
+ {
+  "order": 93,
+  "key": "navigation/04",
+  "ctx": "navigation",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COMEN01C` - Main Menu for the Regular users",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:online"
+  ],
+  "deps": [
+   "navigation/01",
+   "navigation/02"
+  ],
+  "file": "contexts/navigation/issues/04-port-comen01c-main-menu-for-the-regular-users.md"
+ },
+ {
+  "order": 94,
+  "key": "navigation/14",
+  "ctx": "navigation",
+  "phase": 2,
+  "kind": "ui",
+  "title": "Angular shell: workspace, routing, session store and PF-key service",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:ui",
+   "locked:contract-ui-shell"
+  ],
+  "deps": [
+   "navigation/01",
+   "kernel/01"
+  ],
+  "file": "contexts/navigation/issues/14-angular-shell-workspace-routing-session-store-and-pf-key-ser.md"
+ },
+ {
+  "order": 95,
+  "key": "statements-consumers/03",
+  "ctx": "statements-consumers",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBTRN01C` - Post the records from daily transaction file",
+  "labels": [
+   "todo",
+   "ctx:statements-consumers",
+   "kind:batch"
+  ],
+  "deps": [
+   "statements-consumers/01",
+   "accounts/02",
+   "cards/02",
+   "transactions/02",
+   "accounts/03",
+   "transactions/05",
+   "statements-consumers/02",
+   "statements-consumers/07"
+  ],
+  "file": "contexts/statements-consumers/issues/03-port-cbtrn01c-post-the-records-from-daily-transaction-file.md"
+ },
+ {
+  "order": 96,
+  "key": "transactions/08",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CORPT00C` - Print Transaction reports by submitting batch job from",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:online"
+  ],
+  "deps": [
+   "transactions/01",
+   "kernel/03",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/08-port-corpt00c-print-transaction-reports-by-submitting-batch.md"
+ },
+ {
+  "order": 97,
+  "key": "transactions/09",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COTRN00C` - List Transactions from TRANSACT file",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:online"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/05",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/09-port-cotrn00c-list-transactions-from-transact-file.md"
+ },
+ {
+  "order": 98,
+  "key": "transactions/10",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COTRN01C` - View a Transaction from TRANSACT file",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:online"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/05",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/10-port-cotrn01c-view-a-transaction-from-transact-file.md"
+ },
+ {
+  "order": 99,
+  "key": "transactions/11",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBACT03C` - Read and print account cross reference data file",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:batch"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/02",
+   "transactions/07",
+   "transactions/22"
+  ],
+  "file": "contexts/transactions/issues/11-port-cbact03c-read-and-print-account-cross-reference-data-fi.md"
+ },
+ {
+  "order": 100,
+  "key": "transactions/12",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBTRN03C` - Print the transaction detail report",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:batch"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/02",
+   "transactions/04",
+   "transactions/06",
+   "transactions/07",
+   "transactions/24"
+  ],
+  "file": "contexts/transactions/issues/12-port-cbtrn03c-print-the-transaction-detail-report.md"
+ },
+ {
+  "order": 101,
+  "key": "transactions/13",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COBIL00C` - Bill Payment",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:online",
+   "locked:table-acctdata",
+   "locked:table-transact"
+  ],
+  "deps": [
+   "transactions/01",
+   "accounts/02",
+   "transactions/02",
+   "transactions/05",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/13-port-cobil00c-bill-payment.md"
+ },
+ {
+  "order": 102,
+  "key": "transactions/14",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COTRN02C` - Add a new Transaction to TRANSACT file",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:online",
+   "locked:table-transact"
+  ],
+  "deps": [
+   "transactions/01",
+   "transactions/02",
+   "transactions/05",
+   "kernel/03",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/14-port-cotrn02c-add-a-new-transaction-to-transact-file.md"
+ },
+ {
+  "order": 103,
+  "key": "transactions/15",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `CBTRN02C` - Post the records from daily transaction file",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:batch",
+   "locked:table-acctdata",
+   "locked:table-tcatbalf",
+   "locked:table-transact"
+  ],
+  "deps": [
+   "transactions/01",
+   "accounts/02",
+   "transactions/02",
+   "transactions/03",
+   "transactions/05",
+   "transactions/07",
+   "transactions/23"
+  ],
+  "file": "contexts/transactions/issues/15-port-cbtrn02c-post-the-records-from-daily-transaction-file.md"
+ },
+ {
+  "order": 104,
+  "key": "transactions/26",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `COMBTRAN` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/05",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/26-jcl-job-combtran-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 105,
+  "key": "transactions/27",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `DEFGDGD` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/06",
+   "transactions/04",
+   "accounts/04",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/27-jcl-job-defgdgd-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 106,
+  "key": "transactions/28",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `POSTTRAN` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/15",
+   "transactions/05",
+   "transactions/02",
+   "accounts/02",
+   "transactions/03",
+   "transactions/01",
+   "transactions/23"
+  ],
+  "file": "contexts/transactions/issues/28-jcl-job-posttran-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 107,
+  "key": "transactions/29",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `PRTCATBL` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/03",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/29-jcl-job-prtcatbl-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 108,
+  "key": "transactions/30",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `READXREF` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/11",
+   "transactions/02",
+   "transactions/01",
+   "transactions/22"
+  ],
+  "file": "contexts/transactions/issues/30-jcl-job-readxref-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 109,
+  "key": "transactions/31",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TCATBALF` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/03",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/31-jcl-job-tcatbalf-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 110,
+  "key": "transactions/32",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANBKP` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/05",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/32-jcl-job-tranbkp-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 111,
+  "key": "transactions/33",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANCATG` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/04",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/33-jcl-job-trancatg-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 112,
+  "key": "transactions/34",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANFILE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/05",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/34-jcl-job-tranfile-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 113,
+  "key": "transactions/35",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANIDX` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/05",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/35-jcl-job-tranidx-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 114,
+  "key": "transactions/36",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANREPT` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/12",
+   "transactions/05",
+   "transactions/02",
+   "transactions/06",
+   "transactions/04",
+   "transactions/01",
+   "transactions/24"
+  ],
+  "file": "contexts/transactions/issues/36-jcl-job-tranrept-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 115,
+  "key": "transactions/37",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANREPT(proc)` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/12",
+   "transactions/05",
+   "transactions/02",
+   "transactions/06",
+   "transactions/04",
+   "transactions/01",
+   "transactions/24"
+  ],
+  "file": "contexts/transactions/issues/37-jcl-job-tranrept-proc-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 116,
+  "key": "transactions/38",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `TRANTYPE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/06",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/38-jcl-job-trantype-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 117,
+  "key": "transactions/39",
+  "ctx": "transactions",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `XREFFILE` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:job"
+  ],
+  "deps": [
+   "transactions/02",
+   "transactions/01"
+  ],
+  "file": "contexts/transactions/issues/39-jcl-job-xreffile-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 118,
+  "key": "users-security/04",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COSGN00C` - Signon Screen for the CardDemo Application",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:online"
+  ],
+  "deps": [
+   "users-security/01",
+   "users-security/02",
+   "users-security/03"
+  ],
+  "file": "contexts/users-security/issues/04-port-cosgn00c-signon-screen-for-the-carddemo-application.md"
+ },
+ {
+  "order": 119,
+  "key": "users-security/05",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COUSR00C` - List all users from USRSEC file",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:online"
+  ],
+  "deps": [
+   "users-security/01",
+   "users-security/02",
+   "users-security/03"
+  ],
+  "file": "contexts/users-security/issues/05-port-cousr00c-list-all-users-from-usrsec-file.md"
+ },
+ {
+  "order": 120,
+  "key": "users-security/06",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COUSR01C` - Add a new Regular/Admin user to USRSEC file",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:online",
+   "locked:table-usrsec"
+  ],
+  "deps": [
+   "users-security/01",
+   "users-security/02",
+   "users-security/03"
+  ],
+  "file": "contexts/users-security/issues/06-port-cousr01c-add-a-new-regular-admin-user-to-usrsec-file.md"
+ },
+ {
+  "order": 121,
+  "key": "users-security/07",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COUSR02C` - Update a user in USRSEC file",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:online",
+   "locked:table-usrsec"
+  ],
+  "deps": [
+   "users-security/01",
+   "users-security/02",
+   "users-security/03"
+  ],
+  "file": "contexts/users-security/issues/07-port-cousr02c-update-a-user-in-usrsec-file.md"
+ },
+ {
+  "order": 122,
+  "key": "users-security/08",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "program",
+  "title": "Port `COUSR03C` - Delete a user from USRSEC file",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:online",
+   "locked:table-usrsec"
+  ],
+  "deps": [
+   "users-security/01",
+   "users-security/02",
+   "users-security/03"
+  ],
+  "file": "contexts/users-security/issues/08-port-cousr03c-delete-a-user-from-usrsec-file.md"
+ },
+ {
+  "order": 123,
+  "key": "users-security/12",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `DUSRSECJ` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:job"
+  ],
+  "deps": [
+   "users-security/02",
+   "users-security/01"
+  ],
+  "file": "contexts/users-security/issues/12-jcl-job-dusrsecj-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 124,
+  "key": "users-security/13",
+  "ctx": "users-security",
+  "phase": 2,
+  "kind": "job",
+  "title": "JCL job `ESDSRRDS` as a Spring Batch job",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:job"
+  ],
+  "deps": [
+   "users-security/02",
+   "users-security/01"
+  ],
+  "file": "contexts/users-security/issues/13-jcl-job-esdsrrds-as-a-spring-batch-job.md"
+ },
+ {
+  "order": 125,
+  "key": "kernel/04",
+  "ctx": "kernel",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `kernel` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:contract",
+   "locked:contract-kernel"
+  ],
+  "deps": [
+   "kernel/02",
+   "kernel/03"
+  ],
+  "file": "contexts/kernel/issues/04-publish-and-verify-the-minimal-contract-of-kernel-api-events.md"
+ },
+ {
+  "order": 126,
+  "key": "kernel/05",
+  "ctx": "kernel",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `kernel` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:kernel",
+   "kind:test"
+  ],
+  "deps": [
+   "kernel/02",
+   "kernel/03"
+  ],
+  "file": "contexts/kernel/issues/05-characterization-test-suite-for-kernel-layer-1-isolated-unit.md"
+ },
+ {
+  "order": 127,
+  "key": "accounts/13",
+  "ctx": "accounts",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `accounts` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:contract",
+   "locked:contract-accounts"
+  ],
+  "deps": [
+   "accounts/07",
+   "accounts/12",
+   "accounts/08",
+   "accounts/10",
+   "accounts/09",
+   "accounts/11",
+   "accounts/06"
+  ],
+  "file": "contexts/accounts/issues/13-publish-and-verify-the-minimal-contract-of-accounts-api-even.md"
+ },
+ {
+  "order": 128,
+  "key": "accounts/14",
+  "ctx": "accounts",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `accounts` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/07",
+   "accounts/12",
+   "accounts/08",
+   "accounts/10",
+   "accounts/09",
+   "accounts/11",
+   "accounts/06",
+   "accounts/05"
+  ],
+  "file": "contexts/accounts/issues/14-characterization-test-suite-for-accounts-layer-1-isolated-un.md"
+ },
+ {
+  "order": 129,
+  "key": "accounts/38",
+  "ctx": "accounts",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COACTUP` / CAUP: Angular screen + REST back end (`COACTUPC`)",
+  "labels": [
+   "pending-golden",
+   "ctx:accounts",
+   "kind:ui"
+  ],
+  "deps": [
+   "accounts/11",
+   "navigation/14",
+   "accounts/29"
+  ],
+  "file": "contexts/accounts/issues/38-ui-parity-coactup-caup-angular-screen-rest-back-end-coactupc.md"
+ },
+ {
+  "order": 130,
+  "key": "accounts/39",
+  "ctx": "accounts",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COACTVW` / CAVW: Angular screen + REST back end (`COACTVWC`)",
+  "labels": [
+   "pending-golden",
+   "ctx:accounts",
+   "kind:ui"
+  ],
+  "deps": [
+   "accounts/06",
+   "navigation/14",
+   "accounts/29"
+  ],
+  "file": "contexts/accounts/issues/39-ui-parity-coactvw-cavw-angular-screen-rest-back-end-coactvwc.md"
+ },
+ {
+  "order": 131,
+  "key": "branch-migration/06",
+  "ctx": "branch-migration",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `branch-migration` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:contract",
+   "locked:contract-branch-migration"
+  ],
+  "deps": [
+   "branch-migration/05",
+   "branch-migration/04"
+  ],
+  "file": "contexts/branch-migration/issues/06-publish-and-verify-the-minimal-contract-of-branch-migration.md"
+ },
+ {
+  "order": 132,
+  "key": "branch-migration/07",
+  "ctx": "branch-migration",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `branch-migration` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:test"
+  ],
+  "deps": [
+   "branch-migration/05",
+   "branch-migration/04",
+   "branch-migration/03"
+  ],
+  "file": "contexts/branch-migration/issues/07-characterization-test-suite-for-branch-migration-layer-1-iso.md"
+ },
+ {
+  "order": 133,
+  "key": "cards/08",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `cards` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:contract",
+   "locked:contract-cards"
+  ],
+  "deps": [
+   "cards/06",
+   "cards/04",
+   "cards/05",
+   "cards/07"
+  ],
+  "file": "contexts/cards/issues/08-publish-and-verify-the-minimal-contract-of-cards-api-events.md"
+ },
+ {
+  "order": 134,
+  "key": "cards/09",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `cards` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:test"
+  ],
+  "deps": [
+   "cards/06",
+   "cards/04",
+   "cards/05",
+   "cards/07",
+   "cards/03"
+  ],
+  "file": "contexts/cards/issues/09-characterization-test-suite-for-cards-layer-1-isolated-unit.md"
+ },
+ {
+  "order": 135,
+  "key": "cards/17",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COCRDLI` / CCLI: Angular screen + REST back end (`COCRDLIC`)",
+  "labels": [
+   "pending-golden",
+   "ctx:cards",
+   "kind:ui"
+  ],
+  "deps": [
+   "cards/04",
+   "navigation/14",
+   "cards/14"
+  ],
+  "file": "contexts/cards/issues/17-ui-parity-cocrdli-ccli-angular-screen-rest-back-end-cocrdlic.md"
+ },
+ {
+  "order": 136,
+  "key": "cards/18",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COCRDSL` / CCDL: Angular screen + REST back end (`COCRDSLC`)",
+  "labels": [
+   "pending-golden",
+   "ctx:cards",
+   "kind:ui"
+  ],
+  "deps": [
+   "cards/05",
+   "navigation/14",
+   "cards/14"
+  ],
+  "file": "contexts/cards/issues/18-ui-parity-cocrdsl-ccdl-angular-screen-rest-back-end-cocrdslc.md"
+ },
+ {
+  "order": 137,
+  "key": "cards/19",
+  "ctx": "cards",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COCRDUP` / CCUP: Angular screen + REST back end (`COCRDUPC`)",
+  "labels": [
+   "pending-golden",
+   "ctx:cards",
+   "kind:ui"
+  ],
+  "deps": [
+   "cards/07",
+   "navigation/14",
+   "cards/14"
+  ],
+  "file": "contexts/cards/issues/19-ui-parity-cocrdup-ccup-angular-screen-rest-back-end-cocrdupc.md"
+ },
+ {
+  "order": 138,
+  "key": "messaging/07",
+  "ctx": "messaging",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `messaging` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:messaging",
+   "kind:contract",
+   "locked:contract-messaging"
+  ],
+  "deps": [
+   "messaging/03",
+   "messaging/04"
+  ],
+  "file": "contexts/messaging/issues/07-publish-and-verify-the-minimal-contract-of-messaging-api-eve.md"
+ },
+ {
+  "order": 139,
+  "key": "messaging/08",
+  "ctx": "messaging",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `messaging` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:messaging",
+   "kind:test"
+  ],
+  "deps": [
+   "messaging/03",
+   "messaging/04",
+   "messaging/02"
+  ],
+  "file": "contexts/messaging/issues/08-characterization-test-suite-for-messaging-layer-1-isolated-u.md"
+ },
+ {
+  "order": 140,
+  "key": "navigation/05",
+  "ctx": "navigation",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `navigation` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:contract",
+   "locked:contract-navigation"
+  ],
+  "deps": [
+   "navigation/03",
+   "navigation/04"
+  ],
+  "file": "contexts/navigation/issues/05-publish-and-verify-the-minimal-contract-of-navigation-api-ev.md"
+ },
+ {
+  "order": 141,
+  "key": "navigation/06",
+  "ctx": "navigation",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `navigation` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "navigation/03",
+   "navigation/04",
+   "navigation/02"
+  ],
+  "file": "contexts/navigation/issues/06-characterization-test-suite-for-navigation-layer-1-isolated.md"
+ },
+ {
+  "order": 142,
+  "key": "navigation/15",
+  "ctx": "navigation",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COADM01` / CA00: Angular screen + REST back end (`COADM01C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:navigation",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/03",
+   "navigation/14",
+   "navigation/13"
+  ],
+  "file": "contexts/navigation/issues/15-ui-parity-coadm01-ca00-angular-screen-rest-back-end-coadm01c.md"
+ },
+ {
+  "order": 143,
+  "key": "navigation/16",
+  "ctx": "navigation",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COMEN01` / CM00: Angular screen + REST back end (`COMEN01C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:navigation",
+   "kind:ui"
+  ],
+  "deps": [
+   "navigation/04",
+   "navigation/14",
+   "navigation/13"
+  ],
+  "file": "contexts/navigation/issues/16-ui-parity-comen01-cm00-angular-screen-rest-back-end-comen01c.md"
+ },
+ {
+  "order": 144,
+  "key": "statements-consumers/04",
+  "ctx": "statements-consumers",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `statements-consumers` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:statements-consumers",
+   "kind:contract",
+   "locked:contract-statements-consumers"
+  ],
+  "deps": [
+   "statements-consumers/03"
+  ],
+  "file": "contexts/statements-consumers/issues/04-publish-and-verify-the-minimal-contract-of-statements-consum.md"
+ },
+ {
+  "order": 145,
+  "key": "statements-consumers/05",
+  "ctx": "statements-consumers",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `statements-consumers` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:statements-consumers",
+   "kind:test"
+  ],
+  "deps": [
+   "statements-consumers/03",
+   "statements-consumers/02"
+  ],
+  "file": "contexts/statements-consumers/issues/05-characterization-test-suite-for-statements-consumers-layer-1.md"
+ },
+ {
+  "order": 146,
+  "key": "transactions/16",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `transactions` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:contract",
+   "locked:contract-transactions"
+  ],
+  "deps": [
+   "transactions/11",
+   "transactions/15",
+   "transactions/12",
+   "transactions/13",
+   "transactions/08",
+   "transactions/09",
+   "transactions/10",
+   "transactions/14"
+  ],
+  "file": "contexts/transactions/issues/16-publish-and-verify-the-minimal-contract-of-transactions-api.md"
+ },
+ {
+  "order": 147,
+  "key": "transactions/17",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `transactions` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/11",
+   "transactions/15",
+   "transactions/12",
+   "transactions/13",
+   "transactions/08",
+   "transactions/09",
+   "transactions/10",
+   "transactions/14",
+   "transactions/07"
+  ],
+  "file": "contexts/transactions/issues/17-characterization-test-suite-for-transactions-layer-1-isolate.md"
+ },
+ {
+  "order": 148,
+  "key": "transactions/40",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COBIL00` / CB00: Angular screen + REST back end (`COBIL00C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "transactions/13",
+   "navigation/14",
+   "transactions/25"
+  ],
+  "file": "contexts/transactions/issues/40-ui-parity-cobil00-cb00-angular-screen-rest-back-end-cobil00c.md"
+ },
+ {
+  "order": 149,
+  "key": "transactions/41",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `CORPT00` / CR00: Angular screen + REST back end (`CORPT00C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "transactions/08",
+   "navigation/14",
+   "transactions/25"
+  ],
+  "file": "contexts/transactions/issues/41-ui-parity-corpt00-cr00-angular-screen-rest-back-end-corpt00c.md"
+ },
+ {
+  "order": 150,
+  "key": "transactions/42",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COTRN00` / CT00: Angular screen + REST back end (`COTRN00C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "transactions/09",
+   "navigation/14",
+   "transactions/25"
+  ],
+  "file": "contexts/transactions/issues/42-ui-parity-cotrn00-ct00-angular-screen-rest-back-end-cotrn00c.md"
+ },
+ {
+  "order": 151,
+  "key": "transactions/43",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COTRN01` / CT01: Angular screen + REST back end (`COTRN01C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "transactions/10",
+   "navigation/14",
+   "transactions/25"
+  ],
+  "file": "contexts/transactions/issues/43-ui-parity-cotrn01-ct01-angular-screen-rest-back-end-cotrn01c.md"
+ },
+ {
+  "order": 152,
+  "key": "transactions/44",
+  "ctx": "transactions",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COTRN02` / CT02: Angular screen + REST back end (`COTRN02C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:transactions",
+   "kind:ui"
+  ],
+  "deps": [
+   "transactions/14",
+   "navigation/14",
+   "transactions/25"
+  ],
+  "file": "contexts/transactions/issues/44-ui-parity-cotrn02-ct02-angular-screen-rest-back-end-cotrn02c.md"
+ },
+ {
+  "order": 153,
+  "key": "users-security/09",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "contract",
+  "title": "Publish and verify the minimal contract of `users-security` (API + events)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:contract",
+   "locked:contract-users-security"
+  ],
+  "deps": [
+   "users-security/04",
+   "users-security/05",
+   "users-security/06",
+   "users-security/07",
+   "users-security/08"
+  ],
+  "file": "contexts/users-security/issues/09-publish-and-verify-the-minimal-contract-of-users-security-ap.md"
+ },
+ {
+  "order": 154,
+  "key": "users-security/10",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "characterization",
+  "title": "Characterization test suite for `users-security` (layer 1: isolated unit tests)",
+  "labels": [
+   "todo",
+   "ctx:users-security",
+   "kind:test"
+  ],
+  "deps": [
+   "users-security/04",
+   "users-security/05",
+   "users-security/06",
+   "users-security/07",
+   "users-security/08",
+   "users-security/03"
+  ],
+  "file": "contexts/users-security/issues/10-characterization-test-suite-for-users-security-layer-1-isola.md"
+ },
+ {
+  "order": 155,
+  "key": "users-security/14",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COSGN00` / CC00: Angular screen + REST back end (`COSGN00C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "users-security/04",
+   "navigation/14",
+   "users-security/11"
+  ],
+  "file": "contexts/users-security/issues/14-ui-parity-cosgn00-cc00-angular-screen-rest-back-end-cosgn00c.md"
+ },
+ {
+  "order": 156,
+  "key": "users-security/15",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COUSR00` / CU00: Angular screen + REST back end (`COUSR00C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "users-security/05",
+   "navigation/14",
+   "users-security/11"
+  ],
+  "file": "contexts/users-security/issues/15-ui-parity-cousr00-cu00-angular-screen-rest-back-end-cousr00c.md"
+ },
+ {
+  "order": 157,
+  "key": "users-security/16",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COUSR01` / CU01: Angular screen + REST back end (`COUSR01C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "users-security/06",
+   "navigation/14",
+   "users-security/11"
+  ],
+  "file": "contexts/users-security/issues/16-ui-parity-cousr01-cu01-angular-screen-rest-back-end-cousr01c.md"
+ },
+ {
+  "order": 158,
+  "key": "users-security/17",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COUSR02` / CU02: Angular screen + REST back end (`COUSR02C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "users-security/07",
+   "navigation/14",
+   "users-security/11"
+  ],
+  "file": "contexts/users-security/issues/17-ui-parity-cousr02-cu02-angular-screen-rest-back-end-cousr02c.md"
+ },
+ {
+  "order": 159,
+  "key": "users-security/18",
+  "ctx": "users-security",
+  "phase": 3,
+  "kind": "ui",
+  "title": "UI parity `COUSR03` / CU03: Angular screen + REST back end (`COUSR03C`)",
+  "labels": [
+   "pending-golden",
+   "ctx:users-security",
+   "kind:ui"
+  ],
+  "deps": [
+   "users-security/08",
+   "navigation/14",
+   "users-security/11"
+  ],
+  "file": "contexts/users-security/issues/18-ui-parity-cousr03-cu03-angular-screen-rest-back-end-cousr03c.md"
+ },
+ {
+  "order": 160,
+  "key": "accounts/15",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `accounts` \u2194 `branch-migration` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/14",
+   "branch-migration/07"
+  ],
+  "file": "contexts/accounts/issues/15-integration-test-accounts-branch-migration-layer-2.md"
+ },
+ {
+  "order": 161,
+  "key": "accounts/16",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `accounts` \u2194 `messaging` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/14",
+   "messaging/08"
+  ],
+  "file": "contexts/accounts/issues/16-integration-test-accounts-messaging-layer-2.md"
+ },
+ {
+  "order": 162,
+  "key": "accounts/17",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `accounts` \u2194 `statements-consumers` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/14",
+   "statements-consumers/05"
+  ],
+  "file": "contexts/accounts/issues/17-integration-test-accounts-statements-consumers-layer-2.md"
+ },
+ {
+  "order": 163,
+  "key": "accounts/18",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `accounts` \u2194 `transactions` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/14",
+   "transactions/17"
+  ],
+  "file": "contexts/accounts/issues/18-integration-test-accounts-transactions-layer-2.md"
+ },
+ {
+  "order": 164,
+  "key": "accounts/19",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/12",
+   "kernel/02"
+  ],
+  "file": "contexts/accounts/issues/19-end-to-end-flow-batch-closefil-intcalc-combtran-waitstep-ope.md"
+ },
+ {
+  "order": 165,
+  "key": "accounts/20",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-CREASTMT` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/10"
+  ],
+  "file": "contexts/accounts/issues/20-end-to-end-flow-batch-creastmt-layer-3.md"
+ },
+ {
+  "order": 166,
+  "key": "accounts/21",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-READACCT` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/07"
+  ],
+  "file": "contexts/accounts/issues/21-end-to-end-flow-batch-readacct-layer-3.md"
+ },
+ {
+  "order": 167,
+  "key": "accounts/22",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-READCUST` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/08"
+  ],
+  "file": "contexts/accounts/issues/22-end-to-end-flow-batch-readcust-layer-3.md"
+ },
+ {
+  "order": 168,
+  "key": "accounts/23",
+  "ctx": "accounts",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CAUP` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:accounts",
+   "kind:test"
+  ],
+  "deps": [
+   "accounts/11",
+   "navigation/04",
+   "users-security/04"
+  ],
+  "file": "contexts/accounts/issues/23-end-to-end-flow-online-caup-layer-3.md"
+ },
+ {
+  "order": 169,
+  "key": "branch-migration/08",
+  "ctx": "branch-migration",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `branch-migration` \u2194 `cards` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:test"
+  ],
+  "deps": [
+   "branch-migration/07",
+   "cards/09"
+  ],
+  "file": "contexts/branch-migration/issues/08-integration-test-branch-migration-cards-layer-2.md"
+ },
+ {
+  "order": 170,
+  "key": "branch-migration/09",
+  "ctx": "branch-migration",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `branch-migration` \u2194 `transactions` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:test"
+  ],
+  "deps": [
+   "branch-migration/07",
+   "transactions/17"
+  ],
+  "file": "contexts/branch-migration/issues/09-integration-test-branch-migration-transactions-layer-2.md"
+ },
+ {
+  "order": 171,
+  "key": "branch-migration/10",
+  "ctx": "branch-migration",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-CBEXPORT` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:test"
+  ],
+  "deps": [
+   "branch-migration/05"
+  ],
+  "file": "contexts/branch-migration/issues/10-end-to-end-flow-batch-cbexport-layer-3.md"
+ },
+ {
+  "order": 172,
+  "key": "branch-migration/11",
+  "ctx": "branch-migration",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-CBIMPORT` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:branch-migration",
+   "kind:test"
+  ],
+  "deps": [
+   "branch-migration/04"
+  ],
+  "file": "contexts/branch-migration/issues/11-end-to-end-flow-batch-cbimport-layer-3.md"
+ },
+ {
+  "order": 173,
+  "key": "cards/10",
+  "ctx": "cards",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `cards` \u2194 `statements-consumers` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:test"
+  ],
+  "deps": [
+   "cards/09",
+   "statements-consumers/05"
+  ],
+  "file": "contexts/cards/issues/10-integration-test-cards-statements-consumers-layer-2.md"
+ },
+ {
+  "order": 174,
+  "key": "cards/11",
+  "ctx": "cards",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-READCARD` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:test"
+  ],
+  "deps": [
+   "cards/06"
+  ],
+  "file": "contexts/cards/issues/11-end-to-end-flow-batch-readcard-layer-3.md"
+ },
+ {
+  "order": 175,
+  "key": "cards/12",
+  "ctx": "cards",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CCUP` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:cards",
+   "kind:test"
+  ],
+  "deps": [
+   "cards/07",
+   "navigation/04",
+   "users-security/04"
+  ],
+  "file": "contexts/cards/issues/12-end-to-end-flow-online-ccup-layer-3.md"
+ },
+ {
+  "order": 176,
+  "key": "navigation/07",
+  "ctx": "navigation",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CB00` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/13",
+   "navigation/04",
+   "users-security/04"
+  ],
+  "file": "contexts/navigation/issues/07-end-to-end-flow-online-cb00-layer-3.md"
+ },
+ {
+  "order": 177,
+  "key": "navigation/08",
+  "ctx": "navigation",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CT02` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "navigation/04",
+   "users-security/04",
+   "transactions/14"
+  ],
+  "file": "contexts/navigation/issues/08-end-to-end-flow-online-ct02-layer-3.md"
+ },
+ {
+  "order": 178,
+  "key": "navigation/09",
+  "ctx": "navigation",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CU01` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "navigation/03",
+   "users-security/04",
+   "users-security/06"
+  ],
+  "file": "contexts/navigation/issues/09-end-to-end-flow-online-cu01-layer-3.md"
+ },
+ {
+  "order": 179,
+  "key": "navigation/10",
+  "ctx": "navigation",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CU02` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "navigation/03",
+   "users-security/04",
+   "users-security/07"
+  ],
+  "file": "contexts/navigation/issues/10-end-to-end-flow-online-cu02-layer-3.md"
+ },
+ {
+  "order": 180,
+  "key": "navigation/11",
+  "ctx": "navigation",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `ONLINE-CU03` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "navigation/03",
+   "users-security/04",
+   "users-security/08"
+  ],
+  "file": "contexts/navigation/issues/11-end-to-end-flow-online-cu03-layer-3.md"
+ },
+ {
+  "order": 181,
+  "key": "navigation/12",
+  "ctx": "navigation",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "PF-key sequence simulator and BMS-vs-REST screen comparison",
+  "labels": [
+   "todo",
+   "ctx:navigation",
+   "kind:test"
+  ],
+  "deps": [
+   "messaging/03",
+   "accounts/11",
+   "accounts/06",
+   "navigation/03",
+   "transactions/13",
+   "cards/04",
+   "cards/05",
+   "cards/07",
+   "messaging/04",
+   "navigation/04",
+   "transactions/08",
+   "users-security/04",
+   "transactions/09",
+   "transactions/10",
+   "transactions/14",
+   "users-security/05",
+   "users-security/06",
+   "users-security/07",
+   "users-security/08"
+  ],
+  "file": "contexts/navigation/issues/12-pf-key-sequence-simulator-and-bms-vs-rest-screen-comparison.md"
+ },
+ {
+  "order": 182,
+  "key": "statements-consumers/06",
+  "ctx": "statements-consumers",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `statements-consumers` \u2194 `transactions` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:statements-consumers",
+   "kind:test"
+  ],
+  "deps": [
+   "statements-consumers/05",
+   "transactions/17"
+  ],
+  "file": "contexts/statements-consumers/issues/06-integration-test-statements-consumers-transactions-layer-2.md"
+ },
+ {
+  "order": 183,
+  "key": "transactions/18",
+  "ctx": "transactions",
+  "phase": 4,
+  "kind": "integration",
+  "title": "Integration test `transactions` \u2194 `users-security` (layer 2)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/17",
+   "users-security/10"
+  ],
+  "file": "contexts/transactions/issues/18-integration-test-transactions-users-security-layer-2.md"
+ },
+ {
+  "order": 184,
+  "key": "transactions/19",
+  "ctx": "transactions",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-POSTTRAN` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/15"
+  ],
+  "file": "contexts/transactions/issues/19-end-to-end-flow-batch-posttran-layer-3.md"
+ },
+ {
+  "order": 185,
+  "key": "transactions/20",
+  "ctx": "transactions",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-READXREF` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/11"
+  ],
+  "file": "contexts/transactions/issues/20-end-to-end-flow-batch-readxref-layer-3.md"
+ },
+ {
+  "order": 186,
+  "key": "transactions/21",
+  "ctx": "transactions",
+  "phase": 4,
+  "kind": "e2e",
+  "title": "End-to-end flow `BATCH-TRANREPT` (layer 3)",
+  "labels": [
+   "todo",
+   "ctx:transactions",
+   "kind:test"
+  ],
+  "deps": [
+   "transactions/12"
+  ],
+  "file": "contexts/transactions/issues/21-end-to-end-flow-batch-tranrept-layer-3.md"
+ }
+]

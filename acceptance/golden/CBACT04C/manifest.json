@@ -1,0 +1,148 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "commands": [
+  "cobc -x -fsign=EBCDIC -fassign-clause=ibm -I $LEGACY_REPO/app/cpy -o $WORK/CBACT04C $TOOLS/cobol/drv_cbact04c.cob $LEGACY_REPO/app/cbl/CBACT04C.cbl $TOOLS/cobol/ceestub.cob",
+  "DD_ACCTFILE=$WORK/ACCTFILE.dat DD_DISCGRP=$WORK/DISCGRP.dat DD_TCATBALF=$WORK/TCATBALF.dat DD_TRANSACT=$WORK/TRANSACT.dat DD_XREFFILE=$WORK/XREFFILE.dat $WORK/CBACT04C"
+ ],
+ "context": "accounts",
+ "env": {
+  "LC_ALL": "C"
+ },
+ "expected_sha256": {
+  "expected/data/ACCTFILE.txt": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260",
+  "expected/data/TRANSACT.txt": "4a2c47881091a2625b95078ca529f1f73faa165365c168c2e87bf91cab2d0f8d",
+  "expected/mq/.none": "368c9e452f40e386590115c03d44c8129d4d5db03d3fac0042757a21b91fa710",
+  "expected/rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "expected/stdout": "01a87d35333ba5d74f7aaebde9985e8078ba69a8c0fd361798cbc8a17eb0935e"
+ },
+ "golden_version": "78785cb31b62f5903660c49b972bc7680a013bbb46e20eabaeef534e61057c91",
+ "inputs": {
+  "ACCTFILE": {
+   "alternate_key": null,
+   "entity": "ACCTDATA",
+   "file": "input/ACCTDATA.txt",
+   "key": [
+    0,
+    11
+   ],
+   "legacy_sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260",
+   "legacy_source": "app/data/ASCII/acctdata.txt",
+   "organization": "indexed",
+   "reclen": 300,
+   "records": 50,
+   "sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260"
+  },
+  "DISCGRP": {
+   "alternate_key": null,
+   "entity": "DISCGRP",
+   "file": "input/DISCGRP.txt",
+   "key": [
+    0,
+    16
+   ],
+   "legacy_sha256": "dfdd3832805e3a4bf1d811ea2340ee8f6bf8e9fdf8d040fbd50e3c7b45b0ce2b",
+   "legacy_source": "app/data/ASCII/discgrp.txt",
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 51,
+   "sha256": "dfdd3832805e3a4bf1d811ea2340ee8f6bf8e9fdf8d040fbd50e3c7b45b0ce2b"
+  },
+  "TCATBALF": {
+   "alternate_key": null,
+   "entity": "TCATBALF",
+   "file": "input/TCATBALF.txt",
+   "key": [
+    0,
+    17
+   ],
+   "legacy_sha256": "a33eda6c526646e738164fd036ffdf525780466ade7141039bf72d4e25237afd",
+   "legacy_source": "app/data/ASCII/tcatbal.txt",
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 50,
+   "sha256": "2c45817e7986ffe29cce285c8ce8feb3cf7303c4624d830dc7bdd9c9cdb03b71"
+  },
+  "XREFFILE": {
+   "alternate_key": [
+    25,
+    11
+   ],
+   "entity": "CARDXREF",
+   "file": "input/CARDXREF.txt",
+   "key": [
+    0,
+    16
+   ],
+   "legacy_sha256": "efec3825ec0d5b791cf54f815bf688abfcc9db832c1600371ed2209df4e97764",
+   "legacy_source": "app/data/ASCII/cardxref.txt",
+   "organization": "indexed",
+   "reclen": 50,
+   "records": 50,
+   "sha256": "91d68611b821186ad91910679638d20177f6e47176e5c8aea1c44df948327d12"
+  }
+ },
+ "jcl": "app/jcl/INTCALC.jcl",
+ "kind": "golden-batch",
+ "legacy_commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+ "legacy_repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+ "mq": null,
+ "notes": "PARM='2022071800' as in INTCALC.jcl; inputs are the initial ASCII data (not the state after POSTTRAN).",
+ "outputs": {
+  "ACCTFILE": {
+   "entity": "ACCTDATA",
+   "file": "expected/data/ACCTFILE.txt",
+   "format": "text",
+   "key": [
+    0,
+    11
+   ],
+   "mask": [],
+   "organization": "indexed",
+   "reclen": 300,
+   "records": 50,
+   "sha256": "c2a97b6a32dc4a87a7aafdf7f72e6712e560412d30b00c5526cca80fc9dfd260"
+  },
+  "TRANSACT": {
+   "entity": "TRANSACT",
+   "file": "expected/data/TRANSACT.txt",
+   "format": "text",
+   "key": null,
+   "mask": [
+    {
+     "field": "TRAN-ORIG-TS",
+     "length": 26,
+     "nondeterminism": "N1",
+     "offset": 278
+    },
+    {
+     "field": "TRAN-PROC-TS",
+     "length": 26,
+     "nondeterminism": "N1",
+     "offset": 304
+    }
+   ],
+   "organization": "sequential",
+   "reclen": 350,
+   "records": 50,
+   "sha256": "4a2c47881091a2625b95078ca529f1f73faa165365c168c2e87bf91cab2d0f8d"
+  }
+ },
+ "program": "CBACT04C",
+ "regenerate": "acceptance/tools/golden/gen-golden.sh --program CBACT04C  # only with a golden-change issue",
+ "return_code": 0,
+ "run_env": null,
+ "sources": {
+  "app/cbl/CBACT04C.cbl": "5084bb8b0c9a0f0199f737487ae1863f12e43cabbdc459a62b6b67bedc683cc4"
+ },
+ "stdout_lines": 152,
+ "stdout_masks": [],
+ "stubs": {
+  "ceestub.cob": "5605118d9a5601093222998ddffcdb98e5f5474144e5466c35632b1eece24dcf",
+  "drv_cbact04c.cob": "7ab3d4f116e42c005dd3348c99d472905917beb2b4dc157a635d6ed7c2c44dda"
+ }
+}

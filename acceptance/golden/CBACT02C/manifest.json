@@ -1,0 +1,58 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "cobc_flags": [
+  "-x",
+  "-fsign=EBCDIC",
+  "-fassign-clause=ibm"
+ ],
+ "commands": [
+  "cobc -x -fsign=EBCDIC -fassign-clause=ibm -I $LEGACY_REPO/app/cpy -o $WORK/CBACT02C $LEGACY_REPO/app/cbl/CBACT02C.cbl $TOOLS/cobol/ceestub.cob",
+  "DD_CARDFILE=$WORK/CARDFILE.dat $WORK/CBACT02C"
+ ],
+ "context": "cards",
+ "env": {
+  "LC_ALL": "C"
+ },
+ "expected_sha256": {
+  "expected/mq/.none": "368c9e452f40e386590115c03d44c8129d4d5db03d3fac0042757a21b91fa710",
+  "expected/rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "expected/stdout": "49fee7f32ca60ee73a9a518f5db3422e94c2553256b09423b3fd60e48cab15dd"
+ },
+ "golden_version": "bb2732b28ab7e1046f9251a67ab2752f3813d6884ebed895c170cdd981e8454a",
+ "inputs": {
+  "CARDFILE": {
+   "alternate_key": null,
+   "entity": "CARDDATA",
+   "file": "input/CARDDATA.txt",
+   "key": [
+    0,
+    16
+   ],
+   "legacy_sha256": "da217240d2567c85f84b571aeb465171c683cfd21dad1754046f6bbb10e76c1d",
+   "legacy_source": "app/data/ASCII/carddata.txt",
+   "organization": "indexed",
+   "reclen": 150,
+   "records": 50,
+   "sha256": "da217240d2567c85f84b571aeb465171c683cfd21dad1754046f6bbb10e76c1d"
+  }
+ },
+ "jcl": "app/jcl/READCARD.jcl",
+ "kind": "golden-batch",
+ "legacy_commit": "59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e",
+ "legacy_repo": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo",
+ "mq": null,
+ "notes": null,
+ "outputs": {},
+ "program": "CBACT02C",
+ "regenerate": "acceptance/tools/golden/gen-golden.sh --program CBACT02C  # only with a golden-change issue",
+ "return_code": 0,
+ "run_env": null,
+ "sources": {
+  "app/cbl/CBACT02C.cbl": "d290cbbbec1e25859847d9dfe6b28040cd6b09c3b71747e39de7b4713d838e76"
+ },
+ "stdout_lines": 52,
+ "stdout_masks": [],
+ "stubs": {
+  "ceestub.cob": "5605118d9a5601093222998ddffcdb98e5f5474144e5466c35632b1eece24dcf"
+ }
+}
