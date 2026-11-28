@@ -25,6 +25,8 @@ while [ $# -gt 0 ]; do
     *) echo "unknown option $1" >&2; exit 2;;
   esac
 done
+# gh with retries: transient network errors (TLS timeouts) must not abort a long run; issues are matched by their hidden key, so a re-run is safe.
+gh() { local n=0; until command gh "$@"; do n=$((n+1)); [ "$n" -ge 6 ] && return 1; echo "[publish] gh retry $n: $1 $2" >&2; sleep $((n*8)); done; }
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"; cd "$ROOT"
 PLAN="python3 $HERE/publish_plan.py"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
