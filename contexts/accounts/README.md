@@ -81,7 +81,7 @@ Partition rule per program (full evidence with `file:line` in `analysis/partitio
 - `COACTVWC`: rule `R8`
 
 ## Backlog
-See [`ROADMAP.md`](ROADMAP.md) and the `issues/` folder (39 issues). Issues are published on GitHub by `scripts/publish.sh`.
+See [`ROADMAP.md`](ROADMAP.md) and the `issues/` folder (41 issues). Issues are published on GitHub by `scripts/publish.sh`.
 
 ## Build
 ```bash

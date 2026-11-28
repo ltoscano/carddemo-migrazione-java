@@ -3,7 +3,7 @@ key: cards/11
 title: End-to-end flow `BATCH-READCARD` (layer 3)
 labels: todo, ctx:cards, kind:test
 depends: cards/06
-order: 174
+order: 191
 ---
 # End-to-end flow `BATCH-READCARD` (layer 3)
 

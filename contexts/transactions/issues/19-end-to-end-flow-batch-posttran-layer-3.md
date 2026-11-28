@@ -3,7 +3,7 @@ key: transactions/19
 title: End-to-end flow `BATCH-POSTTRAN` (layer 3)
 labels: todo, ctx:transactions, kind:test
 depends: transactions/15
-order: 184
+order: 201
 ---
 # End-to-end flow `BATCH-POSTTRAN` (layer 3)
 

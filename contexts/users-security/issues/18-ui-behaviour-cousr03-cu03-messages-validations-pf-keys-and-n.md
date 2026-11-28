@@ -1,19 +1,20 @@
 ---
 key: users-security/18
-title: UI parity `COUSR03` / CU03: Angular screen + REST back end (`COUSR03C`)
+title: UI behaviour `COUSR03` / CU03: messages, validations, PF keys and navigation (`COUSR03C`)
 labels: pending-golden, ctx:users-security, kind:ui
-depends: users-security/08, navigation/14, users-security/11
-order: 159
+depends: users-security/08, navigation/14, users-security/11, users-security/23
+order: 176
 ---
-# UI parity `COUSR03` / CU03: Angular screen + REST back end (`COUSR03C`)
+# UI behaviour `COUSR03` / CU03: messages, validations, PF keys and navigation (`COUSR03C`)
 
 ## Objective
-Rewrite the 3270 screen **`COUSR03`** (transaction `CU03`, program `COUSR03C`) as a parity pair: the REST back end (the `COUSR03C` port, issue {{dep:users-security/08}}) and an Angular screen in `ui/src/app/userssecurity/cousr03/` with the same fields, validations and PF-key behaviour.
+Give the Angular screen of **`COUSR03`** (transaction `CU03`, program `COUSR03C`) the **behaviour** of the legacy screen: bind it to the REST back end (the `COUSR03C` port, issue {{dep:users-security/08}}) so that messages, validations, PF keys and navigation are those of the COBOL program. The screen itself (fields and layout) is a separate issue that does not wait for this one: see "Split" below.
 
 ## Context
 - BMS definition: [`app/bms/COUSR03.bms`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/bms/COUSR03.bms); symbolic map: [`app/cpy-bms/COUSR03.CPY`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cpy-bms/COUSR03.CPY); program [`app/cbl/COUSR03C.cbl`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COUSR03C.cbl).
-- Parity means: every BMS field exists in the Angular form with the same name, order (row/col), maximum length and protection (`ASKIP` = read-only, `UNPROT` = editable, `NUM` = numeric); every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect.
-- Oracle: **static** (BMS definition + COBOL text). Golden screens of the legacy are `blocked` until a CICS runtime exists (see {{dep:users-security/11}}); this issue carries `pending-golden`.
+- **Split (screen / behaviour).** The appearance of a screen is fully defined by its BMS map; its behaviour lives in the COBOL program. The two are separate issues: the *screen* issue (fields, positions, lengths, protection; oracle = the BMS map, executable today) and this *behaviour* issue.
+- Behaviour parity means: every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect; the same fields are filled, the cursor and the next screen are the same.
+- Oracle: **missing**. Behaviour needs the legacy screens recorded case by case, which requires running the CICS program (see {{dep:users-security/11}}); until then this issue carries `pending-golden` and its acceptance test reports `BLOCKED`. Tests written from the COBOL text alone are useful but are not an oracle: nobody checks that they describe what the program does.
 
 ### BMS fields (11)
 | Field | Row | Col | Length | Attributes | Mode | In symbolic map |
@@ -41,12 +42,12 @@ Rewrite the 3270 screen **`COUSR03`** (transaction `CU03`, program `COUSR03C`) a
 - no EDIT/VALID/CHECK paragraph; validations (if any) are inline in the program
 
 ## Suggested steps
-1. Write `COUSR03.screen.ts` (a `ScreenDefinition` generated from the table above, not typed by hand) and the component using the shared `ScreenFormComponent`.
+1. Start from the screen delivered by the screen issue (`ui/src/app/userssecurity/cousr03/`); do not change its field definition here.
 2. Bind each action key to the REST call of the back-end issue; show the program messages on the error line exactly as in the COBOL (`WS-MESSAGE`).
-3. Add the parity test `COUSR03.parity.spec.ts`: fields vs `analysis/bms_fields.tsv`, lengths, protection, PF-key map.
+3. Add one test per recorded legacy case (input, key pressed -> fields, message, next screen) once the screen goldens exist.
 
 ## Acceptance criteria
-- [ ] `cd ui && npm test -- --watch=false --include='src/app/userssecurity/cousr03/**'` is green and includes the field-parity test (all 11 fields).
+- [ ] `cd ui && npm test -- --watch=false --include='src/app/userssecurity/cousr03/**'` is green.
 - [ ] Each PF key above is bound to the same action as in the COBOL (test per key).
 - [ ] Validation messages: one test per EDIT/VALID/CHECK paragraph above with the message text taken from the COBOL source.
 
@@ -98,7 +99,7 @@ Rule ids are those of `docs/bounded-context-method.md` §2.2 (evidence per progr
 - Test id: `users-security/18` (type `golden-online`, status `blocked-by-D5`)
 - Command: `acceptance/run-all.sh --issue users-security/18`
 - Oracle: `none yet`
-- Note: UI parity needs CICS screen goldens (D5).
+- Note: UI behaviour needs CICS screen goldens (D5).
 - Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero.
 
 (Snippet generated by `acceptance/tools/build_manifest.py` from `acceptance/issue-links.json`.)
@@ -126,6 +127,7 @@ Decisions recorded in `docs/open-decisions.md`. All of them are decided; those m
 - {{dep:users-security/08}} - Port `COUSR03C` - Delete a user from USRSEC file
 - {{dep:navigation/14}} - Angular shell: workspace, routing, session store and PF-key service
 - {{dep:users-security/11}} - Golden screens for `users-security` (CICS capture, blocked)
+- {{dep:users-security/23}} - UI screen `COUSR03` / CU03: Angular screen with the fields of the BMS map (layout)
 
 ## Status
 Label `pending-golden` (states: `todo` / `in-progress` / `done`; special: `pending-golden`, `blocked`, `close-on-publish`).

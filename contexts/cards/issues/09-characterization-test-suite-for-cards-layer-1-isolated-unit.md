@@ -3,7 +3,7 @@ key: cards/09
 title: Characterization test suite for `cards` (layer 1: isolated unit tests)
 labels: todo, ctx:cards, kind:test
 depends: cards/06, cards/04, cards/05, cards/07, cards/03
-order: 134
+order: 136
 ---
 # Characterization test suite for `cards` (layer 1: isolated unit tests)
 

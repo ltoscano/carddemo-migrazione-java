@@ -1,19 +1,20 @@
 ---
 key: accounts/39
-title: UI parity `COACTVW` / CAVW: Angular screen + REST back end (`COACTVWC`)
+title: UI behaviour `COACTVW` / CAVW: messages, validations, PF keys and navigation (`COACTVWC`)
 labels: pending-golden, ctx:accounts, kind:ui
-depends: accounts/06, navigation/14, accounts/29
-order: 130
+depends: accounts/06, navigation/14, accounts/29, accounts/41
+order: 132
 ---
-# UI parity `COACTVW` / CAVW: Angular screen + REST back end (`COACTVWC`)
+# UI behaviour `COACTVW` / CAVW: messages, validations, PF keys and navigation (`COACTVWC`)
 
 ## Objective
-Rewrite the 3270 screen **`COACTVW`** (transaction `CAVW`, program `COACTVWC`) as a parity pair: the REST back end (the `COACTVWC` port, issue {{dep:accounts/06}}) and an Angular screen in `ui/src/app/accounts/coactvw/` with the same fields, validations and PF-key behaviour.
+Give the Angular screen of **`COACTVW`** (transaction `CAVW`, program `COACTVWC`) the **behaviour** of the legacy screen: bind it to the REST back end (the `COACTVWC` port, issue {{dep:accounts/06}}) so that messages, validations, PF keys and navigation are those of the COBOL program. The screen itself (fields and layout) is a separate issue that does not wait for this one: see "Split" below.
 
 ## Context
 - BMS definition: [`app/bms/COACTVW.bms`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/bms/COACTVW.bms); symbolic map: [`app/cpy-bms/COACTVW.CPY`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cpy-bms/COACTVW.CPY); program [`app/cbl/COACTVWC.cbl`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTVWC.cbl).
-- Parity means: every BMS field exists in the Angular form with the same name, order (row/col), maximum length and protection (`ASKIP` = read-only, `UNPROT` = editable, `NUM` = numeric); every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect.
-- Oracle: **static** (BMS definition + COBOL text). Golden screens of the legacy are `blocked` until a CICS runtime exists (see {{dep:accounts/29}}); this issue carries `pending-golden`.
+- **Split (screen / behaviour).** The appearance of a screen is fully defined by its BMS map; its behaviour lives in the COBOL program. The two are separate issues: the *screen* issue (fields, positions, lengths, protection; oracle = the BMS map, executable today) and this *behaviour* issue.
+- Behaviour parity means: every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect; the same fields are filled, the cursor and the next screen are the same.
+- Oracle: **missing**. Behaviour needs the legacy screens recorded case by case, which requires running the CICS program (see {{dep:accounts/29}}); until then this issue carries `pending-golden` and its acceptance test reports `BLOCKED`. Tests written from the COBOL text alone are useful but are not an oracle: nobody checks that they describe what the program does.
 
 ### BMS fields (37)
 | Field | Row | Col | Length | Attributes | Mode | In symbolic map |
@@ -65,12 +66,12 @@ Rewrite the 3270 screen **`COACTVW`** (transaction `CAVW`, program `COACTVWC`) a
 - `2210-EDIT-ACCOUNT` at [`app/cbl/COACTVWC.cbl:649`](https://github.com/aws-samples/aws-mainframe-modernization-carddemo/blob/59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e/app/cbl/COACTVWC.cbl#L649)
 
 ## Suggested steps
-1. Write `COACTVW.screen.ts` (a `ScreenDefinition` generated from the table above, not typed by hand) and the component using the shared `ScreenFormComponent`.
+1. Start from the screen delivered by the screen issue (`ui/src/app/accounts/coactvw/`); do not change its field definition here.
 2. Bind each action key to the REST call of the back-end issue; show the program messages on the error line exactly as in the COBOL (`WS-MESSAGE`).
-3. Add the parity test `COACTVW.parity.spec.ts`: fields vs `analysis/bms_fields.tsv`, lengths, protection, PF-key map.
+3. Add one test per recorded legacy case (input, key pressed -> fields, message, next screen) once the screen goldens exist.
 
 ## Acceptance criteria
-- [ ] `cd ui && npm test -- --watch=false --include='src/app/accounts/coactvw/**'` is green and includes the field-parity test (all 37 fields).
+- [ ] `cd ui && npm test -- --watch=false --include='src/app/accounts/coactvw/**'` is green.
 - [ ] Each PF key above is bound to the same action as in the COBOL (test per key).
 - [ ] Validation messages: one test per EDIT/VALID/CHECK paragraph above with the message text taken from the COBOL source.
 
@@ -131,7 +132,7 @@ Rule ids are those of `docs/bounded-context-method.md` §2.2 (evidence per progr
 - Test id: `accounts/39` (type `golden-online`, status `blocked-by-D5`)
 - Command: `acceptance/run-all.sh --issue accounts/39`
 - Oracle: `none yet`
-- Note: UI parity needs CICS screen goldens (D5).
+- Note: UI behaviour needs CICS screen goldens (D5).
 - Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero.
 
 (Snippet generated by `acceptance/tools/build_manifest.py` from `acceptance/issue-links.json`.)
@@ -161,6 +162,7 @@ Decisions recorded in `docs/open-decisions.md`. All of them are decided; those m
 - {{dep:accounts/06}} - Port `COACTVWC` - Accept and process Account View request          *
 - {{dep:navigation/14}} - Angular shell: workspace, routing, session store and PF-key service
 - {{dep:accounts/29}} - Golden screens for `accounts` (CICS capture, blocked)
+- {{dep:accounts/41}} - UI screen `COACTVW` / CAVW: Angular screen with the fields of the BMS map (layout)
 
 ## Status
 Label `pending-golden` (states: `todo` / `in-progress` / `done`; special: `pending-golden`, `blocked`, `close-on-publish`).

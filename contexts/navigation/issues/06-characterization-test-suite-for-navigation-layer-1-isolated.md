@@ -3,7 +3,7 @@ key: navigation/06
 title: Characterization test suite for `navigation` (layer 1: isolated unit tests)
 labels: todo, ctx:navigation, kind:test
 depends: navigation/03, navigation/04, navigation/02
-order: 141
+order: 146
 ---
 # Characterization test suite for `navigation` (layer 1: isolated unit tests)
 

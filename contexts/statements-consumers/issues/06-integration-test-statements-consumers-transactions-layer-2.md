@@ -3,7 +3,7 @@ key: statements-consumers/06
 title: Integration test `statements-consumers` ↔ `transactions` (layer 2)
 labels: todo, ctx:statements-consumers, kind:test
 depends: statements-consumers/05, transactions/17
-order: 182
+order: 199
 ---
 # Integration test `statements-consumers` ↔ `transactions` (layer 2)
 

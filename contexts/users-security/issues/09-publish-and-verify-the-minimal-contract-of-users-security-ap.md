@@ -3,7 +3,7 @@ key: users-security/09
 title: Publish and verify the minimal contract of `users-security` (API + events)
 labels: todo, ctx:users-security, kind:contract, locked:contract-users-security
 depends: users-security/04, users-security/05, users-security/06, users-security/07, users-security/08
-order: 153
+order: 165
 ---
 # Publish and verify the minimal contract of `users-security` (API + events)
 

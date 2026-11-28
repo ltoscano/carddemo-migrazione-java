@@ -3,7 +3,7 @@ key: statements-consumers/04
 title: Publish and verify the minimal contract of `statements-consumers` (API + events)
 labels: todo, ctx:statements-consumers, kind:contract, locked:contract-statements-consumers
 depends: statements-consumers/03
-order: 144
+order: 151
 ---
 # Publish and verify the minimal contract of `statements-consumers` (API + events)
 

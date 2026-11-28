@@ -657,7 +657,7 @@
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue navigation/14",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/14` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/14`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/14` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/14`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "statements-consumers/03": {
    "status": "pending-golden",
@@ -897,19 +897,33 @@
    "oracle": "acceptance/golden/CBACT01C, acceptance/golden/CBACT04C, acceptance/golden/CBCUS01C",
    "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/14` (type `golden-batch`, status `ready`)\n- Command: `acceptance/run-all.sh --issue accounts/14`\n- Oracle: `acceptance/golden/CBACT01C, acceptance/golden/CBACT04C, acceptance/golden/CBCUS01C`\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
+  "accounts/40": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue accounts/40",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/40` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue accounts/40`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
   "accounts/38": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue accounts/38",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/38` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue accounts/38`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/38` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue accounts/38`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "accounts/41": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue accounts/41",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/41` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue accounts/41`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "accounts/39": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue accounts/39",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/39` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue accounts/39`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `accounts/39` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue accounts/39`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "branch-migration/06": {
    "status": "ready",
@@ -939,26 +953,47 @@
    "oracle": "acceptance/golden/CBACT02C",
    "snippet_markdown": "## Acceptance\n\n- Test id: `cards/09` (type `golden-batch`, status `ready`)\n- Command: `acceptance/run-all.sh --issue cards/09`\n- Oracle: `acceptance/golden/CBACT02C`\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
+  "cards/20": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue cards/20",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/20` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue cards/20`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
   "cards/17": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue cards/17",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/17` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue cards/17`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/17` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue cards/17`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "cards/21": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue cards/21",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/21` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue cards/21`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "cards/18": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue cards/18",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/18` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue cards/18`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/18` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue cards/18`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "cards/22": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue cards/22",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/22` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue cards/22`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "cards/19": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue cards/19",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/19` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue cards/19`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `cards/19` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue cards/19`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "messaging/07": {
    "status": "ready",
@@ -988,19 +1023,33 @@
    "oracle": "none yet",
    "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/06` (type `unit`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/06`\n- Oracle: `none yet`\n- Note: no executable golden for context navigation yet.\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
+  "navigation/17": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue navigation/17",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/17` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue navigation/17`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
   "navigation/15": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue navigation/15",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/15` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/15`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/15` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/15`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "navigation/18": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue navigation/18",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/18` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue navigation/18`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "navigation/16": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue navigation/16",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/16` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/16`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `navigation/16` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue navigation/16`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "statements-consumers/04": {
    "status": "ready",
@@ -1030,40 +1079,75 @@
    "oracle": "acceptance/golden/CBACT03C, acceptance/golden/CBTRN02C",
    "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/17` (type `golden-batch`, status `ready`)\n- Command: `acceptance/run-all.sh --issue transactions/17`\n- Oracle: `acceptance/golden/CBACT03C, acceptance/golden/CBTRN02C`\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
+  "transactions/45": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue transactions/45",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/45` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue transactions/45`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
   "transactions/40": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue transactions/40",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/40` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/40`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/40` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/40`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "transactions/46": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue transactions/46",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/46` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue transactions/46`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "transactions/41": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue transactions/41",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/41` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/41`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/41` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/41`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "transactions/47": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue transactions/47",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/47` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue transactions/47`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "transactions/42": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue transactions/42",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/42` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/42`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/42` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/42`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "transactions/48": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue transactions/48",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/48` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue transactions/48`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "transactions/43": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue transactions/43",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/43` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/43`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/43` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/43`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "transactions/49": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue transactions/49",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/49` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue transactions/49`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "transactions/44": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue transactions/44",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/44` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/44`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `transactions/44` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue transactions/44`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "users-security/09": {
    "status": "ready",
@@ -1079,40 +1163,75 @@
    "oracle": "none yet",
    "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/10` (type `unit`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/10`\n- Oracle: `none yet`\n- Note: no executable golden for context users-security yet.\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
+  "users-security/19": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue users-security/19",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/19` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue users-security/19`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
   "users-security/14": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue users-security/14",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/14` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/14`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/14` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/14`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "users-security/20": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue users-security/20",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/20` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue users-security/20`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "users-security/15": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue users-security/15",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/15` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/15`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/15` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/15`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "users-security/21": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue users-security/21",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/21` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue users-security/21`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "users-security/16": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue users-security/16",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/16` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/16`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/16` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/16`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "users-security/22": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue users-security/22",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/22` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue users-security/22`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "users-security/17": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue users-security/17",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/17` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/17`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/17` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/17`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+  },
+  "users-security/23": {
+   "status": "ready",
+   "test_type": "ui-layout",
+   "command": "acceptance/run-all.sh --issue users-security/23",
+   "oracle": "analysis/bms_fields.tsv",
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/23` (type `ui-layout`, status `ready`)\n- Command: `acceptance/run-all.sh --issue users-security/23`\n- Oracle: `analysis/bms_fields.tsv`\n- Compares: field names, row, col, length, attributes, mode\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "users-security/18": {
    "status": "blocked-by-D5",
    "test_type": "golden-online",
    "command": "acceptance/run-all.sh --issue users-security/18",
    "oracle": "none yet",
-   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/18` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/18`\n- Oracle: `none yet`\n- Note: UI parity needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
+   "snippet_markdown": "## Acceptance\n\n- Test id: `users-security/18` (type `golden-online`, status `blocked-by-D5`)\n- Command: `acceptance/run-all.sh --issue users-security/18`\n- Oracle: `none yet`\n- Note: UI behaviour needs CICS screen goldens (D5).\n- Done when the command exits 0 with result `PASS`; `PENDING`/`BLOCKED` results always exit non-zero."
   },
   "accounts/15": {
    "status": "pending-golden",

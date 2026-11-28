@@ -28,7 +28,7 @@ Partition rule per program (full evidence with `file:line` in `analysis/partitio
 - `COMEN01C`: rule `R7`
 
 ## Backlog
-See [`ROADMAP.md`](ROADMAP.md) and the `issues/` folder (16 issues). Issues are published on GitHub by `scripts/publish.sh`.
+See [`ROADMAP.md`](ROADMAP.md) and the `issues/` folder (18 issues). Issues are published on GitHub by `scripts/publish.sh`.
 
 ## Build
 ```bash

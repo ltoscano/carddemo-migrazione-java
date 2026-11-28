@@ -3,7 +3,7 @@ key: transactions/16
 title: Publish and verify the minimal contract of `transactions` (API + events)
 labels: todo, ctx:transactions, kind:contract, locked:contract-transactions
 depends: transactions/11, transactions/15, transactions/12, transactions/13, transactions/08, transactions/09, transactions/10, transactions/14
-order: 146
+order: 153
 ---
 # Publish and verify the minimal contract of `transactions` (API + events)
 

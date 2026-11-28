@@ -58,23 +58,23 @@ python3 scripts/audit_coverage.py                                       # covera
 
 ## Backlog
 
-186 issues (one file per issue under `contexts/<context>/issues/`), in topological order (`ROADMAP.md`, `issues-index.json`):
+203 issues (one file per issue under `contexts/<context>/issues/`), in topological order (`ROADMAP.md`, `issues-index.json`):
 
 | Context | Issues |
 |---|---:|
 | kernel | 19 |
-| accounts | 39 |
+| accounts | 41 |
 | branch-migration | 15 |
-| cards | 19 |
+| cards | 22 |
 | messaging | 9 |
-| navigation | 16 |
+| navigation | 18 |
 | statements-consumers | 7 |
-| transactions | 44 |
-| users-security | 18 |
+| transactions | 49 |
+| users-security | 23 |
 
 Every issue contains: bounded-context reference with hash, dependency-graph nodes and edges, cut rules applied, acceptance (command `acceptance/run-all.sh --issue <id>` and expected result), required reading, open decisions to respect, the worktree command (`git worktree add ../wt/<issue> -b agent/<ctx>/<issue>`), labels (`ctx:<id>`, `kind:*`, status, `locked:<contract or table>`) and dependencies. Status labels: `todo`, `in-progress`, `done`, `pending-golden`, `blocked`, `close-on-publish`.
 
-Coverage: every one of the 31 base programs plus the two in-scope optional programs (`COACCT01`, `CODATE01`), every copybook, every VSAM entity (including `TRXFL`), every context contract, every base JCL job and scheduler entry, and every BMS map has an issue; `scripts/audit_coverage.py` checks it. CICS screens are parity-rewrite issues (Java REST back end + Angular front end, one per BMS map, see ADR-0001).
+Coverage: every one of the 31 base programs plus the two in-scope optional programs (`COACCT01`, `CODATE01`), every copybook, every VSAM entity (including `TRXFL`), every context contract, every base JCL job and scheduler entry, and every BMS map has an issue; `scripts/audit_coverage.py` checks it. CICS screens are parity-rewrite issues (Java REST back end + Angular front end, see ADR-0001), **two per BMS map**: a *screen* issue (fields and layout; oracle = the BMS map in `analysis/bms_fields.tsv`, acceptance test `ui-layout`, executable today) and a *behaviour* issue (messages, validations, PF keys, navigation; no oracle until the CICS programs can be run, `blocked-by-D5`).
 
 ## Java skeletons: tested ones kept, duplication flagged
 
@@ -94,6 +94,6 @@ The method requires **issues before code** (`docs/bounded-context-method.md`, §
 ## Open points
 
 - Decisions D1-D18 are decided (`docs/open-decisions.md`, ADR-0001..0005). D1 (rule R16 moves only `CBTRN02C` to `cross-context-writers`) and D6 (CARDXREF as shared read-only reference) are **not yet applied** to the official `analysis/partition.json`; applying them needs an explicit recalculation run and a regenerated backlog.
-- Goldens: 7 are recorded under `acceptance/golden/` (`CBACT01C`, `CBACT02C`, `CBACT03C`, `CBACT04C`, `CBCUS01C`, `CBTRN02C` with GnuCOBOL 3.2.0; `COACCT01` with recorded CICS/MQ stubs, so it is a stub-based golden, not a real MQ capture). The other batch programs are `pending-golden`, the CICS screens and `CODATE01` are `pending-golden`/`blocked` (acceptance statuses: `ready` 71, `pending-golden` 65, `blocked-by-D5` 50 tests; backlog labels: see `ROADMAP.md`).
+- Goldens: 7 are recorded under `acceptance/golden/` (`CBACT01C`, `CBACT02C`, `CBACT03C`, `CBACT04C`, `CBCUS01C`, `CBTRN02C` with GnuCOBOL 3.2.0; `COACCT01` with recorded CICS/MQ stubs, so it is a stub-based golden, not a real MQ capture). The other batch programs are `pending-golden`, the CICS screens and `CODATE01` are `pending-golden`/`blocked` (acceptance statuses: `ready` 88, `pending-golden` 65, `blocked-by-D5` 50 tests; backlog labels: see `ROADMAP.md`).
 - Acceptance statuses in `acceptance/issue-links.json` (generated) and the backlog labels use different criteria (the harness counts a test `ready` when it can run now; the label describes the issue's own deliverable): they are not required to coincide.
 - `analysis/partition.json` is the official output of the analysis; the experimental rule R16 is not applied to it (D1).

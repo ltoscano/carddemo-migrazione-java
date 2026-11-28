@@ -154,6 +154,46 @@ def op_test(ctx, t, c, selector):
     return res
 
 
+def op_ui_layout(ctx, t, bms_map, definition):
+    """Layout of a screen: the screen definition file of the implementation must list exactly the named fields of
+    the BMS map as extracted in analysis/bms_fields.tsv (name, row, col, length, attributes, mode). No adapter:
+    the file is read directly. Missing file = NOT-IMPLEMENTED."""
+    import csv
+    want = [r for r in csv.DictReader(open(os.path.join(ROOT, 'analysis', 'bms_fields.tsv'), encoding='utf-8'), delimiter='\t')
+            if r['map'] == bms_map]
+    if not want:
+        return 'ERROR', [{'what': 'oracle', 'kind': 'map-not-in-bms-fields', 'detail': bms_map}], []
+    path = os.path.join(ctx.impl, definition)
+    if not os.path.exists(path):
+        return 'NOT-IMPLEMENTED', [], []
+    try:
+        got = json.load(open(path, encoding='utf-8'))
+        fields = got['fields']
+        if got.get('map') != bms_map:
+            return 'FAIL', [{'what': definition, 'kind': 'map', 'expected': bms_map, 'actual': got.get('map')}], []
+        have = {}
+        for f in fields:
+            if f['name'] in have:
+                return 'FAIL', [{'what': definition, 'kind': 'duplicate-field', 'field': f['name']}], []
+            a = f['attrb']
+            have[f['name']] = {'row': str(f['row']), 'col': str(f['col']), 'length': str(f['length']),
+                               'attrb': ','.join(sorted(a if isinstance(a, list) else str(a).split(','))), 'mode': f['mode']}
+    except (ValueError, KeyError, TypeError) as ex:
+        return 'FAIL', [{'what': definition, 'kind': 'malformed-definition', 'detail': f'{type(ex).__name__}: {ex}'}], []
+    diffs = []
+    for r in want:
+        h = have.pop(r['field'], None)
+        if h is None:
+            diffs.append({'what': definition, 'kind': 'missing-field', 'field': r['field']}); continue
+        exp = {'row': r['row'], 'col': r['col'], 'length': r['length'], 'attrb': ','.join(sorted(r['attrb'].split(','))), 'mode': r['mode']}
+        for k in ('row', 'col', 'length', 'attrb', 'mode'):
+            if h[k] != exp[k]:
+                diffs.append({'what': definition, 'kind': k, 'field': r['field'], 'expected': exp[k], 'actual': h[k]})
+    for name in sorted(have):
+        diffs.append({'what': definition, 'kind': 'extra-field', 'field': name})
+    return ('FAIL' if diffs else 'PASS'), diffs[:20], [f'{len(want)} BMS fields of {bms_map}']
+
+
 def op_xa(ctx, t, mode):
     if ctx.a.skip_xa:
         return 'SKIPPED', [{'what': 'xa', 'kind': 'skipped', 'detail': '--skip-xa'}], []
@@ -214,6 +254,8 @@ def run_test(ctx, t):
         return op_contract(ctx, t, ch['context'])
     if op == 'test':
         return op_test(ctx, t, ch['context'], ch.get('selector'))
+    if op == 'ui-layout':
+        return op_ui_layout(ctx, t, ch['map'], ch['definition'])
     if op == 'xa':
         return op_xa(ctx, t, ch['mode'])
     return 'ERROR', [{'what': 'manifest', 'kind': 'unknown-op', 'detail': op}], []

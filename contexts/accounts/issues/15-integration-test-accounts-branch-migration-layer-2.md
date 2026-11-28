@@ -3,7 +3,7 @@ key: accounts/15
 title: Integration test `accounts` ↔ `branch-migration` (layer 2)
 labels: todo, ctx:accounts, kind:test
 depends: accounts/14, branch-migration/07
-order: 160
+order: 177
 ---
 # Integration test `accounts` ↔ `branch-migration` (layer 2)
 

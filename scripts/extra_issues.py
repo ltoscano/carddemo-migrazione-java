@@ -279,6 +279,7 @@ Create the Angular application (`ui/`) that replaces the 3270/BMS front end: wor
     if os.path.exists(bms):
         for r in csv.DictReader(open(bms, encoding="utf-8"), delimiter="\t"): rows_by_map[r["map"]].append(r)
     ui_keys = {}
+    ui_screen_todo = []
     for m in sorted(D["bms_maps"]):
         pr = m + "C"
         if pr not in progs or prog2ctx.get(pr) is None: continue
@@ -290,12 +291,13 @@ Create the Angular application (`ui/`) that replaces the 3270/BMS front end: wor
         aidtxt = "\n".join(f"- `{k}` at {up(d['path'], v[0])}" + (f" (+{len(v)-1} more)" if len(v) > 1 else "") for k, v in sorted(aids.items())) or "- none found by static scan (keys come through `CSSTRPFY`; check the program)"
         ptxt = "\n".join(f"- `{n}` at {up(d['path'], ln)}" for n, ln in par) or "- no EDIT/VALID/CHECK paragraph; validations (if any) are inline in the program"
         body = f"""## Objective
-Rewrite the 3270 screen **`{m}`** (transaction {', '.join('`'+t+'`' for t in trs) or '-'}, program `{pr}`) as a parity pair: the REST back end (the `{pr}` port, issue {{{{dep:{prog_key.get(pr)}}}}}) and an Angular screen in `ui/src/app/{pkg(c)}/{slug(m)}/` with the same fields, validations and PF-key behaviour.
+Give the Angular screen of **`{m}`** (transaction {', '.join('`'+t+'`' for t in trs) or '-'}, program `{pr}`) the **behaviour** of the legacy screen: bind it to the REST back end (the `{pr}` port, issue {{{{dep:{prog_key.get(pr)}}}}}) so that messages, validations, PF keys and navigation are those of the COBOL program. The screen itself (fields and layout) is a separate issue that does not wait for this one: see "Split" below.
 
 ## Context
 - BMS definition: {up('app/bms/'+m+'.bms')}; symbolic map: {up('app/cpy-bms/'+m+'.CPY')}; program {up(d['path'])}.
-- Parity means: every BMS field exists in the Angular form with the same name, order (row/col), maximum length and protection (`ASKIP` = read-only, `UNPROT` = editable, `NUM` = numeric); every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect.
-- Oracle: **static** (BMS definition + COBOL text). Golden screens of the legacy are `blocked` until a CICS runtime exists (see {{{{dep:{gscreen.get(c)}}}}}); this issue carries `pending-golden`.
+- **Split (screen / behaviour).** The appearance of a screen is fully defined by its BMS map; its behaviour lives in the COBOL program. The two are separate issues: the *screen* issue (fields, positions, lengths, protection; oracle = the BMS map, executable today) and this *behaviour* issue.
+- Behaviour parity means: every validation message of the COBOL program is produced for the same input; every PF key listed below has the same effect; the same fields are filled, the cursor and the next screen are the same.
+- Oracle: **missing**. Behaviour needs the legacy screens recorded case by case, which requires running the CICS program (see {{{{dep:{gscreen.get(c)}}}}}); until then this issue carries `pending-golden` and its acceptance test reports `BLOCKED`. Tests written from the COBOL text alone are useful but are not an oracle: nobody checks that they describe what the program does.
 
 ### BMS fields ({len(flds)})
 | Field | Row | Col | Length | Attributes | Mode | In symbolic map |
@@ -309,17 +311,53 @@ Rewrite the 3270 screen **`{m}`** (transaction {', '.join('`'+t+'`' for t in trs
 {ptxt}
 
 ## Suggested steps
-1. Write `{m}.screen.ts` (a `ScreenDefinition` generated from the table above, not typed by hand) and the component using the shared `ScreenFormComponent`.
+1. Start from the screen delivered by the screen issue (`ui/src/app/{pkg(c)}/{slug(m)}/`); do not change its field definition here.
 2. Bind each action key to the REST call of the back-end issue; show the program messages on the error line exactly as in the COBOL (`WS-MESSAGE`).
-3. Add the parity test `{m}.parity.spec.ts`: fields vs `analysis/bms_fields.tsv`, lengths, protection, PF-key map.
+3. Add one test per recorded legacy case (input, key pressed -> fields, message, next screen) once the screen goldens exist.
 
 ## Acceptance criteria
-- [ ] `cd ui && npm test -- --watch=false --include='src/app/{pkg(c)}/{slug(m)}/**'` is green and includes the field-parity test (all {len(flds)} fields).
+- [ ] `cd ui && npm test -- --watch=false --include='src/app/{pkg(c)}/{slug(m)}/**'` is green.
 - [ ] Each PF key above is bound to the same action as in the COBOL (test per key).
 - [ ] Validation messages: one test per EDIT/VALID/CHECK paragraph above with the message text taken from the COBOL source.
 {COMMON}"""
         deps = [prog_key.get(pr), shell_key, gscreen.get(c)]
-        k = add(c, 3, "ui", f"UI parity `{m}` / {', '.join(trs) or '-'}: Angular screen + REST back end (`{pr}`)", ["pending-golden", f"ctx:{c}", "kind:ui"], deps, body.replace("{ctx}", c), prog=pr)
+        k = add(c, 3, "ui", f"UI behaviour `{m}` / {', '.join(trs) or '-'}: messages, validations, PF keys and navigation (`{pr}`)", ["pending-golden", f"ctx:{c}", "kind:ui"], deps, body.replace("{ctx}", c), prog=pr)
         ui_keys[m] = k
         by_key[k]["status"] = "pending-golden"
-    return dict(golden_key=golden_key, gold_prog=gold_prog, gscreen=gscreen, job_issue=job_issue, ui_keys=ui_keys, shell_key=shell_key)
+        ui_screen_todo.append((m, pr, c, trs, flds, ftab, k))
+    # ---------- UI screens (layout only): oracle = the BMS map, executable today ----------
+    # Added after every behaviour issue so that the keys of the existing issues do not change.
+    ui_screen_keys = {}
+    for m, pr, c, trs, flds, ftab, beh in ui_screen_todo:
+        d = progs[pr]
+        sdef = f"ui/src/app/{pkg(c)}/{slug(m)}/{m}.screen.json"
+        body = f"""## Objective
+Build the Angular screen that replaces the 3270 screen **`{m}`** (transaction {', '.join('`'+t+'`' for t in trs) or '-'}, program `{pr}`): **the same fields as the BMS map**, in the same order, with the same lengths and the same protection. Layout only: no call to the back end, no validation, no PF-key effect (that is the behaviour issue {{{{dep:{beh}}}}}, which depends on this one).
+
+## Context
+- BMS definition: {up('app/bms/'+m+'.bms')}; symbolic map: {up('app/cpy-bms/'+m+'.CPY')}.
+- **Split (screen / behaviour).** The appearance of a screen is fully defined by its BMS map, so this issue has an oracle today and does not wait for the CICS runtime, for the port of `{pr}` or for the golden screens. The behaviour (messages, validations, PF keys, navigation) lives in the COBOL program and is issue {{{{dep:{beh}}}}}.
+- Oracle: **the BMS map**, as extracted in `analysis/bms_fields.tsv` ({len(flds)} named fields for this map).
+- Screen definition file: `{sdef}`
+- Parity means: every named BMS field exists with the same name, row, column, length, attributes and mode (`ASKIP`/`PROT` = read-only, `UNPROT` = editable, `NUM` = numeric, `DRK` = hidden input, `IC` = initial cursor). The screen is **not** a 3270 emulation (decision D5, ADR-0001): row and column give the order and grouping of the fields, not a 24x80 character grid.
+- Not covered by the oracle yet: the literal labels of the map (unnamed `DFHMDF` with `INITIAL`, e.g. the captions next to the fields) are not in `analysis/bms_fields.tsv`. Copy them from the BMS source with their row/column and list them in the definition file under `labels`; they are not compared by the acceptance test (declared limit).
+
+### BMS fields ({len(flds)})
+| Field | Row | Col | Length | Attributes | Mode | In symbolic map |
+|---|---|---|---|---|---|---|
+{ftab}
+
+## Suggested steps
+1. Generate `{sdef}` from `analysis/bms_fields.tsv` (a script, not typed by hand). Format: `{{"map": "{m}", "fields": [{{"name": "...", "row": 1, "col": 1, "length": 1, "attrb": ["ASKIP", "NORM"], "mode": "output"}}, ...], "labels": [{{"row": 1, "col": 1, "text": "..."}}]}}`.
+2. Write the component with the shared `ScreenFormComponent`; it reads the definition file and renders nothing that is not in it.
+3. Add `{m}.screen.spec.ts`: the rendered form has exactly the fields of the definition, in row/column order, with `maxlength` = length, read-only for `ASKIP`/`PROT`, password input for `DRK`, initial focus on `IC`.
+
+## Acceptance criteria
+- [ ] `acceptance/run-all.sh --issue <this issue>` exits 0: `{sdef}` equals the rows of `{m}` in `analysis/bms_fields.tsv`, field by field (name, row, col, length, attributes, mode; no field missing, none added).
+- [ ] `cd ui && npm test -- --watch=false --include='src/app/{pkg(c)}/{slug(m)}/**'` is green and includes the rendering test of step 3.
+- [ ] The diff touches only `ui/src/app/{pkg(c)}/{slug(m)}/`.
+{COMMON}"""
+        ks = add(c, 3, "ui", f"UI screen `{m}` / {', '.join(trs) or '-'}: Angular screen with the fields of the BMS map (layout)", ["todo", f"ctx:{c}", "kind:ui"], [shell_key], body.replace("{ctx}", c), prog=pr)
+        ui_screen_keys[m] = ks
+        by_key[beh]["deps"].append(ks)
+    return dict(golden_key=golden_key, gold_prog=gold_prog, gscreen=gscreen, job_issue=job_issue, ui_keys=ui_keys, ui_screen_keys=ui_screen_keys, shell_key=shell_key)
